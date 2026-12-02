@@ -1,174 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071b2b">
-<title>Pacific AI Music — Prototype</title>
-<style>
-:root{--navy:#071b2b;--navy2:#0d2b40;--teal:#16b8a6;--gold:#f0bd62;--ink:#152536;--muted:#6b7b8c;--bg:#f3f6f8;--line:#e2e8ee;--white:#fff;--green:#17865d;--red:#b54747}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--teal),#087c87);display:grid;place-items:center;font-weight:900;font-size:18px;color:white}.brand h1{font-size:18px;line-height:1.1;margin:0}.brand small{color:#b8d1dd;letter-spacing:.12em;font-size:10px}
-.topright{font-size:12px;color:#d1e1e9;text-align:right}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#e8f7f4;color:#087c70;font-size:11px;font-weight:700}
-.shell{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:230px 1fr;gap:22px}
-nav{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content;position:sticky;top:16px}
-nav button{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:10px;color:#425466;font-weight:650;cursor:pointer;margin:2px 0}
-nav button.active,nav button:hover{background:#eaf7f6;color:#087c70}
-nav .navlabel{font-size:10px;color:#93a1ad;letter-spacing:.12em;padding:12px 12px 4px;font-weight:800}
-main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.welcome h2{margin:0;font-size:25px}.welcome p{margin:4px 0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #0b263608}
-.metric small{color:var(--muted);font-weight:650}.metric strong{display:block;font-size:26px;margin:5px 0}.metric span{font-size:12px;color:var(--muted)}
-.section{display:none}.section.active{display:block}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panelhead h3{margin:0;font-size:17px}
-.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--teal);color:#052b2a;font-weight:800;cursor:pointer}.btn.secondary{background:#edf2f5;color:#31485a}.btn.dark{background:var(--navy);color:white}.btn:disabled{opacity:.5;cursor:not-allowed}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-.notice{padding:13px 15px;border-radius:12px;background:#fff8e9;border:1px solid #f3dfb7;color:#72551c;font-size:13px;margin:12px 0}
-.success{background:#eaf7f0;border-color:#c8ead8;color:#176444}.muted{color:var(--muted)}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #d5dee6;border-radius:9px;padding:11px;background:white;font:inherit}.field textarea{min-height:90px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag{font-size:11px;border-radius:7px;padding:3px 7px;background:#edf2f5;color:#536779;font-weight:750}
-.hero{background:linear-gradient(120deg,#0a293e,#105366);border-radius:16px;color:white;padding:22px;margin-bottom:16px}.hero h3{margin:0 0 6px;font-size:20px}.hero p{margin:0;color:#c8dce4;max-width:680px}
-footer{max-width:1180px;margin:0 auto;padding:0 18px 30px;color:#85929d;font-size:11px}
-@media(max-width:760px){.shell{grid-template-columns:1fr;margin-top:14px}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}nav .navlabel{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.welcome{display:block}.topright{display:none}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Izzy Kentis Studio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
- <div class="brand"><div class="mark">PAM</div><div><h1>Pacific AI Music</h1><small>PNG FIRST · PACIFIC POWERED · WORLDWIDE CONNECTED</small></div></div>
- <div class="topright">ARTIST PORTAL<br><strong>DEMO MODE</strong></div>
-</header>
-<div class="shell">
-<nav aria-label="Main navigation">
- <div class="navlabel">WORKSPACE</div>
- <button class="active" data-page="dashboard">◫ &nbsp; Overview</button>
- <button data-page="identity">◎ &nbsp; Identity verification</button>
- <button data-page="music">♫ &nbsp; My music</button>
- <button data-page="licensing">▣ &nbsp; Licensing</button>
- <button data-page="wallet">◇ &nbsp; Wallet & royalties</button>
- <button data-page="copyright">⛨ &nbsp; Copyright records</button>
- <div class="navlabel">ACCOUNT</div>
- <button data-page="security">⌑ &nbsp; Security</button>
- <button data-page="settings">⚙ &nbsp; Settings</button>
-</nav>
-<main>
-<section id="dashboard" class="section active">
- <div class="welcome"><div><h2>Welcome to PAM</h2><p>Your music, rights and earnings in one place.</p></div><span class="pill">Prototype preview</span></div>
- <div class="hero"><h3>Give Pacific music a worldwide stage.</h3><p>Manage original releases, control licensing approvals and follow your royalty activity. This demonstration uses sample information only.</p></div>
- <div class="grid">
-  <div class="card metric"><small>Published tracks</small><strong id="trackCount">3</strong><span>Demo catalogue</span></div>
-  <div class="card metric"><small>Available balance</small><strong>K82.45</strong><span>Illustrative only · not withdrawable</span></div>
-  <div class="card metric"><small>Identity status</small><strong style="font-size:19px">Not verified</strong><span>Complete verification before publishing</span></div>
- </div>
- <div class="card"><div class="panelhead"><h3>Recent activity</h3><span class="tag">SAMPLE DATA</span></div>
- <table><thead><tr><th>Activity</th><th>Date</th><th>Status</th></tr></thead><tbody>
- <tr><td>Track “Island Sunrise” uploaded</td><td>19 Nov 2026</td><td><span class="tag">Draft</span></td></tr>
- <tr><td>Licence request received</td><td>18 Nov 2026</td><td><span class="tag">Awaiting approval</span></td></tr>
- <tr><td>Royalty statement generated</td><td>01 Nov 2026</td><td><span class="tag">Demo</span></td></tr>
- </tbody></table></div>
-</section>
-<section id="identity" class="section">
- <div class="panelhead"><h2>Artist identity verification</h2><span class="pill">Required for all artists</span></div>
- <div class="notice">AI-generated or AI-assisted music does not exempt an artist from true legal identity verification. Your legal name is kept private; your public artist name may be different.</div>
- <div class="card">
-  <div class="field"><label>Legal name (as shown on accepted ID)</label><input placeholder="Enter your legal name" autocomplete="off"></div>
-  <div class="field"><label>Public artist / stage name</label><input placeholder="Enter your artist name"></div>
-  <div class="field"><label>Country of residence</label><select><option>Papua New Guinea</option><option>Other Pacific country</option><option>Other</option></select></div>
-  <div class="field"><label>AI use declaration</label><select><option>Select one</option><option>Traditional / no AI</option><option>AI-assisted music</option><option>AI-generated music</option><option>Combination of AI and human work</option></select></div>
-  <div class="notice">Real identity documents must only be collected through a secure, encrypted verification service after PAM's privacy and security controls are implemented. Do not upload identity documents into this demo.</div>
-  <button class="btn" onclick="alert('Demo only: secure identity verification is not connected yet.')">Start secure verification (demo)</button>
- </div>
-</section>
-<section id="music" class="section">
- <div class="panelhead"><h2>My music</h2><button class="btn" onclick="document.getElementById('uploadForm').scrollIntoView({behavior:'smooth'})">＋ Add a track</button></div>
- <div class="card"><table><thead><tr><th>Track</th><th>Type</th><th>Rights status</th><th>Availability</th></tr></thead><tbody id="tracks">
- <tr><td>Island Sunrise</td><td>Original song</td><td><span class="tag">Declaration pending</span></td><td>Draft</td></tr>
- <tr><td>Coastal Memories</td><td>Original song</td><td><span class="tag">Demo record</span></td><td>Private</td></tr>
- <tr><td>My Pacific Home</td><td>Original song</td><td><span class="tag">Demo record</span></td><td>Private</td></tr>
- </tbody></table></div>
- <div class="card" id="uploadForm" style="margin-top:14px"><h3>Add a music submission</h3>
-  <div class="field"><label>Track title</label><input id="newTitle" placeholder="Enter original track title"></div>
-  <div class="field"><label>Work type</label><select><option>Original song</option><option>Original instrumental</option><option>Original music video</option><option>Original artwork</option></select></div>
-  <div class="field"><label>Rights declaration</label><select><option value="">Choose declaration</option><option>I control all rights needed to submit this work</option><option>I have written permission from all relevant rights owners</option></select></div>
-  <div class="notice">This prototype does not upload or store audio files. Production uploads will require malware scanning, file validation, rights declarations and secure storage.</div>
-  <button class="btn" onclick="addTrack()">Save demo track</button>
- </div>
-</section>
-<section id="licensing" class="section">
- <div class="panelhead"><h2>Licensing centre</h2><span class="pill">Owner approval required</span></div>
- <div class="notice">Artists set their own licence prices and retain final approval. No licence file is delivered until payment is confirmed and the required owner approval is recorded.</div>
- <div class="card"><h3>Incoming licence requests</h3><table><thead><tr><th>Requester</th><th>Use</th><th>Offer</th><th>Decision</th></tr></thead><tbody>
- <tr><td>Pacific Media (demo)</td><td>Online video</td><td>K100</td><td><button class="btn secondary" onclick="alert('Demo only: approval workflow not connected.')">Review</button></td></tr>
- <tr><td>Island Radio (demo)</td><td>Radio broadcast</td><td>Awaiting price</td><td><span class="tag">Pending</span></td></tr>
- </tbody></table></div>
- <div class="card" style="margin-top:14px"><h3>Licence categories</h3><p>Online video · Radio broadcast · Advertising · Film and television · Commercial use · Promotional content</p><p class="muted">Each licence needs clear permitted uses, territory, duration, platform, price and rights-owner approval.</p></div>
-</section>
-<section id="wallet" class="section">
- <div class="panelhead"><h2>Wallet & royalties</h2><span class="pill">Illustrative ledger</span></div>
- <div class="grid">
-  <div class="card metric"><small>Pending earnings</small><strong>K82.45</strong><span>Sample amount</span></div>
-  <div class="card metric"><small>Minimum payout</small><strong>K50</strong><span>Proposed threshold</span></div>
-  <div class="card metric"><small>Payout schedule</small><strong>Monthly</strong><span>Proposed schedule</span></div>
- </div>
- <div class="notice">Proposed royalty policy: payment-processing fees are deducted first, then the remaining eligible licence revenue is split 85% to rights owners and 15% to PAM. A separate proposed 2% copyright-protection charge still needs a final calculation basis and funding decision.</div>
- <div class="card"><h3>Sample royalty calculation</h3><table><tbody><tr><td>Customer licence payment</td><td>K100.00</td></tr><tr><td>Example processing fee</td><td>− K3.00</td></tr><tr><td>Net eligible revenue</td><td>K97.00</td></tr><tr><td>Rights owner share (85%)</td><td><strong>K82.45</strong></td></tr><tr><td>PAM share (15%)</td><td>K14.55</td></tr></tbody></table></div>
- <div class="card" style="margin-top:14px"><h3>Bank payout details</h3><p class="muted">Production setup only. Bank account details must be encrypted, verified against the artist's identity and hidden from public profiles.</p><button class="btn secondary" onclick="alert('Demo only: no bank details are collected or stored.')">Set up payout account (demo)</button></div>
-</section>
-<section id="copyright" class="section">
- <div class="panelhead"><h2>Copyright & evidence records</h2><span class="pill">Proposed protection tools</span></div>
- <div class="notice">PAM can timestamp submissions, create file fingerprints and preserve declarations as evidence. This is not government copyright registration and does not guarantee ownership or prevent all copying.</div>
- <div class="grid">
-  <div class="card metric"><small>Submission timestamp</small><strong>Automatic</strong><span>Record upload date and time</span></div>
-  <div class="card metric"><small>File fingerprint</small><strong>Planned</strong><span>Unique hash for each file</span></div>
-  <div class="card metric"><small>Similarity review</small><strong>Planned</strong><span>Automated flags + human review</span></div>
- </div>
- <div class="card"><h3>Evidence record contents</h3><ul><li>Verified account reference and public artist name</li><li>Work title, file hash and timestamp</li><li>Contributor and rights declarations</li><li>AI tool and human contribution disclosure</li><li>Licence approvals and access history</li><li>Complaints, decisions and appeal records</li></ul></div>
-</section>
-<section id="security" class="section">
- <div class="panelhead"><h2>Security centre</h2><span class="pill">Security-first design</span></div>
- <div class="grid">
-  <div class="card"><h3>Account protection</h3><p>Multi-factor authentication, secure password hashing, session controls and suspicious-login alerts.</p></div>
-  <div class="card"><h3>Data protection</h3><p>Encryption in transit and at rest, restricted staff access and secure key management.</p></div>
-  <div class="card"><h3>Fraud controls</h3><p>Payment verification, duplicate transaction checks, payout-change review and audit trails.</p></div>
- </div>
- <div class="notice">This is a design preview, not a secured production service. Never enter passwords, identity numbers, bank details or real music files into this prototype.</div>
- <div class="card"><h3>Planned safeguards</h3><ul><li>Role-based access and least-privilege permissions</li><li>Rate limiting and bot / abuse detection</li><li>Payment gateway webhook signature verification</li><li>Malware scanning and upload size/type limits</li><li>Encrypted backups and tested recovery process</li><li>Security monitoring, incident response and vulnerability testing</li></ul></div>
-</section>
-<section id="settings" class="section">
- <div class="panelhead"><h2>Platform settings</h2></div>
- <div class="card"><h3>Current proposed business rules</h3><table><tbody>
- <tr><td>Artist identity</td><td>Legal identity verification required for every artist</td></tr>
- <tr><td>Accepted catalogue</td><td>Original works only; no unauthorised covers or remixes</td></tr>
- <tr><td>Licensing price</td><td>Set by artist; final approval by rights owner</td></tr>
- <tr><td>Royalty split</td><td>85% rights owner / 15% PAM after processing fees</td></tr>
- <tr><td>Artist payout</td><td>Monthly; proposed minimum K50</td></tr>
- <tr><td>Copyright protection charge</td><td>Proposed 2% of eligible artist revenue; calculation basis unresolved</td></tr>
- <tr><td>Delivery</td><td>After payment confirmation and approval</td></tr>
- </tbody></table></div>
-</section>
-</main>
-</div>
-<footer>Pacific AI Music (PAM) · Early-stage clickable prototype · Sample data only · Not connected to banking, identity verification, music storage, copyright registries or payment gateways.</footer>
-<script>
-document.querySelectorAll('nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- btn.classList.add('active');document.getElementById(btn.dataset.page).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}));
-function addTrack(){
- const input=document.getElementById('newTitle');const title=input.value.trim();
- if(!title){alert('Please enter a track title.');return;}
- const row=document.createElement('tr');
- [title,'Original submission','<span class="tag">Declaration pending</span>','Draft'].forEach((v,i)=>{
-  const td=document.createElement('td');
-  if(i===2)td.innerHTML=v;else td.textContent=v;
-  row.appendChild(td);
- });
- document.getElementById('tracks').appendChild(row);
- document.getElementById('trackCount').textContent=Number(document.getElementById('trackCount').textContent)+1;
- input.value='';alert('Demo track added locally. It has not been uploaded to a server.');
-}
-</script>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">IK</div>
+        <div><strong>IZZY KENTIS</strong><span>STUDIO</span></div>
+      </div>
+      <button class="nav-item active" data-page="overview">⌂ <span>Overview</span></button>
+      <p class="nav-label">CREATE</p>
+      <button class="nav-item" data-page="video">▣ <span>Video Studio</span></button>
+      <button class="nav-item" data-page="music">♫ <span>Music Video Maker</span></button>
+      <button class="nav-item" data-page="captions">▤ <span>Captions & Karaoke</span></button>
+      <button class="nav-item" data-page="avatars">◉ <span>AI Avatar Studio</span></button>
+      <button class="nav-item" data-page="design">✧ <span>Design & Wallpapers</span></button>
+      <p class="nav-label">TOOLS</p>
+      <button class="nav-item" data-page="writing">✎ <span>Writing & Read Aloud</span></button>
+      <button class="nav-item" data-page="projects">▧ <span>My Projects</span></button>
+      <button class="nav-item" data-page="share">↗ <span>Share & Publish</span></button>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="notifications">♧ <span>Notifications</span><i class="dot"></i></button>
+        <button class="nav-item" data-page="founder">⚙ <span>Founder Admin</span></button>
+        <div class="profile"><div class="avatar">SA</div><div><strong>Founder account</strong><small>Simon Anton · Owner</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div>
+        <div class="top-actions">
+          <label class="search">⌕ <input id="searchInput" placeholder="Search tools and projects"></label>
+          <button class="icon-btn" data-page="notifications" aria-label="Notifications">♧<i class="dot"></i></button>
+          <div class="avatar small">SA</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <div class="eyebrow">YOUR CREATIVE UNIVERSE</div>
+            <h1>Create. Animate.<br><em>Produce. Share.</em></h1>
+            <p>Welcome to your all-in-one creative workspace. Bring your ideas, music, videos and designs to life.</p>
+            <button class="primary" id="newProjectBtn">＋ Create a project</button>
+          </div>
+          <div class="welcome-art" aria-label="Izzy Kentis Studio blue and cyan brand theme">
+            <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="art-caption">IZZY KENTIS<br><b>STUDIO</b><small>PAPUA NEW GUINEA · PACIFIC</small></div>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>Creative studios</h2><p>Choose a workspace and start creating.</p></div><span class="subtle">8 WORKSPACES</span></div>
+        <div class="studio-grid" id="studioGrid">
+          <article class="studio-card" data-search="video editing trim merge clips"><div class="card-icon cyan">▣</div><h3>Video Studio</h3><p>Edit footage, arrange clips, add effects, titles and sound.</p><button data-page="video">Open studio <span>→</span></button></article>
+          <article class="studio-card" data-search="music audio mp3 wav visualizer"><div class="card-icon purple">♫</div><h3>Music Video Maker</h3><p>Turn MP3 or WAV tracks into visual music videos.</p><button data-page="music">Open studio <span>→</span></button></article>
+          <article class="studio-card" data-search="captions subtitles karaoke lyrics"><div class="card-icon gold">▤</div><h3>Captions & Karaoke</h3><p>Generate subtitles and synchronize lyrics to music.</p><button data-page="captions">Open studio <span>→</span></button></article>
+          <article class="studio-card" data-search="ai avatar talking singing dancing"><div class="card-icon pink">◉</div><h3>AI Avatar Studio</h3><p>Create talking, singing and dancing avatars with consent.</p><button data-page="avatars">Open studio <span>→</span></button></article>
+          <article class="studio-card" data-search="wallpaper thumbnail cover poster design 3d"><div class="card-icon blue">✧</div><h3>Design & Wallpapers</h3><p>Make thumbnails, covers, posters and living wallpapers.</p><button data-page="design">Open studio <span>→</span></button></article>
+          <article class="studio-card" data-search="writing grammar read aloud text speech"><div class="card-icon green">✎</div><h3>Writing & Read Aloud</h3><p>Improve writing, correct grammar and listen to your text.</p><button data-page="writing">Open tools <span>→</span></button></article>
+          <article class="studio-card" data-search="projects saved drafts"><div class="card-icon slate">▧</div><h3>My Projects</h3><p>Keep your creative work organized in one place.</p><button data-page="projects">View projects <span>→</span></button></article>
+          <article class="studio-card" data-search="share publish social export"><div class="card-icon orange">↗</div><h3>Share & Publish</h3><p>Prepare exports and share to your favourite platforms.</p><button data-page="share">Open centre <span>→</span></button></article>
+        </div>
+        <div class="section-head recent-head"><div><h2>Recent projects</h2><p>Your latest work will appear here.</p></div><button class="text-btn" data-page="projects">View all →</button></div>
+        <div class="empty-state" id="recentEmpty"><div class="empty-icon">✦</div><b>Your creative journey starts here</b><p>Create your first project and it will appear in this space.</p></div>
+        <div class="project-list" id="recentProjects"></div>
+      </section>
+
+      <section class="page" id="page-generic">
+        <div class="page-intro"><div class="eyebrow">IZZY KENTIS STUDIO</div><h1 id="genericTitle">Video Studio</h1><p id="genericDescription">Your creative workspace.</p></div>
+        <div class="tool-layout">
+          <div class="tool-main">
+            <div class="panel"><div class="panel-head"><div><h2 id="panelTitle">Start creating</h2><p>Choose a starting point for your project.</p></div><span class="pill">WORKSPACE</span></div>
+              <div class="dropzone" id="dropzone"><div class="upload-symbol">↑</div><h3>Bring your media into the studio</h3><p>Choose a file from your device to begin. Your media stays yours.</p><label class="secondary upload-label">Choose file<input id="mediaInput" type="file" accept="image/*,video/*,audio/*,.txt,.srt" multiple></label><small id="fileFeedback">Supported formats depend on the selected tool.</small></div>
+              <div class="selected-files" id="selectedFiles"></div>
+            </div>
+            <div class="panel"><div class="panel-head"><div><h2>Workspace tools</h2><p>These controls are interface starters; processing services connect in the next development phase.</p></div></div><div class="action-grid" id="actionGrid"></div></div>
+          </div>
+          <aside class="panel side-panel"><h3>Project settings</h3><label>Project name<input id="projectName" placeholder="Untitled project"></label><label>Canvas / output size<select id="aspect"><option>16:9 · YouTube</option><option>9:16 · Shorts / Reels</option><option>1:1 · Square</option><option>4:5 · Portrait</option><option>Custom</option></select></label><label>Quality<select><option>1080p HD</option><option>720p</option><option>4K (when supported)</option></select></label><button class="primary full" id="saveProjectBtn">Save project</button><p class="fine-print">Saving in this prototype stores project details in this browser only. Cloud storage and accounts are not connected yet.</p></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="projectDialog">
+    <form method="dialog" id="projectForm">
+      <div class="dialog-top"><div class="eyebrow">NEW CREATION</div><button class="close" aria-label="Close">×</button></div>
+      <h2>What are we creating?</h2><p>Give your new project a name and choose a studio.</p>
+      <label>Project name<input id="newName" required placeholder="My new creation"></label>
+      <label>Choose a studio<select id="newType"><option value="video">Video Studio</option><option value="music">Music Video Maker</option><option value="captions">Captions & Karaoke</option><option value="avatars">AI Avatar Studio</option><option value="design">Design & Wallpapers</option><option value="writing">Writing & Read Aloud</option></select></label>
+      <button class="primary full" id="createProjectConfirm" value="create">Create project</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
 </body>
 </html>
