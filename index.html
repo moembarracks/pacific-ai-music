@@ -93,6 +93,28 @@
       color: #9aadc2;
       font-size: 13px;
     }
+
+.pam-banner {
+  width: 100%;
+  overflow: hidden;
+  background: #071426;
+}.pam-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+.pam-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+@media(max-width: 600px) {
     @media(max-width: 600px) {
       .header { flex-direction: column; gap: 12px; }
       nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -117,16 +139,15 @@
   <a href="#contact">Contact</a>
 </nav>
 </header>
- <nav>
-    <a href="#about">About</a>
-    <a href="#artists">Artists</a>
-    <a href="#licensing">Licensing</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
 <main>
-  <section class="hero">
+
+<section class="pam-banner">
+  <img src="file_000000001e9481faa590977a26ba8132.png"
+       alt="Pacific AI Music Banner">
+</section>
+
+<section class="hero">
+  
     <div class="tag">A NEW ERA FOR PACIFIC MUSIC</div>
     <h1>Your Music.<br><span>Your Rights. Your World.</span></h1>
     <p>
