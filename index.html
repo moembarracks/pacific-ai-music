@@ -1553,6 +1553,81 @@ function pamSendAI() {
 </script>
 
 <!-- END PAM ALATHREEM AI ASSISTANT 1.0 -->
+  
+<!-- PAM ALATHREEM AI INTELLIGENCE UPGRADE 2.0 -->
+<script>
+function pamSendAI() {
+  const input = document.getElementById("alathreem-input");
+  const messages = document.getElementById("alathreem-messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const q = question.toLowerCase();
+
+  function addMessage(text, className) {
+    const div = document.createElement("div");
+    div.className = "alathreem-msg " + className;
+    div.textContent = text;
+    messages.appendChild(div);
+  }
+
+  addMessage(question, "alathreem-user");
+  input.value = "";
+
+  let reply = "";
+
+  // 1. Earnings and royalties
+  if (/earn|earning|money|payment|royalt|income|85.?15|15.?85/.test(q)) {
+    reply = "PAM's planned revenue model allocates 85% to the creator rights-owner pool and 15% to PAM. Artist earnings, eligible deductions and payments will be explained transparently through the platform.";
+
+  // 2. Artist registration
+  } else if (/register|registration|sign up|join pam|become an artist/.test(q)) {
+    reply = "Welcome to PAM! Artists will be able to create an account, provide their creator details, verify their identity and submit original music for review.";
+
+  // 3. Music submission
+  } else if (/submit|upload|send music|song upload|audio|mp3|wav/.test(q)) {
+    reply = "PAM's Creator Submission Centre is designed for original music, WAV or MP3 audio, artwork, lyrics and ownership evidence. Make sure you have the necessary rights before submitting.";
+
+  // 4. Copyright and ownership
+  } else if (/copyright|ownership|own the song|protect my music|stolen music/.test(q)) {
+    reply = "PAM supports creators in documenting original music ownership through submission records and supporting evidence. Keep your original project files, lyrics and creation records.";
+
+  // 5. Licensing
+  } else if (/licens|commercial use|permission|music rights/.test(q)) {
+    reply = "PAM aims to connect creators with music licensing opportunities. Licensing permissions, usage terms and artist approval must be respected before music is used.";
+
+  // 6. Tok Pisin
+  } else if (/tok pisin|tokples|wantok/.test(q)) {
+    reply = "Gutpela de! Mi Alathreem, helpa bilong Pacific AI Music. Mi stap long rot bilong kisim strongpela Tok Pisin support. Askim mi long PAM, musik, copyright o artist registration.";
+
+  // 7. AI music
+  } else if (/artificial intelligence| ai music|suno|fl studio|music production/.test(q)) {
+    reply = "PAM supports the development of AI-assisted music creation while respecting creator rights, original contributions and applicable licensing conditions.";
+
+  // 8. Greeting
+  } else if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q)) {
+    reply = "Hello! Welcome to Pacific AI Music! I am Alathreem, your PAM assistant. Ask me about artists, music submissions, copyright, licensing or earnings.";
+
+  // 9. Help
+  } else if (/help|what can you do|who are you/.test(q)) {
+    reply = "I am Alathreem, PAM's digital assistant. I can guide you through artist registration, original music submissions, copyright evidence, licensing, royalties and PAM information.";
+
+  // 10. General response
+  } else {
+    reply = "Thank you for your question! I am Alathreem 2.0. I am still expanding my knowledge of Pacific AI Music. Please try asking about artist registration, earnings, copyright, music submissions or licensing.";
+  }
+
+  setTimeout(function() {
+    addMessage("🤖 Alathreem 2.0: " + reply, "");
+    messages.scrollTop = messages.scrollHeight;
+  }, 300);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+<!-- END PAM ALATHREEM AI INTELLIGENCE UPGRADE 2.0 -->
+
 
 </body>
 </html>
