@@ -80,4 +80,66 @@ document.addEventListener("DOMContentLoaded", function () {
     "Pacific AI Music Upgrade 1.0 initialized successfully."
   );
 
+  // PAM UPGRADE 6.1: AUDIO & EVIDENCE UPLOAD SYSTEM
+
+  const pamAudioForm = document.getElementById("pam-audio-form");
+
+  if (pamAudioForm) {
+
+    const pamStatus = document.createElement("div");
+    pamStatus.id = "pam-upload-status";
+    pamStatus.style.marginTop = "20px";
+    pamStatus.style.padding = "15px";
+    pamStatus.style.borderRadius = "8px";
+    pamAudioForm.appendChild(pamStatus);
+
+    pamAudioForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const artist = document.getElementById("pam-artist-name").value.trim();
+      const song = document.getElementById("pam-song-title").value.trim();
+      const audio = document.getElementById("pam-audio-file").files[0];
+      const artwork = document.getElementById("pam-artwork-file").files[0];
+      const rights = document.getElementById("pam-rights-confirmation").checked;
+
+      if (!artist || !song || !audio || !rights) {
+        pamStatus.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      const allowedAudio = /\.(mp3|wav)$/i;
+
+      if (!allowedAudio.test(audio.name)) {
+        pamStatus.textContent = "Please select an MP3 or WAV audio file.";
+        return;
+      }
+
+      if (audio.size > 25 * 1024 * 1024) {
+        pamStatus.textContent = "Audio file must not exceed 25 MB.";
+        return;
+      }
+
+      if (artwork) {
+        if (!artwork.type.startsWith("image/")) {
+          pamStatus.textContent = "Please select a valid image.";
+          return;
+        }
+
+        if (artwork.size > 10 * 1024 * 1024) {
+          pamStatus.textContent = "Artwork must not exceed 10 MB.";
+          return;
+        }
+      }
+
+      pamStatus.textContent =
+        "Submission preview prepared successfully! Artist: " +
+        artist + " | Song: " + song +
+        ". Your files have NOT been uploaded to a server. Secure submission processing is coming soon.";
+
+    });
+
+  }
+
+  // END PAM UPGRADE 6.1 JAVASCRIPT
+
 });
