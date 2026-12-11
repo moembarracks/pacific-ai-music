@@ -1629,6 +1629,316 @@ function pamSendAI() {
 <!-- END PAM ALATHREEM AI INTELLIGENCE UPGRADE 2.0 -->
 
 
+<!-- PAM COPYRIGHT PROTECTION CENTRE 1.0 START -->
+
+<style>
+#pam-copyright-centre {
+  background: linear-gradient(145deg,#071629,#102b49);
+  color: #fff;
+  padding: 28px 18px;
+  margin: 30px auto;
+  border: 1px solid #1c547b;
+  border-radius: 18px;
+  max-width: 1100px;
+  font-family: Arial,sans-serif;
+}
+#pam-copyright-centre h2 {
+  color: #55dfff;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+#pam-copyright-centre h3 {
+  color: #ffd166;
+  margin-top: 22px;
+}
+#pam-copyright-centre .pam-cpc-intro {
+  color: #c6d8e9;
+  line-height: 1.6;
+}
+#pam-copyright-centre .pam-cpc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+#pam-copyright-centre .pam-cpc-card {
+  background: #102f4e;
+  border: 1px solid #28618a;
+  border-radius: 12px;
+  padding: 16px;
+}
+#pam-copyright-centre label {
+  display: block;
+  margin: 13px 0 6px;
+  color: #d9eafa;
+  font-weight: bold;
+}
+#pam-copyright-centre input,
+#pam-copyright-centre select,
+#pam-copyright-centre textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #47718e;
+  background: #f4f8fc;
+  color: #102030;
+  font-size: 15px;
+}
+#pam-copyright-centre textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+#pam-copyright-centre .pam-cpc-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+  margin: 18px 0;
+}
+#pam-copyright-centre .pam-cpc-check input {
+  width: auto;
+  margin-top: 4px;
+}
+#pam-copyright-centre button {
+  background: #00b9e8;
+  color: #041729;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+#pam-copyright-centre .pam-cpc-record {
+  background: #102f4e;
+  border-left: 4px solid #00c6ef;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#pam-copyright-centre .pam-cpc-small {
+  color: #a9c2d7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+</style>
+
+<section id="pam-copyright-centre">
+
+  <h2>🛡️ Copyright Protection Centre</h2>
+  <p class="pam-cpc-intro">
+    Music ownership and evidence management.
+    Register your music details, document your creative
+    contributions and organise supporting evidence.
+  </p>
+
+  <div class="pam-cpc-grid">
+    <div class="pam-cpc-card">
+      <h3>🎵 Music Ownership</h3>
+      Record songwriters, composers, producers and rights owners.
+    </div>
+    <div class="pam-cpc-card">
+      <h3>📁 Evidence Records</h3>
+      Document lyrics, drafts, recordings and project files.
+    </div>
+    <div class="pam-cpc-card">
+      <h3>🤖 AI Transparency</h3>
+      Declare AI tools and your human creative contributions.
+    </div>
+    <div class="pam-cpc-card">
+      <h3>⚖️ Copyright Claims</h3>
+      Prepare information for future copyright dispute reviews.
+    </div>
+  </div>
+
+  <h3>Submit a Music Ownership Record</h3>
+
+  <form id="pam-cpc-form">
+
+    <label for="pam-cpc-title">Song or Music Title *</label>
+    <input id="pam-cpc-title" required maxlength="150"
+      placeholder="Enter your song title">
+
+    <label for="pam-cpc-creator">Creator / Rights Owner Name *</label>
+    <input id="pam-cpc-creator" required maxlength="150"
+      placeholder="Full name or artist name">
+
+    <label for="pam-cpc-role">Your Creative Role *</label>
+    <select id="pam-cpc-role" required>
+      <option value="">Select your role</option>
+      <option>Songwriter</option>
+      <option>Composer</option>
+      <option>Recording Artist</option>
+      <option>Music Producer</option>
+      <option>Multiple Creative Roles</option>
+      <option>Other / Rights Owner</option>
+    </select>
+
+    <label for="pam-cpc-ownership">Ownership Arrangement *</label>
+    <select id="pam-cpc-ownership" required>
+      <option value="">Select ownership type</option>
+      <option>100% Individual Ownership</option>
+      <option>Shared / Joint Ownership</option>
+      <option>Authorised Rights Representative</option>
+      <option>Ownership Under Agreement</option>
+      <option>Ownership Not Yet Confirmed</option>
+    </select>
+
+    <label for="pam-cpc-date">Creation Date (if known)</label>
+    <input id="pam-cpc-date" type="date">
+
+    <label for="pam-cpc-ai">AI Tools Used</label>
+    <input id="pam-cpc-ai"
+      placeholder="e.g. Suno, FL Studio, other, or None">
+
+    <label for="pam-cpc-contribution">Describe Your Original Creative Contribution *</label>
+    <textarea id="pam-cpc-contribution" required
+      placeholder="Describe your lyrics, melody, composition, performance, production or other original work."></textarea>
+
+    <label for="pam-cpc-evidence">Evidence Available</label>
+    <textarea id="pam-cpc-evidence"
+      placeholder="e.g. Original lyrics, voice recording, project file, dated draft, collaboration agreement."></textarea>
+
+    <label for="pam-cpc-files">Evidence File Names (record only)</label>
+    <input id="pam-cpc-files" type="file" multiple>
+    <p class="pam-cpc-small">
+      This prototype displays selected file names only.
+      It does not upload or securely store your evidence files.
+    </p>
+
+    <label class="pam-cpc-check">
+      <input id="pam-cpc-declaration" type="checkbox" required>
+      <span>
+        I declare that the information I have submitted is
+        accurate to the best of my knowledge, and I have
+        authority to make this declaration.
+      </span>
+    </label>
+
+    <button type="submit">Save Ownership Record</button>
+
+  </form>
+
+  <h3>My Ownership Records</h3>
+  <p class="pam-cpc-small">
+    Records saved in this prototype are stored only in this
+    browser on this device. They are not independently verified.
+  </p>
+
+  <div id="pam-cpc-records">
+    <p class="pam-cpc-intro">No ownership records saved yet.</p>
+  </div>
+
+  <h3>Important Copyright Notice</h3>
+  <p class="pam-cpc-intro">
+    A PAM ownership record is an internal evidence-management
+    record, not a government copyright registration,
+    independent verification or legal guarantee of ownership.
+    Disputed or shared rights may require additional documents
+    and professional review.
+  </p>
+
+  <p class="pam-cpc-small">
+    Pacific AI Music | Copyright Protection Centre 1.0
+  </p>
+
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById("pam-cpc-form");
+  const recordsBox = document.getElementById("pam-cpc-records");
+  if (!form || !recordsBox) return;
+
+  const storageKey = "pamCopyrightRecords";
+  let records = [];
+
+  try {
+    records = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (!Array.isArray(records)) records = [];
+  } catch (error) {
+    records = [];
+  }
+
+  function showRecords() {
+    recordsBox.replaceChildren();
+
+    if (!records.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No ownership records saved yet.";
+      recordsBox.appendChild(empty);
+      return;
+    }
+
+    records.forEach(function (record) {
+      const card = document.createElement("div");
+      card.className = "pam-cpc-record";
+
+      const heading = document.createElement("strong");
+      heading.textContent = record.title;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Record: " + record.id +
+        " | Creator: " + record.creator +
+        " | Role: " + record.role +
+        " | Ownership: " + record.ownership;
+
+      const status = document.createElement("p");
+      status.className = "pam-cpc-small";
+      status.textContent =
+        "Draft evidence record — not independently verified.";
+
+      card.append(heading, details, status);
+      recordsBox.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const record = {
+      id: "PAM-CP-" + Date.now(),
+      title: document.getElementById("pam-cpc-title").value.trim(),
+      creator: document.getElementById("pam-cpc-creator").value.trim(),
+      role: document.getElementById("pam-cpc-role").value,
+      ownership: document.getElementById("pam-cpc-ownership").value,
+      date: document.getElementById("pam-cpc-date").value,
+      aiTools: document.getElementById("pam-cpc-ai").value.trim(),
+      contribution: document.getElementById("pam-cpc-contribution").value.trim(),
+      evidence: document.getElementById("pam-cpc-evidence").value.trim(),
+      fileNames: Array.from(
+        document.getElementById("pam-cpc-files").files
+      ).map(function (file) {
+        return file.name;
+      }),
+      savedAt: new Date().toISOString(),
+      status: "Draft — not independently verified"
+    };
+
+    records.push(record);
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(records));
+    } catch (error) {
+      records.pop();
+      alert("Unable to save this record in your browser.");
+      return;
+    }
+
+    showRecords();
+    form.reset();
+    alert("Your draft ownership record has been saved on this device.");
+  });
+
+  showRecords();
+})();
+</script>
+
+<!-- PAM COPYRIGHT PROTECTION CENTRE 1.0 END -->
+
 </body>
 </html>
 
