@@ -1276,6 +1276,74 @@
 
 <!-- END PAM UPGRADE 10.0 -->
 
+<!-- PAM UPGRADE 6.1: AUDIO & EVIDENCE UPLOAD SYSTEM -->
+
+<section class="section statement" id="pam-audio-upload">
+
+  <div class="section-content">
+
+    <p class="eyebrow">PACIFIC AI MUSIC</p>
+
+    <h2>Audio & Evidence Upload Centre</h2>
+
+    <p>
+      Submit your original music, artwork, lyrics
+      and supporting ownership evidence to PAM.
+    </p>
+
+    <form id="pam-audio-form">
+
+      <label>Artist / Creator Name</label>
+      <input type="text" id="pam-artist-name"
+        placeholder="Enter your artist name" required>
+
+      <label>Song Title</label>
+      <input type="text" id="pam-song-title"
+        placeholder="Enter your song title" required>
+
+      <label>Audio File (WAV or MP3)</label>
+      <input type="file" id="pam-audio-file"
+        accept=".wav,.mp3,audio/wav,audio/mpeg" required>
+
+      <label>Song Artwork</label>
+      <input type="file" id="pam-artwork-file"
+        accept="image/*">
+
+      <label>Song Lyrics</label>
+      <textarea id="pam-song-lyrics"
+        placeholder="Enter your original lyrics"></textarea>
+
+      <label>AI Tools Used (if applicable)</label>
+      <input type="text" id="pam-ai-tools"
+        placeholder="e.g. Suno, FL Studio">
+
+      <label>Ownership Evidence / Notes</label>
+      <textarea id="pam-ownership-evidence"
+        placeholder="Describe your ownership and supporting evidence"></textarea>
+
+      <label>
+        <input type="checkbox" id="pam-rights-confirmation" required>
+        I confirm that I have the necessary rights and permissions
+        to submit this content.
+      </label>
+
+      <button type="submit">
+        Submit Music for PAM Review
+      </button>
+
+    </form>
+
+    <p>
+      Submission preview only. Secure uploads and live
+      submission processing will be activated in a future release.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- END PAM UPGRADE 6.1 -->
+
 <footer>
   <div class="logo">PACIFIC <span>AI MUSIC</span></div>
   <p>© 2026 Pacific AI Music. All rights reserved.</p>
