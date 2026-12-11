@@ -1352,6 +1352,208 @@
 </footer>
 
 <script src="app.js"></script>
+  
+<!-- PAM ALATHREEM AI ASSISTANT 1.0 -->
+<style>
+#alathreem-button {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:9999;
+  background:#087ee8;
+  color:white;
+  border:0;
+  border-radius:50px;
+  padding:15px 20px;
+  font-weight:bold;
+  font-size:15px;
+  box-shadow:0 4px 18px #087ee888;
+}
+#alathreem-panel {
+  display:none;
+  position:fixed;
+  z-index:9998;
+  right:15px;
+  bottom:85px;
+  width:310px;
+  max-width:calc(100vw - 30px);
+  height:420px;
+  max-height:65vh;
+  background:#071b32;
+  color:white;
+  border:1px solid #168de9;
+  border-radius:16px;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+}
+#alathreem-head {
+  background:#075da8;
+  padding:15px;
+  font-weight:bold;
+}
+#alathreem-messages {
+  height:275px;
+  overflow-y:auto;
+  padding:12px;
+  font-size:14px;
+}
+.alathreem-msg {
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  background:#123654;
+  overflow-wrap:anywhere;
+}
+.alathreem-user {
+  background:#075da8;
+  text-align:right;
+}
+#alathreem-controls {
+  display:flex;
+  padding:8px;
+  gap:5px;
+}
+#alathreem-input {
+  flex:1;
+  min-width:0;
+  padding:10px;
+  border-radius:8px;
+  border:0;
+}
+#alathreem-send {
+  background:#08a9d6;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px;
+}
+</style>
+
+<button id="alathreem-button" onclick="pamToggleAI()">
+  🤖 Ask Alathreem
+</button>
+
+<div id="alathreem-panel">
+  <div id="alathreem-head">
+    🤖 ALATHREEM AI
+    <span style="float:right;cursor:pointer"
+      onclick="pamToggleAI()">✕</span>
+    <div style="font-size:11px;font-weight:normal">
+      Your Pacific AI Music Assistant
+    </div>
+  </div>
+
+  <div id="alathreem-messages">
+    <div class="alathreem-msg">
+      Welcome to Pacific AI Music! 🌏🎵
+
+      I am Alathreem, your PAM assistant.
+      How can I help you today?
+    </div>
+  </div>
+
+  <div id="alathreem-controls">
+    <input id="alathreem-input"
+      placeholder="Ask me anything..."
+      onkeydown="if(event.key==='Enter')pamSendAI()">
+    <button id="alathreem-send"
+      onclick="pamSendAI()">Send</button>
+  </div>
+</div>
+
+<script>
+function pamToggleAI() {
+  const panel =
+    document.getElementById("alathreem-panel");
+
+  panel.style.display =
+    panel.style.display === "block"
+      ? "none"
+      : "block";
+}
+
+function pamSendAI() {
+  const input =
+    document.getElementById("alathreem-input");
+
+  const messages =
+    document.getElementById("alathreem-messages");
+
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  function addMessage(text, className) {
+    const div = document.createElement("div");
+    div.className = "alathreem-msg " + className;
+    div.textContent = text;
+    messages.appendChild(div);
+  }
+
+  addMessage(question, "alathreem-user");
+  input.value = "";
+
+  const q = question.toLowerCase();
+  let reply = "";
+
+  if (
+    q.includes("hello") ||
+    q.includes("hi") ||
+    q.includes("good morning")
+  ) {
+    reply =
+      "Hello! Welcome to PAM. How can I assist you today?";
+
+  } else if (q.includes("tok pisin")) {
+    reply =
+      "Tok Pisin support is part of the Alathreem multilingual development plan.";
+
+  } else if (
+    q.includes("register") ||
+    q.includes("artist")
+  ) {
+    reply =
+      "Welcome, artist! PAM is designed to help creators register, submit original music and manage their work.";
+
+  } else if (
+    q.includes("copyright") ||
+    q.includes("ownership")
+  ) {
+    reply =
+      "PAM supports original music ownership submissions and evidence records. Always provide accurate ownership information.";
+
+  } else if (
+    q.includes("payment") ||
+    q.includes("royalt") ||
+    q.includes("earning")
+  ) {
+    reply =
+      "PAM's planned revenue model is 85% for creators and 15% PAM commission, subject to platform payment rules.";
+
+  } else if (q.includes("licens")) {
+    reply =
+      "PAM aims to connect music creators with licensing opportunities. Artist approval and licensing terms are important.";
+
+  } else if (q.includes("help")) {
+    reply =
+      "I can guide you with artist registration, music submissions, copyright, licensing and PAM information.";
+
+  } else {
+    reply =
+      "Thank you for your question! I am the first PAM assistant prototype. My full AI connection and multilingual intelligence are planned for a future upgrade.";
+  }
+
+  setTimeout(function() {
+    addMessage("🤖 Alathreem: " + reply, "");
+    messages.scrollTop = messages.scrollHeight;
+  }, 400);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+<!-- END PAM ALATHREEM AI ASSISTANT 1.0 -->
+
 </body>
 </html>
-8
+
