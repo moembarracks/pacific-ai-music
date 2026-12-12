@@ -743,93 +743,398 @@
 </section>
 <!-- END PAM UPGRADE 6.1 -->
 
-<!-- PAM UPGRADE 7.0: CREATOR STUDIO -->
+
+<!-- PAM UPGRADE 7.1: PROFESSIONAL CREATOR STUDIO -->
+<style>
+#creator-studio {
+  background: linear-gradient(145deg, #071426, #102b49);
+  color: #f4f8ff;
+  padding: 65px 0;
+}
+#creator-studio .pam-dashboard {
+  background: #0c1d32;
+  border: 1px solid #24415f;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+#creator-studio .pam-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+#creator-studio .pam-tag {
+  color: #45d9ff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+#creator-studio h2 {
+  color: #fff;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 10px 0;
+}
+#creator-studio h3 {
+  color: #fff;
+}
+#creator-studio .pam-muted {
+  color: #a9bed3;
+}
+#creator-studio .pam-status {
+  background: #173b50;
+  color: #5ce5c1;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+#creator-studio .pam-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+#creator-studio .pam-nav a {
+  color: #d8eaff;
+  text-decoration: none;
+  background: #142b45;
+  border: 1px solid #294966;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#creator-studio .pam-nav a:hover {
+  background: #087da8;
+}
+#creator-studio .pam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+#creator-studio .pam-card {
+  background: #142b45;
+  border: 1px solid #294966;
+  border-radius: 13px;
+  padding: 19px;
+  min-width: 0;
+}
+#creator-studio .pam-card p {
+  color: #a9bed3;
+  font-size: 14px;
+}
+#creator-studio .pam-number {
+  color: #51dcff;
+  font-size: 27px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+#creator-studio .pam-wide {
+  margin: 20px 0;
+}
+#creator-studio .pam-chart {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  height: 145px;
+  padding: 15px 5px 0;
+  border-bottom: 1px solid #45617a;
+}
+#creator-studio .pam-bar {
+  flex: 1;
+  min-width: 10px;
+  background: linear-gradient(#43d9ff, #087da8);
+  border-radius: 6px 6px 0 0;
+}
+#creator-studio .pam-chart-labels {
+  display: flex;
+  justify-content: space-around;
+  color: #a9bed3;
+  font-size: 11px;
+  margin-top: 9px;
+}
+#creator-studio .pam-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #29435e;
+  padding: 13px 0;
+}
+#creator-studio .pam-pill {
+  color: #55dfc0;
+  background: #173d43;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+#creator-studio .pam-notice {
+  border-left: 4px solid #43d9ff;
+  background: #102d46;
+  padding: 16px;
+  border-radius: 8px;
+  color: #c5d9eb;
+  margin-top: 25px;
+  font-size: 13px;
+}
+#creator-studio .pam-heading {
+  margin: 32px 0 12px;
+  color: #55ddff;
+  font-size: 20px;
+}
+#creator-studio .pam-small {
+  font-size: 12px;
+  color: #91abc3;
+}
+@media(max-width:600px) {
+  #creator-studio .pam-dashboard {
+    padding: 15px;
+  }
+  #creator-studio .pam-card {
+    padding: 15px;
+  }
+}
+</style>
+
 <section class="section statement" id="creator-studio">
+<div class="container">
 
-  <div class="container">
-    <span class="tag">PAM CREATOR CENTRE</span>
+  <div class="pam-top">
+    <div>
+      <span class="pam-tag">PACIFIC AI MUSIC</span>
+      <h2>Creator Studio</h2>
+      <p class="pam-muted">Your Music. Your Audience. Your Earnings.</p>
+    </div>
+    <span class="pam-status">● Preview Dashboard</span>
+  </div>
 
-    <h2>PAM Upgrade 7.0</h2>
-    <h3>Creator Studio — Your Music. Your Audience. Your Earnings.</h3>
+  <div class="pam-dashboard">
 
-    <p>
-      Your personal workspace to manage your creative catalogue,
-      understand your audience and monitor your business performance.
-    </p>
-
-    <div class="card">
-      <h3>Creator Overview</h3>
-      <p>Welcome to your future PAM Creator Studio.</p>
-      <p>Account Status: Preview</p>
-      <p>Creator Profile: Coming Soon</p>
+    <div class="pam-top">
+      <div>
+        <h3>Welcome to Your Creator Workspace</h3>
+        <p class="pam-muted">Your creative business, all in one place.</p>
+      </div>
+      <span class="pam-pill">Creator Account Preview</span>
     </div>
 
-    <div class="card">
-      <h3>My Music Library</h3>
-      <p>Manage your submitted songs, videos and creative works.</p>
-      <p>Published Works: —</p>
-      <p>Pending Reviews: —</p>
-      <p>Rejected Submissions: —</p>
+    <nav class="pam-nav">
+      <a href="#pam-overview">Overview</a>
+      <a href="#pam-catalogue">My Catalogue</a>
+      <a href="#pam-analytics">Analytics</a>
+      <a href="#pam-earnings">Earnings</a>
+      <a href="#pam-licensing">Licensing</a>
+      <a href="#pam-notifications">Notifications</a>
+    </nav>
+
+    <h3 class="pam-heading" id="pam-overview">Creator Overview</h3>
+
+    <div class="pam-grid">
+      <div class="pam-card">
+        <p>Total Plays</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Lifetime listening activity</span>
+      </div>
+      <div class="pam-card">
+        <p>Video Views</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Audience video activity</span>
+      </div>
+      <div class="pam-card">
+        <p>Followers</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Your PAM audience</span>
+      </div>
+      <div class="pam-card">
+        <p>Creator Earnings</p>
+        <div class="pam-number">K —</div>
+        <span class="pam-small">Reported in PGK and USD</span>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Performance Analytics</h3>
-      <p>Track your creative performance over time.</p>
-      <p>Total Plays: —</p>
-      <p>Video Views: —</p>
-      <p>Watch Time: —</p>
-      <p>Audience Reach: —</p>
+    <h3 class="pam-heading" id="pam-catalogue">My Creative Catalogue</h3>
+
+    <div class="pam-grid">
+      <div class="pam-card">
+        <h3>♫ Music Library</h3>
+        <p>Manage songs, albums and releases.</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Published songs</span>
+      </div>
+      <div class="pam-card">
+        <h3>▶ Video Library</h3>
+        <p>Manage music videos and visual releases.</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Published videos</span>
+      </div>
+      <div class="pam-card">
+        <h3>▧ Photography & Art</h3>
+        <p>Manage photographs, designs and digital artwork.</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Creative works</span>
+      </div>
+      <div class="pam-card">
+        <h3>◈ Culture & Documentary</h3>
+        <p>Showcase Pacific stories, dance and culture.</p>
+        <div class="pam-number">—</div>
+        <span class="pam-small">Published projects</span>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Followers & Engagement</h3>
-      <p>Understand your listeners and audience activity.</p>
-      <p>Followers: —</p>
-      <p>Likes and Engagement: —</p>
-      <p>Listener Activity: Coming Soon</p>
+    <div class="pam-card pam-wide">
+      <h3>Submission & Review Centre</h3>
+      <div class="pam-row">
+        <span>Published works</span>
+        <strong>—</strong>
+      </div>
+      <div class="pam-row">
+        <span>Pending reviews</span>
+        <strong>—</strong>
+      </div>
+      <div class="pam-row">
+        <span>Rejected submissions</span>
+        <strong>—</strong>
+      </div>
+      <p class="pam-small">Creators will be able to track submission status and review feedback here.</p>
     </div>
 
-    <div class="card">
-      <h3>Creator Earnings</h3>
-      <p>Transparent creator revenue reporting.</p>
-      <p>Gross Eligible Revenue: —</p>
-      <p>PAM Commission: 15%</p>
-      <p>Creator Rights-Owner Pool: 85%</p>
-      <p>Available Balance: —</p>
-      <p>Minimum Monthly Payout: K50</p>
+    <h3 class="pam-heading" id="pam-analytics">Performance Analytics</h3>
+
+    <div class="pam-card pam-wide">
+      <h3>Audience Performance</h3>
+      <p>Visual reporting of plays and audience activity over time.</p>
+      <div class="pam-chart" aria-label="Illustrative analytics chart">
+        <div class="pam-bar" style="height:35%"></div>
+        <div class="pam-bar" style="height:55%"></div>
+        <div class="pam-bar" style="height:43%"></div>
+        <div class="pam-bar" style="height:75%"></div>
+        <div class="pam-bar" style="height:62%"></div>
+        <div class="pam-bar" style="height:90%"></div>
+        <div class="pam-bar" style="height:70%"></div>
+      </div>
+      <div class="pam-chart-labels">
+        <span>Week 1</span>
+        <span>Week 2</span>
+        <span>Week 3</span>
+        <span>Week 4</span>
+      </div>
+      <p class="pam-small">Illustrative design only — not live performance data.</p>
     </div>
 
-    <div class="card">
-      <h3>Subscriptions & Licensing</h3>
-      <p>Monitor subscriptions attributable to your content.</p>
-      <p>Subscriber Activity: —</p>
-      <p>Licensing Requests: —</p>
-      <p>Licensing Sales: —</p>
+    <div class="pam-grid">
+      <div class="pam-card">
+        <h3>Audience Reach</h3>
+        <div class="pam-number">—</div>
+        <p>Listener and viewer reach.</p>
+      </div>
+      <div class="pam-card">
+        <h3>Watch Time</h3>
+        <div class="pam-number">—</div>
+        <p>Total video viewing time.</p>
+      </div>
+      <div class="pam-card">
+        <h3>Engagement</h3>
+        <div class="pam-number">—</div>
+        <p>Likes, comments and interactions.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Payout History</h3>
-      <p>Review your monthly creator payments.</p>
-      <p>Payment Records: Coming Soon</p>
-      <p>Payment Currency: PGK / USD</p>
+    <h3 class="pam-heading" id="pam-earnings">Creator Financial Centre</h3>
+
+    <div class="pam-grid">
+      <div class="pam-card">
+        <p>Creator Rights-Owner Pool</p>
+        <div class="pam-number">85%</div>
+        <p>Creator share of eligible revenue.</p>
+      </div>
+      <div class="pam-card">
+        <p>PAM Platform Commission</p>
+        <div class="pam-number">15%</div>
+        <p>PAM share of eligible revenue.</p>
+      </div>
+      <div class="pam-card">
+        <p>Available Balance</p>
+        <div class="pam-number">K —</div>
+        <p>Subject to verified financial records.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Creator Notifications</h3>
-      <p>Receive updates about reviews, earnings, licensing and PAM announcements.</p>
-      <p>Notifications: Coming Soon</p>
+    <div class="pam-card pam-wide">
+      <h3>Payout Management</h3>
+      <div class="pam-row">
+        <span>Minimum monthly payout</span>
+        <strong>K50</strong>
+      </div>
+      <div class="pam-row">
+        <span>Payment reporting</span>
+        <strong>PGK / USD</strong>
+      </div>
+      <div class="pam-row">
+        <span>Payout history</span>
+        <span class="pam-pill">Coming Soon</span>
+      </div>
+      <p class="pam-small">Creator payments will require verified accounts and secure payment processing.</p>
     </div>
 
-    <p>
-      <strong>Development notice:</strong>
-      This is a front-end dashboard preview. Live creator accounts,
-      analytics, financial records, licensing transactions and payouts
-      require secure backend services.
-    </p>
+    <h3 class="pam-heading" id="pam-licensing">Subscriptions & Licensing</h3>
+
+    <div class="pam-grid">
+      <div class="pam-card">
+        <h3>Subscriber Activity</h3>
+        <div class="pam-number">—</div>
+        <p>Subscriptions attributable to your content.</p>
+      </div>
+      <div class="pam-card">
+        <h3>Licensing Requests</h3>
+        <div class="pam-number">—</div>
+        <p>Review incoming licensing enquiries.</p>
+      </div>
+      <div class="pam-card">
+        <h3>Licensing Sales</h3>
+        <div class="pam-number">—</div>
+        <p>Monitor approved licensing transactions.</p>
+      </div>
+    </div>
+
+    <h3 class="pam-heading" id="pam-notifications">Creator Notifications</h3>
+
+    <div class="pam-card">
+      <div class="pam-row">
+        <span>Submission review updates</span>
+        <span class="pam-pill">Planned</span>
+      </div>
+      <div class="pam-row">
+        <span>New earnings reports</span>
+        <span class="pam-pill">Planned</span>
+      </div>
+      <div class="pam-row">
+        <span>Licensing opportunities</span>
+        <span class="pam-pill">Planned</span>
+      </div>
+      <div class="pam-row">
+        <span>PAM announcements</span>
+        <span class="pam-pill">Planned</span>
+      </div>
+    </div>
+
+    <div class="pam-notice">
+      <strong>Development transparency:</strong>
+      This is the professional front-end preview of PAM Creator Studio.
+      Live accounts, real analytics, creator uploads, licensing transactions,
+      financial records and payouts will be connected through secure backend
+      services before public launch.
+    </div>
 
   </div>
+</div>
 </section>
+<!-- END PAM UPGRADE 7.1 -->
+
 <!-- END PAM UPGRADE 7.0 -->
+
 
 <!-- PAM UPGRADE 8.0: LISTENER & MUSIC MARKETPLACE -->
 <section class="section statement" id="music-marketplace">
