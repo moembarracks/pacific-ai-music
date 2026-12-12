@@ -2603,6 +2603,166 @@ function pamSendAI() {
 
 <!-- PAM COPYRIGHT PROTECTION CENTRE 1.0 END -->
 
+<!-- ==================================================
+ PAM UPGRADE 11.0
+ PRIVATE AI STUDIO
+ Founder Creative Workspace
+================================================== -->
+
+<section id="pam-ai-studio" class="pam-section" style="padding:45px 20px;background:linear-gradient(145deg,#071426,#102c49);color:#fff;border-radius:18px;margin:25px 0;">
+
+  <div style="text-align:center;max-width:850px;margin:auto;">
+    <div style="color:#42d9ff;font-weight:bold;letter-spacing:3px;">PAM CREATIVE TECHNOLOGY</div>
+    <h1 style="font-size:clamp(30px,5vw,48px);margin:15px 0;">PRIVATE AI STUDIO</h1>
+    <p style="color:#c5d9eb;font-size:17px;">Your ideas. Your sound. Your creative universe.</p>
+    <div style="display:inline-block;background:#123c58;padding:9px 18px;border-radius:30px;color:#42d9ff;margin:12px 0;">FOUNDER CREATIVE WORKSPACE</div>
+  </div>
+
+  <div style="max-width:1000px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">✍️</div>
+      <h3>AI Songwriting</h3>
+      <p style="color:#bdd0e1;">Develop original lyrics, song concepts, verses, choruses and bridges.</p>
+      <button onclick="pamStudioOpen('songwriting')" style="padding:11px 18px;background:#00a9df;color:white;border:0;border-radius:8px;">Open Studio</button>
+    </div>
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">🎹</div>
+      <h3>Melody & Chords</h3>
+      <p style="color:#bdd0e1;">Plan melodies, chord progressions, song keys and arrangements.</p>
+      <button onclick="pamStudioOpen('melody')" style="padding:11px 18px;background:#00a9df;color:white;border:0;border-radius:8px;">Open Studio</button>
+    </div>
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">🎤</div>
+      <h3>Vocal Harmony</h3>
+      <p style="color:#bdd0e1;">Plan lead vocals, backing vocals, tenor, baritone and bass harmonies.</p>
+      <button onclick="pamStudioOpen('vocals')" style="padding:11px 18px;background:#00a9df;color:white;border:0;border-radius:8px;">Open Studio</button>
+    </div>
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">🎼</div>
+      <h3>Instrumental Creator</h3>
+      <p style="color:#bdd0e1;">Develop backing-track concepts, rhythm patterns and instrumentation.</p>
+      <button onclick="pamStudioOpen('instrumental')" style="padding:11px 18px;background:#00a9df;color:white;border:0;border-radius:8px;">Open Studio</button>
+    </div>
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">🎚️</div>
+      <h3>FL Studio Workflow</h3>
+      <p style="color:#bdd0e1;">Prepare projects for editing, mixing and mastering in FL Studio Mobile.</p>
+      <a href="https://www.image-line.com/fl-studio/" target="_blank" rel="noopener" style="display:inline-block;padding:11px 18px;background:#00a9df;color:white;text-decoration:none;border-radius:8px;">Visit FL Studio</a>
+    </div>
+
+    <div style="background:#102b46;padding:22px;border-radius:15px;border:1px solid #245477;">
+      <div style="font-size:30px;">🎬</div>
+      <h3>Music Video Studio</h3>
+      <p style="color:#bdd0e1;">Plan music videos, storyboards, visual concepts and lip-sync projects.</p>
+      <button onclick="pamStudioOpen('video')" style="padding:11px 18px;background:#00a9df;color:white;border:0;border-radius:8px;">Open Studio</button>
+    </div>
+
+  </div>
+
+  <div style="max-width:850px;margin:25px auto;background:#102b46;padding:24px;border-radius:15px;border:1px solid #245477;">
+    <h2>🗂️ Private Project Library</h2>
+    <p style="color:#bdd0e1;">Organise your songwriting ideas and creative projects on this device.</p>
+    <label for="pam-project-name">Project name</label>
+    <input id="pam-project-name" type="text" placeholder="Enter your song or project name" style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0;background:#071426;color:white;border:1px solid #42647e;border-radius:8px;">
+    <label for="pam-project-notes">Creative notes</label>
+    <textarea id="pam-project-notes" rows="4" placeholder="Write your lyrics, concepts or production notes..." style="width:100%;box-sizing:border-box;padding:13px;margin:10px 0;background:#071426;color:white;border:1px solid #42647e;border-radius:8px;"></textarea>
+    <button onclick="pamSaveProject()" style="padding:12px 20px;background:#00a9df;color:white;border:0;border-radius:8px;">Save Project</button>
+    <div id="pam-project-status" style="margin-top:12px;color:#42d9ff;" aria-live="polite"></div>
+    <div id="pam-project-list" style="margin-top:18px;"></div>
+  </div>
+
+  <div id="pam-studio-workspace" style="display:none;max-width:850px;margin:25px auto;background:#102b46;padding:24px;border-radius:15px;border:1px solid #42d9ff;">
+    <h2 id="pam-studio-title">Creative Workspace</h2>
+    <p id="pam-studio-description" style="color:#bdd0e1;"></p>
+    <button onclick="pamStudioClose()" style="padding:10px 18px;background:#31516d;color:white;border:0;border-radius:8px;">Close Workspace</button>
+  </div>
+
+  <div style="max-width:850px;margin:25px auto;text-align:center;background:#071426;padding:20px;border-radius:12px;">
+    <h3 style="color:#42d9ff;">Founder Release Authority</h3>
+    <p style="color:#bdd0e1;">All original projects remain subject to founder review and approval before any authorised commercial release.</p>
+    <strong>PRIVATE CREATIVE WORKSPACE · PAM 11.0</strong>
+  </div>
+
+</section>
+
+<script>
+(function(){
+  const studioDescriptions = {
+    songwriting:["AI Songwriting Studio","Develop original song concepts, lyrics, verses and choruses. AI assistance will be connected in a future development phase."],
+    melody:["Melody & Chords","Plan musical keys, chord progressions and melody structures."],
+    vocals:["Vocal Harmony Studio","Arrange lead vocals and supporting harmonies."],
+    instrumental:["Instrumental Creator","Plan rhythms, basslines, instruments and backing tracks."],
+    video:["Music Video Preparation","Develop storyboards, visual concepts and music-video production plans."]
+  };
+
+  window.pamStudioOpen = function(type){
+    const item = studioDescriptions[type];
+    if(!item) return;
+    document.getElementById("pam-studio-title").textContent=item[0];
+    document.getElementById("pam-studio-description").textContent=item[1];
+    document.getElementById("pam-studio-workspace").style.display="block";
+    document.getElementById("pam-studio-workspace").scrollIntoView({behavior:"smooth"});
+  };
+
+  window.pamStudioClose = function(){
+    document.getElementById("pam-studio-workspace").style.display="none";
+  };
+
+  function renderProjects(){
+    const list=document.getElementById("pam-project-list");
+    let projects=[];
+    try{projects=JSON.parse(localStorage.getItem("pam11projects")||"[]");}catch(e){}
+    list.innerHTML="";
+    projects.forEach((p,i)=>{
+      const card=document.createElement("div");
+      card.style.cssText="padding:12px;margin:10px 0;background:#071426;border-radius:8px;";
+      const heading=document.createElement("strong");
+      heading.textContent=p.name;
+      const notes=document.createElement("p");
+      notes.textContent=p.notes;
+      notes.style.color="#bdd0e1";
+      const remove=document.createElement("button");
+      remove.textContent="Delete";
+      remove.style.cssText="padding:7px 12px;background:#8c3344;color:white;border:0;border-radius:6px;";
+      remove.onclick=function(){
+        projects.splice(i,1);
+        localStorage.setItem("pam11projects",JSON.stringify(projects));
+        renderProjects();
+      };
+      card.append(heading,notes,remove);
+      list.appendChild(card);
+    });
+  }
+
+  window.pamSaveProject=function(){
+    const name=document.getElementById("pam-project-name").value.trim();
+    const notes=document.getElementById("pam-project-notes").value.trim();
+    const status=document.getElementById("pam-project-status");
+    if(!name){status.textContent="Please enter a project name.";return;}
+    try{
+      const projects=JSON.parse(localStorage.getItem("pam11projects")||"[]");
+      projects.push({name,notes});
+      localStorage.setItem("pam11projects",JSON.stringify(projects));
+      document.getElementById("pam-project-name").value="";
+      document.getElementById("pam-project-notes").value="";
+      status.textContent="Project saved on this device.";
+      renderProjects();
+    }catch(e){
+      status.textContent="Local storage unavailable. Please try again.";
+    }
+  };
+
+  renderProjects();
+})();
+</script>
+
+<!-- PAM UPGRADE 11.0 END -->
+
 </body>
 </html>
 
