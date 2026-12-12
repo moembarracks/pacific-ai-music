@@ -3270,6 +3270,396 @@ function pamSendAI() {
 
 <!-- PAM UPGRADE 12.0 END -->
 
+<!-- =========================================
+ PAM UPGRADE 13.0
+ ARTIST REGISTRATION & VERIFICATION CENTRE
+========================================= -->
+
+<section id="pam13-registration">
+<style>
+#pam13-registration {
+  background:#071525;
+  color:#eef7ff;
+  padding:28px 16px;
+  margin:30px auto;
+  max-width:1100px;
+  border-radius:18px;
+  font-family:Arial,sans-serif;
+}
+#pam13-registration * {box-sizing:border-box}
+#pam13-registration .hero {
+  background:linear-gradient(130deg,#12365c,#087b91,#10233e);
+  border:1px solid #39b7d2;
+  border-radius:15px;
+  padding:25px 20px;
+}
+#pam13-registration h2 {
+  font-size:27px;
+  margin:12px 0;
+}
+#pam13-registration h3 {
+  color:#77e5ff;
+  margin-top:25px;
+}
+#pam13-registration p {
+  line-height:1.6;
+  color:#bfd0df;
+}
+#pam13-registration .tag {
+  color:#7ceaff;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+#pam13-registration .notice {
+  background:#332d18;
+  border:1px solid #9a823e;
+  color:#ffe9aa;
+  padding:14px;
+  border-radius:10px;
+  margin:18px 0;
+  line-height:1.5;
+  font-size:13px;
+}
+#pam13-registration .panel {
+  background:#10243a;
+  border:1px solid #294b67;
+  border-radius:13px;
+  padding:20px;
+  margin-top:18px;
+}
+#pam13-registration label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:15px 0 7px;
+  color:#dceeff;
+}
+#pam13-registration input,
+#pam13-registration select,
+#pam13-registration textarea {
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #456681;
+  background:#08192b;
+  color:white;
+  font-size:15px;
+}
+#pam13-registration textarea {
+  min-height:95px;
+  resize:vertical;
+}
+#pam13-registration .check {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:15px 0;
+  font-size:13px;
+  line-height:1.5;
+  color:#d5e5f3;
+}
+#pam13-registration .check input {
+  width:auto;
+  margin-top:3px;
+}
+#pam13-registration button {
+  background:#087e9e;
+  border:1px solid #60dfff;
+  color:white;
+  border-radius:9px;
+  padding:13px 18px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+#pam13-registration button:hover {
+  background:#0a9aba;
+}
+#pam13-registration .status {
+  background:#102e40;
+  border:1px solid #38a8bd;
+  border-radius:10px;
+  padding:15px;
+  margin-top:18px;
+  display:none;
+  line-height:1.5;
+}
+#pam13-registration .small {
+  font-size:12px;
+  color:#9fb6c9;
+}
+#pam13-registration .cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+#pam13-registration .type-card {
+  background:#10243a;
+  border:1px solid #294b67;
+  padding:16px;
+  border-radius:12px;
+}
+#pam13-registration .type-card strong {
+  color:#7ceaff;
+}
+#pam13-registration .footer {
+  text-align:center;
+  padding:22px 5px 5px;
+  font-size:12px;
+  color:#91a9bc;
+}
+</style>
+
+<div class="hero">
+  <div class="tag">PACIFIC AI MUSIC · CREATOR NETWORK</div>
+  <h2>Artist Registration & Verification Centre</h2>
+  <p>
+    Your talent deserves recognition.
+    Your creativity deserves protection.
+    Your work deserves opportunity.
+  </p>
+  <p>
+    Register your creative identity and apply to
+    become part of the Pacific AI Music community.
+  </p>
+</div>
+
+<div class="notice">
+  <strong>APPLICATION NOTICE</strong><br>
+  Submitting an application does not automatically
+  create a verified account, establish copyright
+  ownership, authorise commercial distribution or
+  guarantee royalty payments. Applications require
+  appropriate review and approval.
+</div>
+
+<h3>Who can apply?</h3>
+
+<div class="cards">
+  <div class="type-card">
+    <strong>Individual Artists</strong>
+    <p>Singers, musicians, songwriters and producers.</p>
+  </div>
+  <div class="type-card">
+    <strong>Bands & Musical Groups</strong>
+    <p>Music bands, vocal groups and collaborations.</p>
+  </div>
+  <div class="type-card">
+    <strong>Choirs & Gospel Ministries</strong>
+    <p>Choirs, churches and Christian organisations.</p>
+  </div>
+  <div class="type-card">
+    <strong>Cultural Creators</strong>
+    <p>Traditional dance, cultural arts and heritage.</p>
+  </div>
+  <div class="type-card">
+    <strong>Visual Artists</strong>
+    <p>Photography, digital art, design and illustration.</p>
+  </div>
+  <div class="type-card">
+    <strong>Creative Organisations</strong>
+    <p>Authorised creative and entertainment organisations.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Creator Application Form</h3>
+  <p>Complete the details below to begin your application.</p>
+
+  <form id="pam13-form">
+
+    <label for="pam13-type">Creator Account Type *</label>
+    <select id="pam13-type" required>
+      <option value="">Select account type</option>
+      <option>Individual Artist</option>
+      <option>Music Band / Group</option>
+      <option>Choir / Vocal Group</option>
+      <option>Church / Gospel Ministry</option>
+      <option>Cultural Creator / Singsing Group</option>
+      <option>Visual / Digital Artist</option>
+      <option>Creative Organisation</option>
+    </select>
+
+    <label for="pam13-name">Legal Name / Authorised Representative *</label>
+    <input id="pam13-name" required maxlength="100"
+      placeholder="Enter your full legal name">
+
+    <label for="pam13-stage">Artist or Organisation Name *</label>
+    <input id="pam13-stage" required maxlength="100"
+      placeholder="Your public creator name">
+
+    <label for="pam13-email">Contact Email *</label>
+    <input id="pam13-email" type="email" required
+      maxlength="150" placeholder="Your email address">
+
+    <label for="pam13-phone">Contact Phone</label>
+    <input id="pam13-phone" type="tel"
+      maxlength="30" placeholder="Your contact number">
+
+    <label for="pam13-country">Country *</label>
+    <input id="pam13-country" required
+      value="Papua New Guinea" maxlength="80">
+
+    <label for="pam13-location">Province / City / Community</label>
+    <input id="pam13-location" maxlength="100"
+      placeholder="Your location">
+
+    <label for="pam13-group">Group / Church / Organisation Details</label>
+    <textarea id="pam13-group"
+      placeholder="For group applications, describe the organisation, authorised representative and membership structure."></textarea>
+
+    <label for="pam13-genre">Creative Category / Music Genre</label>
+    <input id="pam13-genre" maxlength="150"
+      placeholder="e.g. Gospel, Reggae, R&B, Traditional Music">
+
+    <label for="pam13-portfolio">Existing Website / Music / Portfolio Link</label>
+    <input id="pam13-portfolio" type="url"
+      maxlength="300" placeholder="https://">
+
+    <label for="pam13-about">Tell PAM About Your Creative Work *</label>
+    <textarea id="pam13-about" required maxlength="1500"
+      placeholder="Describe your music, art, creative experience or mission."></textarea>
+
+    <h3>Rights & Ownership Declarations</h3>
+
+    <label class="check">
+      <input type="checkbox" id="pam13-rights" required>
+      <span>I confirm that I will provide truthful information about the ownership of the works I intend to submit and that I will obtain the necessary permissions.</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="pam13-permission" required>
+      <span>I understand that I must have appropriate authority to represent any band, choir, church, organisation or group I register.</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="pam13-cultural" required>
+      <span>I understand that community-owned cultural heritage and sensitive traditional material require appropriate community authority and consent.</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="pam13-terms" required>
+      <span>I understand that PAM must review my application and verify relevant identity, authority and rights before granting approved platform privileges.</span>
+    </label>
+
+    <div class="notice">
+      <strong>Privacy and identity protection:</strong>
+      This demonstration form does not collect identity
+      document numbers or identity-document uploads.
+      Do not enter passwords, bank details, NID numbers
+      or sensitive identity information here.
+      Secure verification will be implemented through
+      PAM's future protected backend.
+    </div>
+
+    <button type="submit">Submit Creator Application</button>
+    <button type="button" id="pam13-clear">
+      Clear Form
+    </button>
+
+    <div id="pam13-status" class="status" role="status"
+      aria-live="polite"></div>
+
+  </form>
+</div>
+
+<div class="panel">
+  <h3>Application Review Process</h3>
+  <p><strong>01 — Submission:</strong> Creator provides application details.</p>
+  <p><strong>02 — Identity Review:</strong> Identity and representative authority are checked through a secure process.</p>
+  <p><strong>03 — Rights Review:</strong> Ownership, permissions and group agreements are assessed where relevant.</p>
+  <p><strong>04 — Management Decision:</strong> Authorised PAM management reviews the application.</p>
+  <p><strong>05 — Account Activation:</strong> Approved applicants receive the appropriate account privileges.</p>
+</div>
+
+<div class="panel">
+  <h3>Founder & Management Authority</h3>
+  <p>
+    Applications remain pending until reviewed.
+    Verification and account approval must be performed
+    by authorised PAM personnel.
+  </p>
+  <p>
+    No application automatically grants publishing,
+    licensing, commercial distribution or royalty rights.
+  </p>
+</div>
+
+<div class="footer">
+  PACIFIC AI MUSIC · CREATOR REGISTRATION CENTRE
+  <br>
+  Built in Papua New Guinea. Open to the Pacific.
+  Connected to the world.
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById("pam13-form");
+  const status = document.getElementById("pam13-status");
+  const clear = document.getElementById("pam13-clear");
+
+  if (!form || form.dataset.pam13Ready) return;
+  form.dataset.pam13Ready = "true";
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const application = {
+      type: document.getElementById("pam13-type").value,
+      name: document.getElementById("pam13-name").value.trim(),
+      creator: document.getElementById("pam13-stage").value.trim(),
+      email: document.getElementById("pam13-email").value.trim(),
+      phone: document.getElementById("pam13-phone").value.trim(),
+      country: document.getElementById("pam13-country").value.trim(),
+      location: document.getElementById("pam13-location").value.trim(),
+      group: document.getElementById("pam13-group").value.trim(),
+      genre: document.getElementById("pam13-genre").value.trim(),
+      portfolio: document.getElementById("pam13-portfolio").value.trim(),
+      about: document.getElementById("pam13-about").value.trim(),
+      status: "Pending local demonstration",
+      submitted: new Date().toISOString()
+    };
+
+    try {
+      const key = "pam13_demo_applications";
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      saved.push(application);
+      localStorage.setItem(key, JSON.stringify(saved));
+
+      status.style.display = "block";
+      status.textContent =
+        "Application saved on this device as a local demonstration. " +
+        "It has NOT been sent to PAM or officially submitted for review. " +
+        "A secure backend is required for real application submission.";
+
+      form.reset();
+      document.getElementById("pam13-country").value =
+        "Papua New Guinea";
+
+    } catch (error) {
+      status.style.display = "block";
+      status.textContent =
+        "Local storage is unavailable. No application was saved.";
+    }
+  });
+
+  clear.addEventListener("click", function() {
+    form.reset();
+    document.getElementById("pam13-country").value =
+      "Papua New Guinea";
+    status.style.display = "none";
+  });
+})();
+</script>
+
+</section>
+
+<!-- PAM UPGRADE 13.0 END -->
+
 </body>
 </html>
 
