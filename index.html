@@ -2763,6 +2763,513 @@ function pamSendAI() {
 
 <!-- PAM UPGRADE 11.0 END -->
 
+<!-- =========================================
+     PAM UPGRADE 12.0
+     CREATOR STUDIO & ANALYTICS DASHBOARD
+========================================= -->
+
+<section id="pam12-creator-studio" class="pam12-section">
+  <style>
+    .pam12-section {
+      background: #071321;
+      color: #eef6ff;
+      padding: 35px 18px;
+      border-radius: 18px;
+      margin: 30px auto;
+      max-width: 1200px;
+      font-family: Arial, sans-serif;
+    }
+    .pam12-section * { box-sizing: border-box; }
+    .pam12-hero {
+      background: linear-gradient(130deg,#102e50,#075b78,#10213b);
+      padding: 28px 22px;
+      border-radius: 16px;
+      border: 1px solid #1c91b4;
+      margin-bottom: 22px;
+    }
+    .pam12-tag {
+      color: #65e5ff;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .pam12-section h2 {
+      color: #fff;
+      font-size: 28px;
+      margin: 12px 0;
+    }
+    .pam12-section h3 {
+      color: #8eeaff;
+      font-size: 19px;
+    }
+    .pam12-muted { color: #b5c7d8; line-height: 1.6; }
+    .pam12-notice {
+      background: #332b15;
+      border: 1px solid #9b8136;
+      color: #ffe7a0;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin: 18px 0;
+      line-height: 1.5;
+    }
+    .pam12-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .pam12-section button,
+    .pam12-section select {
+      padding: 12px 16px;
+      border-radius: 9px;
+      border: 1px solid #2587a7;
+      background: #102c45;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .pam12-section button.active {
+      background: #087e9d;
+      border-color: #69e8ff;
+    }
+    .pam12-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .pam12-card {
+      background: #10243a;
+      border: 1px solid #24445f;
+      border-radius: 13px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .pam12-card small {
+      color: #a9c1d5;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .pam12-number {
+      font-size: 25px;
+      font-weight: bold;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+    .pam12-change {
+      color: #6de4b0;
+      font-size: 12px;
+      margin-top: 9px;
+    }
+    .pam12-panel {
+      background: #0d2034;
+      border: 1px solid #23445f;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .pam12-chart {
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      height: 175px;
+      padding: 15px 5px 0;
+      border-bottom: 1px solid #49647b;
+    }
+    .pam12-bar-wrap {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pam12-bar {
+      width: 70%;
+      min-height: 5px;
+      background: linear-gradient(180deg,#56e3ff,#087aa6);
+      border-radius: 6px 6px 0 0;
+    }
+    .pam12-bar-wrap span {
+      font-size: 11px;
+      color: #b6c8d8;
+    }
+    .pam12-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 12px;
+    }
+    .pam12-table-wrap { overflow-x: auto; }
+    .pam12-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 13px;
+    }
+    .pam12-table th,
+    .pam12-table td {
+      padding: 13px 10px;
+      text-align: left;
+      border-bottom: 1px solid #294158;
+    }
+    .pam12-table th { color: #78e7ff; }
+    .pam12-status {
+      color: #74e5b0;
+      font-weight: bold;
+    }
+    .pam12-hidden { display: none !important; }
+    .pam12-footer {
+      text-align: center;
+      color: #91a9bb;
+      font-size: 12px;
+      padding-top: 18px;
+    }
+    @media(max-width:600px) {
+      .pam12-section { padding: 22px 12px; }
+      .pam12-section h2 { font-size: 23px; }
+      .pam12-number { font-size: 22px; }
+    }
+  </style>
+
+  <div class="pam12-hero">
+    <div class="pam12-tag">PACIFIC AI MUSIC</div>
+    <h2>Creator Studio</h2>
+    <p class="pam12-muted">
+      Your creative business. Your audience. Your earnings.
+      Your music economy.
+    </p>
+    <p class="pam12-muted">
+      Monitor content performance, audience engagement,
+      licensing activity and creator revenue in one place.
+    </p>
+  </div>
+
+  <div class="pam12-notice">
+    <strong>DEMO DASHBOARD:</strong>
+    The figures below are illustrative examples only.
+    They are not actual creator earnings, listeners,
+    transactions or verified platform analytics.
+    Live reporting will require secure PAM accounts,
+    database integration and verified financial records.
+  </div>
+
+  <div class="pam12-controls">
+    <button type="button" id="pam12-creator-btn"
+      class="active" onclick="pam12Show('creator')">
+      Creator Dashboard
+    </button>
+    <button type="button" id="pam12-admin-btn"
+      onclick="pam12Show('admin')">
+      Administrator Dashboard
+    </button>
+    <select id="pam12-period" onchange="pam12Period()"
+      aria-label="Select reporting period">
+      <option value="7">Last 7 days</option>
+      <option value="30" selected>Last 30 days</option>
+      <option value="90">Last 90 days</option>
+    </select>
+  </div>
+
+  <!-- CREATOR DASHBOARD -->
+  <div id="pam12-creator-view">
+    <h3>Creator Overview</h3>
+    <p class="pam12-muted">
+      A quick overview of your creative performance.
+    </p>
+
+    <div class="pam12-grid">
+      <div class="pam12-card">
+        <small>Total Content Views</small>
+        <div class="pam12-number" id="pam12-views">24,850</div>
+        <div class="pam12-change">Illustrative data</div>
+      </div>
+      <div class="pam12-card">
+        <small>Listeners</small>
+        <div class="pam12-number" id="pam12-listeners">8,420</div>
+        <div class="pam12-change">Illustrative data</div>
+      </div>
+      <div class="pam12-card">
+        <small>Followers</small>
+        <div class="pam12-number" id="pam12-followers">1,250</div>
+        <div class="pam12-change">Illustrative data</div>
+      </div>
+      <div class="pam12-card">
+        <small>Engagement</small>
+        <div class="pam12-number" id="pam12-engagement">12.8%</div>
+        <div class="pam12-change">Illustrative data</div>
+      </div>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Content Performance</h3>
+      <p class="pam12-muted">
+        Example monthly audience activity.
+      </p>
+      <div class="pam12-chart">
+        <div class="pam12-bar-wrap">
+          <div class="pam12-bar" style="height:35%"></div>
+          <span>Week 1</span>
+        </div>
+        <div class="pam12-bar-wrap">
+          <div class="pam12-bar" style="height:55%"></div>
+          <span>Week 2</span>
+        </div>
+        <div class="pam12-bar-wrap">
+          <div class="pam12-bar" style="height:43%"></div>
+          <span>Week 3</span>
+        </div>
+        <div class="pam12-bar-wrap">
+          <div class="pam12-bar" style="height:85%"></div>
+          <span>Week 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Creator Earnings Centre</h3>
+      <p class="pam12-muted">
+        Example revenue breakdown in Papua New Guinea Kina.
+      </p>
+      <div class="pam12-grid">
+        <div class="pam12-card">
+          <small>Creator Revenue</small>
+          <div class="pam12-number">K1,700.00</div>
+        </div>
+        <div class="pam12-card">
+          <small>Licensing Revenue</small>
+          <div class="pam12-number">K500.00</div>
+        </div>
+        <div class="pam12-card">
+          <small>Subscription Revenue</small>
+          <div class="pam12-number">K800.00</div>
+        </div>
+        <div class="pam12-card">
+          <small>Total Example Earnings</small>
+          <div class="pam12-number">K3,000.00</div>
+        </div>
+      </div>
+
+      <h3>Approved PAM Revenue Model</h3>
+      <div class="pam12-split">
+        <div class="pam12-card">
+          <small>Creator / Rights-Owner Pool</small>
+          <div class="pam12-number">85%</div>
+        </div>
+        <div class="pam12-card">
+          <small>PAM Commission</small>
+          <div class="pam12-number">15%</div>
+        </div>
+      </div>
+      <p class="pam12-muted">
+        Actual distributions must follow verified eligible
+        revenue, applicable deductions, rights agreements
+        and the relevant creator's account records.
+      </p>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Subscriptions & Licensing</h3>
+      <div class="pam12-grid">
+        <div class="pam12-card">
+          <small>Subscriptions Attributed</small>
+          <div class="pam12-number">320</div>
+        </div>
+        <div class="pam12-card">
+          <small>Licensing Sales</small>
+          <div class="pam12-number">12</div>
+        </div>
+        <div class="pam12-card">
+          <small>Content Published</small>
+          <div class="pam12-number">18</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Payout History</h3>
+      <div class="pam12-table-wrap">
+        <table class="pam12-table">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Example Month 1</td>
+              <td>K450.00</td>
+              <td class="pam12-status">Example Paid</td>
+            </tr>
+            <tr>
+              <td>Example Month 2</td>
+              <td>K620.00</td>
+              <td>Example Pending</td>
+            </tr>
+            <tr>
+              <td>Example Month 3</td>
+              <td>K300.00</td>
+              <td>Example Processing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pam12-muted">
+        Actual payout eligibility includes PAM's K50 minimum
+        payout threshold and successful payment verification.
+      </p>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Audience Insights</h3>
+      <div class="pam12-grid">
+        <div class="pam12-card">
+          <small>New Followers</small>
+          <div class="pam12-number">+180</div>
+        </div>
+        <div class="pam12-card">
+          <small>Repeat Listeners</small>
+          <div class="pam12-number">64%</div>
+        </div>
+        <div class="pam12-card">
+          <small>Top Content Category</small>
+          <div class="pam12-number">Music</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMINISTRATOR DASHBOARD -->
+  <div id="pam12-admin-view" class="pam12-hidden">
+    <h3>PAM Administrator Analytics</h3>
+    <p class="pam12-muted">
+      Platform-wide operational overview for authorised
+      PAM management personnel.
+    </p>
+
+    <div class="pam12-grid">
+      <div class="pam12-card">
+        <small>Registered Creators</small>
+        <div class="pam12-number">1,250</div>
+      </div>
+      <div class="pam12-card">
+        <small>Published Content</small>
+        <div class="pam12-number">8,600</div>
+      </div>
+      <div class="pam12-card">
+        <small>Platform Listeners</small>
+        <div class="pam12-number">25,400</div>
+      </div>
+      <div class="pam12-card">
+        <small>Pending Reviews</small>
+        <div class="pam12-number">42</div>
+      </div>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Platform Financial Overview</h3>
+      <div class="pam12-grid">
+        <div class="pam12-card">
+          <small>Example Gross Revenue</small>
+          <div class="pam12-number">K50,000</div>
+        </div>
+        <div class="pam12-card">
+          <small>Example Creator Pool (85%)</small>
+          <div class="pam12-number">K42,500</div>
+        </div>
+        <div class="pam12-card">
+          <small>Example PAM Commission (15%)</small>
+          <div class="pam12-number">K7,500</div>
+        </div>
+      </div>
+      <p class="pam12-muted">
+        These are sample calculations, not actual company
+        financial results or available cash balances.
+      </p>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Management & Compliance Monitoring</h3>
+      <div class="pam12-grid">
+        <div class="pam12-card">
+          <small>Rights Verification Queue</small>
+          <div class="pam12-number">18</div>
+        </div>
+        <div class="pam12-card">
+          <small>Content Review Queue</small>
+          <div class="pam12-number">24</div>
+        </div>
+        <div class="pam12-card">
+          <small>Payment Reviews</small>
+          <div class="pam12-number">9</div>
+        </div>
+        <div class="pam12-card">
+          <small>Dispute Cases</small>
+          <div class="pam12-number">3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pam12-panel">
+      <h3>Administrator Responsibilities</h3>
+      <p class="pam12-muted">
+        Monitor platform activity, review creator verification,
+        oversee copyright and licensing compliance, examine
+        payout records, investigate disputes and prepare
+        management reports.
+      </p>
+      <p class="pam12-muted">
+        Administrator access must be protected by secure
+        authentication and role-based permissions.
+      </p>
+    </div>
+  </div>
+
+  <div class="pam12-footer">
+    PACIFIC AI MUSIC · CREATOR STUDIO
+    <br/>
+    Built in Papua New Guinea. Open to the Pacific.
+    Connected to the world.
+  </div>
+</section>
+
+<script>
+(function () {
+  const creator = document.getElementById("pam12-creator-view");
+  const admin = document.getElementById("pam12-admin-view");
+  const creatorBtn = document.getElementById("pam12-creator-btn");
+  const adminBtn = document.getElementById("pam12-admin-btn");
+
+  window.pam12Show = function (view) {
+    const showAdmin = view === "admin";
+    creator.classList.toggle("pam12-hidden", showAdmin);
+    admin.classList.toggle("pam12-hidden", !showAdmin);
+    creatorBtn.classList.toggle("active", !showAdmin);
+    adminBtn.classList.toggle("active", showAdmin);
+  };
+
+  window.pam12Period = function () {
+    const period = document.getElementById("pam12-period").value;
+    const labels = {
+      "7": ["6,200", "2,100", "1,280", "11.2%"],
+      "30": ["24,850", "8,420", "1,250", "12.8%"],
+      "90": ["68,400", "19,500", "1,680", "14.1%"]
+    };
+    const data = labels[period];
+    document.getElementById("pam12-views").textContent = data[0];
+    document.getElementById("pam12-listeners").textContent = data[1];
+    document.getElementById("pam12-followers").textContent = data[2];
+    document.getElementById("pam12-engagement").textContent = data[3];
+  };
+})();
+</script>
+
+<!-- PAM UPGRADE 12.0 END -->
+
 </body>
 </html>
 
