@@ -1135,99 +1135,458 @@
 
 <!-- END PAM UPGRADE 7.0 -->
 
+<!-- PAM UPGRADE 8.1: PROFESSIONAL MUSIC MARKETPLACE -->
+<style>
+#music-marketplace {
+  background: linear-gradient(145deg,#071426,#102b49);
+  color: #f4f8ff;
+  padding: 65px 0;
+}
+#music-marketplace .pam-market {
+  background: #0c1d32;
+  border: 1px solid #294966;
+  border-radius: 18px;
+  padding: 24px;
+}
+#music-marketplace h2 {
+  color: #fff;
+  font-size: clamp(30px,5vw,44px);
+  margin: 12px 0;
+}
+#music-marketplace h3 {
+  color: #fff;
+}
+#music-marketplace p {
+  color: #b2c5d9;
+}
+#music-marketplace .market-tag {
+  color: #49dfff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+#music-marketplace .market-hero {
+  background: linear-gradient(120deg,#123d60,#087b9e,#142e53);
+  border-radius: 16px;
+  padding: 30px;
+  margin: 25px 0;
+}
+#music-marketplace .market-hero h3 {
+  font-size: clamp(22px,4vw,32px);
+}
+#music-marketplace .market-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+#music-marketplace .market-links a {
+  background: #173b58;
+  border: 1px solid #32617e;
+  color: #eaf8ff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+#music-marketplace .market-links a:hover {
+  background: #087da8;
+}
+#music-marketplace .market-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #42617e;
+  border-radius: 10px;
+  background: #102942;
+  color: white;
+  font-size: 15px;
+  margin: 12px 0;
+}
+#music-marketplace .market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 17px;
+  margin: 20px 0 30px;
+}
+#music-marketplace .market-card {
+  background: #142b45;
+  border: 1px solid #294966;
+  border-radius: 13px;
+  overflow: hidden;
+}
+#music-marketplace .market-card-body {
+  padding: 15px;
+}
+#music-marketplace .market-card p {
+  font-size: 13px;
+  margin: 7px 0;
+}
+#music-marketplace .market-art {
+  min-height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg,#07516e,#172c55,#652c65);
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+#music-marketplace .art-two {
+  background: linear-gradient(135deg,#a44a35,#44264f,#142b55);
+}
+#music-marketplace .art-three {
+  background: linear-gradient(135deg,#006b69,#183e65,#15243f);
+}
+#music-marketplace .art-four {
+  background: linear-gradient(135deg,#9a7130,#4e315d,#102c4d);
+}
+#music-marketplace .market-label {
+  display: inline-block;
+  color: #5ee4ff;
+  background: #173c55;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+#music-marketplace .market-heading {
+  color: #54ddff;
+  font-size: 21px;
+  margin: 34px 0 12px;
+}
+#music-marketplace .market-feature {
+  background: #142b45;
+  border: 1px solid #294966;
+  border-radius: 13px;
+  padding: 20px;
+  margin: 18px 0;
+}
+#music-marketplace .market-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 0;
+  border-bottom: 1px solid #294966;
+}
+#music-marketplace .market-pill {
+  background: #173e49;
+  color: #6be4c5;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+#music-marketplace .market-notice {
+  background: #102d46;
+  border-left: 4px solid #45d9ff;
+  border-radius: 8px;
+  padding: 17px;
+  margin-top: 25px;
+  font-size: 13px;
+}
+#music-marketplace .market-small {
+  font-size: 11px;
+  color: #91abc3;
+}
+@media(max-width:600px) {
+  #music-marketplace .pam-market {
+    padding: 14px;
+  }
+  #music-marketplace .market-hero {
+    padding: 20px;
+  }
+}
+</style>
 
-<!-- PAM UPGRADE 8.0: LISTENER & MUSIC MARKETPLACE -->
 <section class="section statement" id="music-marketplace">
+<div class="container">
 
-  <div class="container">
-    <span class="tag">PAM LISTENER CENTRE</span>
+  <span class="market-tag">PACIFIC AI MUSIC • LISTENER CENTRE</span>
+  <h2>Music Marketplace</h2>
+  <h3>Discover Music. Connect with Artists. Experience the Pacific.</h3>
+  <p>
+    A creative marketplace bringing original music, artists,
+    videos and digital culture from Papua New Guinea,
+    the Pacific and the world together.
+  </p>
 
-    <h2>PAM Upgrade 8.0</h2>
-    <h3>Discover Music. Connect with Artists. Experience the Pacific.</h3>
+  <div class="pam-market">
 
-    <p>
-      Explore original music from Papua New Guinea, the Pacific
-      and creators around the world.
+    <div class="market-hero">
+      <span class="market-tag">WELCOME TO PAM</span>
+      <h3>More Than Music. A Music Economy.</h3>
+      <p>
+        Discover new sounds, support independent creators
+        and experience the next generation of Pacific entertainment.
+      </p>
+      <span class="market-pill">Built in Papua New Guinea</span>
+    </div>
+
+    <nav class="market-links">
+      <a href="#pam-featured">Featured Music</a>
+      <a href="#pam-genres">Genres</a>
+      <a href="#pam-artists">Artists</a>
+      <a href="#pam-videos">Videos & Culture</a>
+      <a href="#pam-listener">My Listener Centre</a>
+    </nav>
+
+    <h3 class="market-heading">Find Your Next Favourite Sound</h3>
+    <input class="market-search" type="search"
+      placeholder="Search songs, artists, albums or genres..."
+      aria-label="Search the PAM music marketplace">
+    <p class="market-small">
+      Marketplace search interface preview. Live search will be connected to the PAM catalogue.
     </p>
 
-    <div class="card">
-      <h3>1. Discover Music</h3>
-      <p>Explore new releases, featured artists and trending songs.</p>
-      <button type="button" disabled>EXPLORE MUSIC — COMING SOON</button>
+    <h3 class="market-heading" id="pam-featured">Featured Music & New Releases</h3>
+
+    <div class="market-grid">
+
+      <article class="market-card">
+        <div class="market-art">
+          PAM<br>FEATURED MUSIC
+        </div>
+        <div class="market-card-body">
+          <span class="market-label">DEMO ARTWORK</span>
+          <h3>Featured Release</h3>
+          <p>Artist name: Creator profile</p>
+          <p>Genre: Music discovery</p>
+          <p class="market-small">Sample catalogue card</p>
+        </div>
+      </article>
+
+      <article class="market-card">
+        <div class="market-art art-two">
+          PACIFIC<br>SOUNDS
+        </div>
+        <div class="market-card-body">
+          <span class="market-label">DEMO ARTWORK</span>
+          <h3>Pacific Collection</h3>
+          <p>Artist name: Creator profile</p>
+          <p>Genre: Pacific music</p>
+          <p class="market-small">Sample catalogue card</p>
+        </div>
+      </article>
+
+      <article class="market-card">
+        <div class="market-art art-three">
+          NEW<br>DISCOVERIES
+        </div>
+        <div class="market-card-body">
+          <span class="market-label">DEMO ARTWORK</span>
+          <h3>New Discoveries</h3>
+          <p>Artist name: Creator profile</p>
+          <p>Genre: New releases</p>
+          <p class="market-small">Sample catalogue card</p>
+        </div>
+      </article>
+
+      <article class="market-card">
+        <div class="market-art art-four">
+          GLOBAL<br>CREATORS
+        </div>
+        <div class="market-card-body">
+          <span class="market-label">DEMO ARTWORK</span>
+          <h3>Global Collection</h3>
+          <p>Artist name: Creator profile</p>
+          <p>Genre: International music</p>
+          <p class="market-small">Sample catalogue card</p>
+        </div>
+      </article>
+
     </div>
 
-    <div class="card">
-      <h3>2. Search & Explore</h3>
-      <input type="search" placeholder="Search songs, artists or genres">
-      <p>Search by title, artist, genre or country.</p>
+    <h3 class="market-heading" id="pam-genres">Explore Music Categories</h3>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Reggae & Island Music</h3>
+          <p>Explore island rhythms and reggae sounds.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Gospel & Worship</h3>
+          <p>Discover inspirational music and worship.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>R&B & Soul</h3>
+          <p>Explore contemporary sounds and soulful music.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Hip-Hop & Rap</h3>
+          <p>Discover new voices and urban creativity.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Traditional & Cultural</h3>
+          <p>Celebrate Pacific heritage and traditional sounds.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>International Music</h3>
+          <p>Explore creators from around the world.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>3. Artist Profiles</h3>
-      <p>Discover artist biographies, original works and creator profiles.</p>
-      <button type="button" disabled>VIEW ARTISTS — COMING SOON</button>
+    <h3 class="market-heading" id="pam-artists">Discover Artists</h3>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-art art-three">ARTIST<br>PROFILE</div>
+        <div class="market-card-body">
+          <h3>Artist Spotlight</h3>
+          <p>Artist biography, profile image and music catalogue.</p>
+          <span class="market-pill">Profile preview</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-art art-four">CREATOR<br>SPOTLIGHT</div>
+        <div class="market-card-body">
+          <h3>Creator Spotlight</h3>
+          <p>Discover independent creators and original work.</p>
+          <span class="market-pill">Profile preview</span>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>4. Song Pages</h3>
-      <p>Explore song details, creator credits, genre and AI disclosures.</p>
-      <button type="button" disabled>VIEW SONGS — COMING SOON</button>
+    <h3 class="market-heading" id="pam-videos">Beyond Music</h3>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-art art-two">MUSIC<br>VIDEOS</div>
+        <div class="market-card-body">
+          <h3>Music Videos</h3>
+          <p>Discover official videos and visual releases.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-art art-three">PACIFIC<br>STORIES</div>
+        <div class="market-card-body">
+          <h3>Documentaries</h3>
+          <p>Explore stories, people and places of the Pacific.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-art art-four">CULTURE &<br>HERITAGE</div>
+        <div class="market-card-body">
+          <h3>Culture & Dance</h3>
+          <p>Showcase traditional dance, art and cultural identity.</p>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-art">DIGITAL<br>CREATIVITY</div>
+        <div class="market-card-body">
+          <h3>Photography & Digital Art</h3>
+          <p>Discover photography, designs and digital creations.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>5. Music Player</h3>
-      <p>Future listening controls:</p>
-      <p>Previous | Play | Pause | Next</p>
-      <p>Streaming will be activated after backend development.</p>
+    <h3 class="market-heading">Your Listening Experience</h3>
+
+    <div class="market-feature">
+      <h3>PAM Music Player</h3>
+      <p>Future listening controls and playback experience.</p>
+      <div class="market-row">
+        <span>Previous • Play • Pause • Next</span>
+        <span class="market-pill">Coming Soon</span>
+      </div>
+      <p class="market-small">
+        Music streaming will be activated after secure audio hosting
+        and streaming services are connected.
+      </p>
     </div>
 
-    <div class="card">
-      <h3>6. Listener Subscriptions</h3>
-      <p>Explore subscription access to the PAM music catalogue.</p>
-      <button type="button" disabled>SUBSCRIBE — COMING SOON</button>
+    <h3 class="market-heading" id="pam-listener">My Listener Centre</h3>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>My Library</h3>
+          <p>Save favourite songs, albums and creators.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Recently Played</h3>
+          <p>Return to your recent listening activity.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Subscriptions</h3>
+          <p>Explore subscription access to PAM music.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Pay-per-Song</h3>
+          <p>Purchase individual songs where creators offer them.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Music Recommendations</h3>
+          <p>Discover music based on listening interests.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-body">
+          <h3>Listener Rewards</h3>
+          <p>Future listener recognition and monthly awards.</p>
+          <span class="market-pill">Planned feature</span>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>7. Pay-per-Song</h3>
-      <p>Purchase individual songs where creators make them available.</p>
-      <button type="button" disabled>BUY MUSIC — COMING SOON</button>
+    <div class="market-feature">
+      <h3>Creator Revenue Commitment</h3>
+      <div class="market-row">
+        <span>Creator Rights-Owner Pool</span>
+        <strong>85%</strong>
+      </div>
+      <div class="market-row">
+        <span>PAM Platform Commission</span>
+        <strong>15%</strong>
+      </div>
+      <p class="market-small">
+        Applied to eligible revenue under the approved PAM model,
+        subject to applicable transaction costs and final terms.
+      </p>
     </div>
 
-    <div class="card">
-      <h3>8. My Listener Library</h3>
-      <p>Save favourite songs and follow your favourite creators.</p>
-      <button type="button" disabled>MY LIBRARY — COMING SOON</button>
+    <div class="market-notice">
+      <strong>Development transparency:</strong>
+      This is a front-end marketplace preview. The artwork is illustrative,
+      not actual released music. Live catalogue data, artist accounts,
+      audio streaming, purchases, subscriptions, listener rewards and
+      recommendations will require secure backend and payment integration.
     </div>
-
-    <div class="card">
-      <h3>9. Recently Played</h3>
-      <p>Access your recent listening history.</p>
-      <p>Listening history: Coming Soon</p>
-    </div>
-
-    <div class="card">
-      <h3>10. Music Recommendations</h3>
-      <p>Discover music based on your interests and listening activity.</p>
-      <p>Personalised recommendations: Coming Soon</p>
-    </div>
-
-    <p>
-      <strong>Creator revenue commitment:</strong>
-      PAM's approved model allocates 85% of eligible creator revenue
-      to the creator rights-owner pool and 15% as PAM commission,
-      subject to applicable transaction costs and the final terms.
-    </p>
-
-    <p>
-      <strong>Development notice:</strong>
-      This is a front-end preview. Live music streaming, listener
-      accounts, subscriptions, song purchases and recommendations
-      require backend development and payment integration.
-    </p>
 
   </div>
+</div>
 </section>
-<!-- END PAM UPGRADE 8.0 -->
+<!-- END PAM UPGRADE 8.1 -->
 
 <!-- PAM UPGRADE 9.0: LICENSING & PAYMENTS CENTRE -->
 <section class="section statement" id="licensing-payments">
