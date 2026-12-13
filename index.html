@@ -3660,6 +3660,387 @@ function pamSendAI() {
 
 <!-- PAM UPGRADE 13.0 END -->
 
+<!-- =========================================
+ PAM UPGRADE 14.0
+ CREATIVE RIGHTS & CULTURAL HERITAGE
+ PROTECTION CENTRE
+========================================= -->
+
+<section id="pam14-rights">
+<style>
+#pam14-rights {
+  background:#071525;
+  color:#eef7ff;
+  padding:28px 16px;
+  margin:30px auto;
+  max-width:1100px;
+  border-radius:18px;
+  font-family:Arial,sans-serif;
+}
+#pam14-rights * {box-sizing:border-box}
+#pam14-rights .hero {
+  background:linear-gradient(130deg,#12365c,#087b91,#10233e);
+  border:1px solid #39b7d2;
+  border-radius:15px;
+  padding:25px 20px;
+}
+#pam14-rights h2 {font-size:27px;margin:12px 0}
+#pam14-rights h3 {color:#78e6ff;margin-top:22px}
+#pam14-rights p {color:#bfd0df;line-height:1.6}
+#pam14-rights .tag {
+  color:#7ceaff;font-size:12px;
+  letter-spacing:2px;font-weight:bold
+}
+#pam14-rights .notice {
+  background:#332d18;border:1px solid #9a823e;
+  color:#ffe9aa;padding:14px;border-radius:10px;
+  margin:18px 0;line-height:1.5;font-size:13px
+}
+#pam14-rights .panel {
+  background:#10243a;border:1px solid #294b67;
+  border-radius:13px;padding:20px;margin-top:18px
+}
+#pam14-rights label {
+  display:block;font-size:13px;font-weight:bold;
+  margin:14px 0 7px;color:#dceeff
+}
+#pam14-rights input,
+#pam14-rights select,
+#pam14-rights textarea {
+  width:100%;padding:13px;border-radius:8px;
+  border:1px solid #456681;background:#08192b;
+  color:white;font-size:15px
+}
+#pam14-rights textarea {min-height:90px}
+#pam14-rights button {
+  background:#087e9e;border:1px solid #60dfff;
+  color:white;border-radius:9px;padding:13px 17px;
+  font-weight:bold;cursor:pointer;margin-top:14px
+}
+#pam14-rights .check {
+  display:flex;gap:10px;align-items:flex-start;
+  margin:14px 0;font-size:13px;color:#d5e5f3;
+  line-height:1.5
+}
+#pam14-rights .check input {width:auto;margin-top:3px}
+#pam14-rights .cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;margin-top:16px
+}
+#pam14-rights .card {
+  background:#10243a;border:1px solid #294b67;
+  padding:16px;border-radius:12px
+}
+#pam14-rights .card strong {color:#7ceaff}
+#pam14-rights .result {
+  display:none;background:#102e40;
+  border:1px solid #38a8bd;border-radius:10px;
+  padding:15px;margin-top:16px;line-height:1.6
+}
+#pam14-rights .small {font-size:12px;color:#9fb6c9}
+#pam14-rights .footer {
+  text-align:center;padding:22px 5px 5px;
+  color:#91a9bc;font-size:12px
+}
+</style>
+
+<div class="hero">
+  <div class="tag">PACIFIC AI MUSIC · RIGHTS PROTECTION</div>
+  <h2>Creative Rights & Cultural Heritage Protection Centre</h2>
+  <p>
+    Protecting original creativity, respecting cultural
+    heritage and preserving the musical legacy of our people.
+  </p>
+</div>
+
+<div class="notice">
+  <strong>IMPORTANT:</strong>
+  This is a demonstration interface. It does not
+  establish legal copyright ownership, register rights
+  with a government authority, issue legal certificates
+  or transmit complaints to PAM. Real processing requires
+  secure backend services and human review.
+</div>
+
+<h3>Our Protection Services</h3>
+<div class="cards">
+  <div class="card">
+    <strong>Copyright Registry</strong>
+    <p>Record work descriptions, creators and ownership claims.</p>
+  </div>
+  <div class="card">
+    <strong>Legacy Artists</strong>
+    <p>Preserve deceased artists' profiles and authorised archives.</p>
+  </div>
+  <div class="card">
+    <strong>Cultural Heritage</strong>
+    <p>Respect traditional knowledge and community custodianship.</p>
+  </div>
+  <div class="card">
+    <strong>Rights Complaints</strong>
+    <p>Report suspected unauthorised use of creative work.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>1. Creative Work & Rights Record</h3>
+  <p>Describe a creative work for future rights review.</p>
+
+  <form id="pam14-rights-form">
+    <label for="pam14-category">Work Category *</label>
+    <select id="pam14-category" required>
+      <option value="">Select category</option>
+      <option>Original Music / Song</option>
+      <option>Music Recording</option>
+      <option>Lyrics / Literature</option>
+      <option>Photography</option>
+      <option>Traditional Dance / Cultural Expression</option>
+      <option>Visual / Digital Art</option>
+      <option>Film / Documentary</option>
+      <option>Other Creative Work</option>
+    </select>
+
+    <label for="pam14-title">Work Title *</label>
+    <input id="pam14-title" required maxlength="150"
+      placeholder="Enter work title">
+
+    <label for="pam14-creator">Creator / Artist *</label>
+    <input id="pam14-creator" required maxlength="150"
+      placeholder="Creator's name">
+
+    <label for="pam14-owner">Claimed Rights Owner *</label>
+    <input id="pam14-owner" required maxlength="150"
+      placeholder="Name of claimed rights owner">
+
+    <label for="pam14-year">Year Created (if known)</label>
+    <input id="pam14-year" type="number"
+      min="1800" max="2100" placeholder="Year">
+
+    <label for="pam14-permission">Rights / Permission Status *</label>
+    <select id="pam14-permission" required>
+      <option value="">Select status</option>
+      <option>Original work created by me</option>
+      <option>Authorised representative</option>
+      <option>Written permission obtained</option>
+      <option>Community-owned cultural material</option>
+      <option>Rights ownership requires investigation</option>
+    </select>
+
+    <label for="pam14-description">Description and Supporting Information *</label>
+    <textarea id="pam14-description" required maxlength="1500"
+      placeholder="Describe the work and explain your relationship to it."></textarea>
+
+    <label class="check">
+      <input type="checkbox" required>
+      <span>I understand that this is a rights information submission, not a legal ownership certificate or automatic commercial publishing approval.</span>
+    </label>
+
+    <button type="submit">Save Demonstration Record</button>
+  </form>
+  <div id="pam14-rights-result" class="result"
+    role="status" aria-live="polite"></div>
+</div>
+
+<div class="panel">
+  <h3>2. Legacy Artists & Deceased Artists</h3>
+  <p>
+    PAM welcomes historical music preservation submissions.
+    However, uploading or discovering a deceased artist's
+    music does not give the uploader ownership or royalty rights.
+  </p>
+
+  <form id="pam14-legacy-form">
+    <label for="pam14-legacy-name">Deceased Artist's Name *</label>
+    <input id="pam14-legacy-name" required maxlength="150">
+
+    <label for="pam14-legacy-contact">Submitter / Representative Name *</label>
+    <input id="pam14-legacy-contact" required maxlength="150">
+
+    <label for="pam14-legacy-role">Relationship / Authority *</label>
+    <select id="pam14-legacy-role" required>
+      <option value="">Select relationship</option>
+      <option>Next of kin</option>
+      <option>Estate representative</option>
+      <option>Authorised rights representative</option>
+      <option>Historical music researcher</option>
+      <option>Fan / Community member</option>
+      <option>Other</option>
+    </select>
+
+    <label for="pam14-legacy-work">Music / Archive Description *</label>
+    <textarea id="pam14-legacy-work" required maxlength="1200"></textarea>
+
+    <label for="pam14-legacy-proof">Available Authority / Documentation</label>
+    <textarea id="pam14-legacy-proof" maxlength="1000"
+      placeholder="Describe available estate or rights documents. Do not enter identity numbers or upload sensitive documents here."></textarea>
+
+    <label class="check">
+      <input type="checkbox" required>
+      <span>I understand that legal authority and rights must be verified before commercial publication or royalty payments.</span>
+    </label>
+
+    <button type="submit">Save Legacy Submission</button>
+  </form>
+  <div id="pam14-legacy-result" class="result"
+    role="status" aria-live="polite"></div>
+</div>
+
+<div class="panel">
+  <h3>3. Cultural Heritage & Community Consent</h3>
+  <p>
+    Community-owned cultural expression must be treated
+    with respect. Sacred or sensitive cultural material
+    must not be published without appropriate authority.
+  </p>
+
+  <form id="pam14-culture-form">
+    <label for="pam14-community">Community / Cultural Group *</label>
+    <input id="pam14-community" required maxlength="150">
+
+    <label for="pam14-custodian">Recognised Custodian / Authority</label>
+    <input id="pam14-custodian" maxlength="150">
+
+    <label for="pam14-material">Cultural Material Description *</label>
+    <textarea id="pam14-material" required maxlength="1200"></textarea>
+
+    <label for="pam14-consent">Consent Status *</label>
+    <select id="pam14-consent" required>
+      <option value="">Select status</option>
+      <option>Community consent documented</option>
+      <option>Consent process underway</option>
+      <option>Authority not yet established</option>
+      <option>Sacred / Sensitive - restricted</option>
+    </select>
+
+    <label class="check">
+      <input type="checkbox" required>
+      <span>I understand that appropriate community consent and cultural permissions must be verified before publication.</span>
+    </label>
+
+    <button type="submit">Save Cultural Review Request</button>
+  </form>
+  <div id="pam14-culture-result" class="result"
+    role="status" aria-live="polite"></div>
+</div>
+
+<div class="panel">
+  <h3>4. Copyright Complaint & Takedown Request</h3>
+  <p>
+    Rights holders can report suspected unauthorised
+    content for investigation by PAM.
+  </p>
+
+  <form id="pam14-complaint-form">
+    <label for="pam14-complainant">Complainant Name *</label>
+    <input id="pam14-complainant" required maxlength="150">
+
+    <label for="pam14-contact">Contact Email *</label>
+    <input id="pam14-contact" type="email" required maxlength="150">
+
+    <label for="pam14-content">Disputed Content / Work Title *</label>
+    <input id="pam14-content" required maxlength="150">
+
+    <label for="pam14-url">PAM Content Link (if available)</label>
+    <input id="pam14-url" type="url" maxlength="400"
+      placeholder="https://">
+
+    <label for="pam14-reason">Explain the Rights Concern *</label>
+    <textarea id="pam14-reason" required maxlength="1500"></textarea>
+
+    <label class="check">
+      <input type="checkbox" required>
+      <span>I confirm that I am authorised to submit this complaint and that the information is accurate to the best of my knowledge.</span>
+    </label>
+
+    <button type="submit">Save Complaint Demonstration</button>
+  </form>
+  <div id="pam14-complaint-result" class="result"
+    role="status" aria-live="polite"></div>
+</div>
+
+<div class="panel">
+  <h3>5. PAM Rights Review Principles</h3>
+  <p><strong>Receive:</strong> Record the submission and complaint.</p>
+  <p><strong>Verify:</strong> Check identity, authority and supporting rights evidence.</p>
+  <p><strong>Protect:</strong> Consider temporary restrictions on disputed content where appropriate.</p>
+  <p><strong>Investigate:</strong> Notify relevant parties and provide a fair opportunity to respond.</p>
+  <p><strong>Decide:</strong> Take appropriate action based on evidence and applicable law.</p>
+  <p><strong>Resolve:</strong> Record the outcome and any required content or payment changes.</p>
+</div>
+
+<div class="notice">
+  PAM management approval does not override copyright law,
+  community rights, estate authority, court orders or the
+  legal rights of other people.
+</div>
+
+<div class="footer">
+  PACIFIC AI MUSIC · CREATIVE RIGHTS & CULTURAL HERITAGE
+  <br>
+  Built in Papua New Guinea. Open to the Pacific.
+  Connected to the world.
+</div>
+
+<script>
+(function() {
+  const prefix = "pam14_demo_";
+
+  function saveForm(formId, resultId, category) {
+    const form = document.getElementById(formId);
+    const result = document.getElementById(resultId);
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "true";
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      try {
+        const fields = {};
+        Array.from(form.elements).forEach(function(el) {
+          if (el.id) {
+            fields[el.id] = el.type === "checkbox"
+              ? el.checked : el.value.trim();
+          }
+        });
+
+        const key = prefix + category;
+        const records = JSON.parse(
+          localStorage.getItem(key) || "[]"
+        );
+        records.push({
+          details: fields,
+          status: "Local demonstration only",
+          submitted: new Date().toISOString()
+        });
+        localStorage.setItem(key, JSON.stringify(records));
+
+        result.style.display = "block";
+        result.textContent =
+          "Saved locally on this device as a demonstration. " +
+          "Nothing has been sent to PAM. This is not an official " +
+          "registration, complaint, verification or legal decision.";
+
+        form.reset();
+      } catch(error) {
+        result.style.display = "block";
+        result.textContent =
+          "Local storage unavailable. No record was saved.";
+      }
+    });
+  }
+
+  saveForm("pam14-rights-form","pam14-rights-result","rights");
+  saveForm("pam14-legacy-form","pam14-legacy-result","legacy");
+  saveForm("pam14-culture-form","pam14-culture-result","culture");
+  saveForm("pam14-complaint-form","pam14-complaint-result","complaints");
+})();
+</script>
+</section>
+
+<!-- PAM UPGRADE 14.0 END -->
+
 </body>
 </html>
 
