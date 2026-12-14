@@ -4216,6 +4216,337 @@ backend integration.
 
 <!-- PAM UPGRADE 15.0 END -->
 
+<!-- PAM UPGRADE 16.0 START -->
+
+<style>
+#pam16 {
+  font-family: Arial, sans-serif;
+  color: inherit;
+  padding: 24px 14px;
+  margin: 25px auto;
+  max-width: 1100px;
+}
+#pam16 .pam16-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+#pam16 .pam16-heading h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+#pam16 .pam16-card {
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+  background: rgba(128,128,128,.06);
+}
+#pam16 .pam16-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+#pam16 .pam16-stat {
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(30,140,200,.10);
+  border: 1px solid rgba(30,140,200,.25);
+}
+#pam16 .pam16-stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 7px;
+}
+#pam16 input,
+#pam16 textarea,
+#pam16 select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 13px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background: transparent;
+  color: inherit;
+}
+#pam16 button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  margin: 5px 4px 5px 0;
+  background: #087db5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#pam16 button:hover {
+  opacity: .85;
+}
+#pam16 .pam16-muted {
+  opacity: .75;
+  font-size: 13px;
+}
+#pam16 .pam16-track {
+  padding: 12px;
+  border-bottom: 1px solid rgba(128,128,128,.3);
+}
+#pam16 .pam16-status {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(30,150,100,.12);
+  margin-top: 12px;
+}
+</style>
+
+<section id="pam16">
+
+  <div class="pam16-heading">
+    <p>🎵 PACIFIC AI MUSIC</p>
+    <h2>Artist & Creator Dashboard</h2>
+    <p>One place to manage your creative journey.</p>
+  </div>
+
+  <div class="pam16-card">
+    <h3>Welcome to your Creator Centre</h3>
+    <p>
+      PAM is designed to help musicians and creators
+      present their work, manage submissions and access
+      licensing opportunities.
+    </p>
+    <p class="pam16-muted">
+      Dashboard demonstration – live accounts and
+      financial transactions are not yet connected.
+    </p>
+  </div>
+
+  <div class="pam16-grid">
+
+    <div class="pam16-stat">
+      <span>Creator Profile</span>
+      <strong>Preview</strong>
+    </div>
+
+    <div class="pam16-stat">
+      <span>Music Catalogue</span>
+      <strong id="pam16-count">0</strong>
+    </div>
+
+    <div class="pam16-stat">
+      <span>Licensing Requests</span>
+      <strong>Coming Soon</strong>
+    </div>
+
+    <div class="pam16-stat">
+      <span>Artist Payments</span>
+      <strong>Coming Soon</strong>
+    </div>
+
+  </div>
+
+  <div class="pam16-card">
+    <h3>👤 Creator Profile</h3>
+
+    <label for="pam16-name">Artist or Creator Name</label>
+    <input id="pam16-name" placeholder="Enter your artist name">
+
+    <label for="pam16-country">Country</label>
+    <input id="pam16-country" placeholder="e.g. Papua New Guinea">
+
+    <label for="pam16-bio">Artist Biography</label>
+    <textarea id="pam16-bio" rows="3"
+      placeholder="Tell listeners about yourself and your music"></textarea>
+
+    <button type="button" id="pam16-profile-save">
+      Preview Profile
+    </button>
+
+    <div id="pam16-profile-result" class="pam16-status"
+      aria-live="polite">
+      Your profile preview will appear here.
+    </div>
+  </div>
+
+  <div class="pam16-card">
+    <h3>🎧 My Music Catalogue</h3>
+    <p>Add sample catalogue entries to preview how your
+      creative works could appear.</p>
+
+    <label for="pam16-song">Song or Creative Work Title</label>
+    <input id="pam16-song" placeholder="Enter title">
+
+    <label for="pam16-type">Content Type</label>
+    <select id="pam16-type">
+      <option value="Original Music">Original Music</option>
+      <option value="AI-Assisted Music">AI-Assisted Music</option>
+      <option value="Music Video">Music Video</option>
+      <option value="Photography">Photography</option>
+      <option value="Digital Art">Digital Art</option>
+      <option value="Cultural Content">Cultural Content</option>
+    </select>
+
+    <button type="button" id="pam16-add">
+      Add Catalogue Preview
+    </button>
+
+    <div id="pam16-catalogue" aria-live="polite">
+      <p class="pam16-muted">No catalogue entries added yet.</p>
+    </div>
+  </div>
+
+  <div class="pam16-card">
+    <h3>📤 Music & Creative Work Submission</h3>
+
+    <p>
+      Before submitting work for future PAM publication
+      or licensing, creators should prepare:
+    </p>
+
+    <ul>
+      <li>Creator identity and contact details.</li>
+      <li>Original work or documented rights authority.</li>
+      <li>Ownership and contributor information.</li>
+      <li>Required permissions and supporting evidence.</li>
+      <li>Final approval for the proposed use.</li>
+    </ul>
+
+    <div class="pam16-status">
+      <strong>Submission system:</strong>
+      <p>Live submissions will be introduced after secure
+        account and backend development.</p>
+    </div>
+  </div>
+
+  <div class="pam16-card">
+    <h3>💰 Creator Earnings & Licensing</h3>
+
+    <div class="pam16-grid">
+      <div class="pam16-stat">
+        <span>Creator / Rights-owner share</span>
+        <strong>85%</strong>
+      </div>
+      <div class="pam16-stat">
+        <span>PAM commission</span>
+        <strong>15%</strong>
+      </div>
+    </div>
+
+    <p>
+      The approved standard revenue model is 85% for the
+      creator and rights-owner pool and 15% for PAM.
+    </p>
+
+    <p>
+      Monthly payout minimum: K50, subject to verified
+      earnings, applicable fees and payout rules.
+    </p>
+
+    <p class="pam16-muted">
+      This is an explanation of the proposed model, not a
+      live earnings statement. The separate 2% copyright
+      protection charge remains subject to its approved
+      accounting rules.
+    </p>
+  </div>
+
+  <div class="pam16-card">
+    <h3>🛡️ Rights Protection & Creator Support</h3>
+
+    <p>Every rights submission should follow PAM's review
+      principles:</p>
+
+    <ol>
+      <li>Receive the submission or complaint.</li>
+      <li>Verify identity, authority and evidence.</li>
+      <li>Protect disputed content where appropriate.</li>
+      <li>Investigate fairly and hear relevant parties.</li>
+      <li>Decide based on evidence and applicable law.</li>
+      <li>Resolve and record the outcome.</li>
+    </ol>
+  </div>
+
+  <div class="pam16-card">
+    <h3>🌏 Your Creative Future Starts Here</h3>
+    <p>
+      Built in Papua New Guinea. Open to the Pacific.
+      Connected to the world.
+    </p>
+    <p>
+      PAM aims to connect artists, creators, listeners
+      and licensing opportunities through a transparent
+      creative marketplace.
+    </p>
+  </div>
+
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById("pam16");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const $ = id => root.querySelector("#" + id);
+  const catalogue = [];
+
+  $("pam16-profile-save").addEventListener("click", function () {
+    const name = $("pam16-name").value.trim();
+    const country = $("pam16-country").value.trim();
+    const bio = $("pam16-bio").value.trim();
+
+    if (!name) {
+      $("pam16-profile-result").textContent =
+        "Please enter an artist or creator name.";
+      return;
+    }
+
+    const result = $("pam16-profile-result");
+    result.replaceChildren();
+
+    const heading = document.createElement("strong");
+    heading.textContent = name;
+    const location = document.createElement("p");
+    location.textContent = country || "Country not provided";
+    const description = document.createElement("p");
+    description.textContent = bio || "Biography not provided";
+
+    result.append(heading, location, description);
+  });
+
+  $("pam16-add").addEventListener("click", function () {
+    const title = $("pam16-song").value.trim();
+    const type = $("pam16-type").value;
+
+    if (!title) {
+      alert("Please enter a title first.");
+      return;
+    }
+
+    catalogue.push({ title, type });
+    $("pam16-song").value = "";
+    $("pam16-count").textContent = catalogue.length;
+
+    const list = $("pam16-catalogue");
+    list.replaceChildren();
+
+    catalogue.forEach(function (item, index) {
+      const entry = document.createElement("div");
+      entry.className = "pam16-track";
+
+      const heading = document.createElement("strong");
+      heading.textContent = (index + 1) + ". " + item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.type;
+
+      entry.append(heading, description);
+      list.appendChild(entry);
+    });
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 16.0 END -->
+
 </body>
 </html>
 
