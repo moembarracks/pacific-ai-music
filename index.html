@@ -4547,6 +4547,285 @@ backend integration.
 
 <!-- PAM UPGRADE 16.0 END -->
 
+<!-- PAM UPGRADE 17.0 START -->
+
+<style>
+#pam17 {
+  max-width: 1050px;
+  margin: 28px auto;
+  padding: 22px 14px;
+  font-family: Arial, sans-serif;
+  color: inherit;
+}
+#pam17 .p17-card {
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 14px;
+  background: rgba(128,128,128,.06);
+}
+#pam17 .p17-intro {
+  text-align: center;
+  padding: 18px 5px;
+}
+#pam17 .p17-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 12px;
+}
+#pam17 .p17-step {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(30,140,200,.09);
+}
+#pam17 .p17-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 13px 0;
+  line-height: 1.5;
+}
+#pam17 input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+#pam17 button {
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 8px;
+  background: #087db5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#pam17 .p17-progress {
+  height: 12px;
+  border-radius: 10px;
+  background: rgba(128,128,128,.25);
+  overflow: hidden;
+  margin: 12px 0;
+}
+#pam17 .p17-bar {
+  width: 0%;
+  height: 100%;
+  background: #159b70;
+  transition: width .2s ease;
+}
+#pam17 .p17-note {
+  font-size: 13px;
+  opacity: .78;
+  line-height: 1.5;
+}
+#pam17 .p17-result {
+  padding: 14px;
+  border-radius: 9px;
+  background: rgba(30,140,200,.10);
+  margin-top: 12px;
+}
+</style>
+
+<section id="pam17">
+
+  <div class="p17-intro">
+    <p>🌏 PACIFIC AI MUSIC</p>
+    <h2>Artist Onboarding & Rights Verification Centre</h2>
+    <p>Protecting creativity. Respecting ownership. Building trust.</p>
+  </div>
+
+  <div class="p17-card">
+    <h3>Welcome, Artist!</h3>
+    <p>
+      Before your music or creative work can be published
+      or offered for licensing on PAM, we need to understand
+      who created it, who owns the rights and whether all
+      required permissions are available.
+    </p>
+    <p class="p17-note">
+      This centre is a preparation tool. It does not create
+      an artist account or submit documents to PAM.
+    </p>
+  </div>
+
+  <div class="p17-card">
+    <h3>📋 Artist Verification Journey</h3>
+    <div class="p17-grid">
+      <div class="p17-step">
+        <strong>01. Registration</strong>
+        <p>Prepare your artist identity and contact details.</p>
+      </div>
+      <div class="p17-step">
+        <strong>02. Identity</strong>
+        <p>Prepare acceptable identity evidence for review.</p>
+      </div>
+      <div class="p17-step">
+        <strong>03. Ownership</strong>
+        <p>Identify creators, rights owners and contributors.</p>
+      </div>
+      <div class="p17-step">
+        <strong>04. Rights Review</strong>
+        <p>Provide supporting evidence and permissions.</p>
+      </div>
+      <div class="p17-step">
+        <strong>05. PAM Decision</strong>
+        <p>Wait for review and a documented decision.</p>
+      </div>
+      <div class="p17-step">
+        <strong>06. Publication</strong>
+        <p>Publication follows approval and applicable agreements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="p17-card">
+    <h3>✅ Artist Readiness Checklist</h3>
+    <p>Tick each item when you have prepared it.</p>
+
+    <div id="pam17-checklist">
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>My artist or creator name and contact information are ready.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I can provide identity evidence for verification.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I know who created the music or creative work.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I can explain who owns or controls the relevant rights.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I have documented permissions from collaborators where required.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I have supporting evidence for ownership or rights authority.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I have disclosed relevant AI tools or AI-generated contributions.</span>
+      </label>
+
+      <label class="p17-check">
+        <input type="checkbox">
+        <span>I understand that PAM must review and approve the work before publication.</span>
+      </label>
+    </div>
+
+    <div class="p17-progress">
+      <div class="p17-bar" id="pam17-bar"></div>
+    </div>
+
+    <strong id="pam17-count">0 of 8 items prepared</strong>
+
+    <div class="p17-result" id="pam17-result" aria-live="polite">
+      Start your checklist to track your preparation.
+    </div>
+  </div>
+
+  <div class="p17-card">
+    <h3>🎼 AI-Assisted Music Disclosure</h3>
+    <p>
+      PAM recognises that creators may use digital and
+      artificial intelligence tools in their creative process.
+      Creators should be transparent about relevant tools,
+      human contributions and any third-party material.
+    </p>
+    <ul>
+      <li>Identify relevant AI music-generation tools.</li>
+      <li>Explain your original lyrics, composition or other contributions.</li>
+      <li>Identify any third-party samples or material.</li>
+      <li>Provide applicable permissions and supporting evidence.</li>
+    </ul>
+    <p class="p17-note">
+      AI disclosure alone does not establish copyright ownership.
+      Rights and eligibility must be assessed under applicable law
+      and PAM's review requirements.
+    </p>
+  </div>
+
+  <div class="p17-card">
+    <h3>🛡️ PAM Rights Review Principles</h3>
+    <ol>
+      <li><strong>Receive:</strong> Record the submission.</li>
+      <li><strong>Verify:</strong> Check identity, authority and evidence.</li>
+      <li><strong>Protect:</strong> Consider temporary restrictions where appropriate.</li>
+      <li><strong>Investigate:</strong> Give relevant parties a fair opportunity to respond.</li>
+      <li><strong>Decide:</strong> Make an evidence-based decision.</li>
+      <li><strong>Resolve:</strong> Record the outcome and required changes.</li>
+    </ol>
+  </div>
+
+  <div class="p17-card">
+    <h3>🌐 Our Commitment to Creators</h3>
+    <p>
+      PAM aims to respect creator ownership, promote
+      transparency and provide a fair process for reviewing
+      music and creative work.
+    </p>
+    <p>
+      Artists should not lose control of their work simply
+      because they need a platform to reach an audience.
+    </p>
+    <strong>More Than Music. A Music Economy.</strong>
+  </div>
+
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById("pam17");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const checks = Array.from(
+    root.querySelectorAll('#pam17-checklist input[type="checkbox"]')
+  );
+
+  function updateProgress() {
+    const completed = checks.filter(item => item.checked).length;
+    const percentage = (completed / checks.length) * 100;
+
+    root.querySelector("#pam17-bar").style.width =
+      percentage + "%";
+
+    root.querySelector("#pam17-count").textContent =
+      completed + " of " + checks.length + " items prepared";
+
+    const result = root.querySelector("#pam17-result");
+
+    if (completed === checks.length) {
+      result.textContent =
+        "All checklist items marked prepared. You are ready to organise your information for formal PAM review. This is not approval.";
+    } else {
+      result.textContent =
+        "You have prepared " + completed +
+        " items. Continue working through the checklist.";
+    }
+  }
+
+  checks.forEach(item => {
+    item.addEventListener("change", updateProgress);
+  });
+
+  updateProgress();
+})();
+</script>
+
+<!-- PAM UPGRADE 17.0 END -->
+
 </body>
 </html>
 
