@@ -4826,6 +4826,608 @@ backend integration.
 
 <!-- PAM UPGRADE 17.0 END -->
 
+<!-- PAM UPGRADE 18.0 START -->
+
+<style>
+#pam18 {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 22px 14px;
+  font-family: Arial, sans-serif;
+  color: inherit;
+}
+#pam18 .p18-header {
+  text-align: center;
+  padding: 20px 5px;
+}
+#pam18 .p18-card {
+  border: 1px solid rgba(128,128,128,.35);
+  background: rgba(128,128,128,.06);
+  padding: 18px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+#pam18 .p18-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 14px;
+}
+#pam18 .p18-track {
+  border: 1px solid rgba(128,128,128,.3);
+  border-radius: 12px;
+  padding: 15px;
+  background: rgba(30,140,200,.07);
+}
+#pam18 input,
+#pam18 select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background: transparent;
+  color: inherit;
+  margin: 7px 0 13px;
+}
+#pam18 button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #087db5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px;
+}
+#pam18 button:hover {
+  opacity: .85;
+}
+#pam18 .p18-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(30,140,200,.15);
+  font-size: 12px;
+  margin: 3px 2px;
+}
+#pam18 .p18-note {
+  font-size: 13px;
+  opacity: .75;
+  line-height: 1.5;
+}
+#pam18 .p18-empty {
+  text-align: center;
+  padding: 20px;
+  opacity: .75;
+}
+#pam18 .p18-results {
+  margin: 12px 0;
+  font-weight: bold;
+}
+</style>
+
+<section id="pam18">
+
+  <div class="p18-header">
+    <p>🌏 PACIFIC AI MUSIC</p>
+    <h2>Artist Catalogue & Music Discovery Centre</h2>
+    <p>Discover talent. Explore music. Connect with creators.</p>
+  </div>
+
+  <div class="p18-card">
+    <h3>🎧 Discover Music</h3>
+    <p>
+      Explore the future home of music discovery,
+      featuring artists and original creative works
+      from Papua New Guinea, the Pacific and beyond.
+    </p>
+    <p class="p18-note">
+      The entries below are illustrative demonstration
+      listings, not confirmed artists or published songs.
+    </p>
+  </div>
+
+  <div class="p18-card">
+    <h3>🔎 Find Music</h3>
+
+    <label for="pam18-search">Search by song title or artist</label>
+    <input id="pam18-search"
+      type="search"
+      placeholder="Search music or artists...">
+
+    <label for="pam18-category">Music category</label>
+    <select id="pam18-category">
+      <option value="all">All categories</option>
+      <option value="PNG Island Music">PNG Island Music</option>
+      <option value="Gospel">Gospel</option>
+      <option value="Reggae">Reggae</option>
+      <option value="R&B">R&B</option>
+      <option value="Pacific Fusion">Pacific Fusion</option>
+      <option value="AI-Assisted Music">AI-Assisted Music</option>
+    </select>
+
+    <div class="p18-results" id="pam18-results"
+      aria-live="polite">Showing demonstration listings.</div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🌟 Featured Music Catalogue</h3>
+
+    <div class="p18-grid" id="pam18-catalogue">
+
+      <article class="p18-track"
+        data-title="Pacific Sunrise"
+        data-artist="Island Harmony"
+        data-category="PNG Island Music">
+        <span class="p18-tag">PNG Island Music</span>
+        <h3>Pacific Sunrise</h3>
+        <p>Artist: Island Harmony</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Songs of Hope"
+        data-artist="Pacific Voices"
+        data-category="Gospel">
+        <span class="p18-tag">Gospel</span>
+        <h3>Songs of Hope</h3>
+        <p>Artist: Pacific Voices</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Island Rhythm"
+        data-artist="Coastal Sound"
+        data-category="Reggae">
+        <span class="p18-tag">Reggae</span>
+        <h3>Island Rhythm</h3>
+        <p>Artist: Coastal Sound</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Across the Ocean"
+        data-artist="Pacific Dreams"
+        data-category="R&B">
+        <span class="p18-tag">R&B</span>
+        <h3>Across the Ocean</h3>
+        <p>Artist: Pacific Dreams</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="One Pacific"
+        data-artist="Ocean Collective"
+        data-category="Pacific Fusion">
+        <span class="p18-tag">Pacific Fusion</span>
+        <h3>One Pacific</h3>
+        <p>Artist: Ocean Collective</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Tomorrow's Sound"
+        data-artist="Creative Future"
+        data-category="AI-Assisted Music">
+        <span class="p18-tag">AI-Assisted Music</span>
+        <h3>Tomorrow's Sound</h3>
+        <p>Artist: Creative Future</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+    </div>
+
+    <div class="p18-empty" id="pam18-empty" hidden>
+      No matching music found. Try another search.
+    </div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🎤 A Marketplace for Every Creator</h3>
+    <div class="p18-grid">
+      <div>
+        <h4>PNG Artists</h4>
+        <p>Showcase original music and local talent.</p>
+      </div>
+      <div>
+        <h4>Pacific Artists</h4>
+        <p>Connect creators across the Pacific region.</p>
+      </div>
+      <div>
+        <h4>International Artists</h4>
+        <p>Build connections beyond geographical borders.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🛡️ Creator Ownership Comes First</h3>
+    <p>
+      Music displayed on PAM must follow the platform's
+      rights verification, creator approval and applicable
+      licensing requirements.
+    </p>
+    <ul>
+      <li>Respect original creators and rights owners.</li>
+      <li>Verify authority before licensing.</li>
+      <li>Provide transparent pricing and licensing terms.</li>
+      <li>Protect creators against unauthorised use.</li>
+    </ul>
+  </div>
+
+  <div class="p18-card">
+    <h3>🌏 More Than Music. A Music Economy.</h3>
+    <p>
+      Our vision is to give music and creative work a
+      marketplace where discovery, ownership and fair
+      opportunities can grow together.
+    </p>
+    <strong>Built in Papua New Guinea. Open to the Pacific.
+    Connected to the world.</strong>
+  </div>
+
+  <p class="p18-note">
+    Development notice: This is a front-end catalogue
+    demonstration. It does not yet connect to a live music
+    database, audio streaming, artist accounts, payments
+    or licensing transactions.
+  </p>
+
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById("pam18");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const search = root.querySelector("#pam18-search");
+  const category = root.querySelector("#pam18-category");
+  const tracks = Array.from(
+    root.querySelectorAll("#pam18-catalogue .p18-track")
+  );
+  const results = root.querySelector("#pam18-results");
+  const empty = root.querySelector("#pam18-empty");
+
+  function filterMusic() {
+    const term = search.value.trim().toLowerCase();
+    const selected = category.value;
+    let visible = 0;
+
+    tracks.forEach(function (track) {
+      const title = track.dataset.title.toLowerCase();
+      const artist = track.dataset.artist.toLowerCase();
+      const type = track.dataset.category;
+
+      const matchesText =
+        title.includes(term) || artist.includes(term);
+
+      const matchesCategory =
+        selected === "all" || type === selected;
+
+      const show = matchesText && matchesCategory;
+      track.hidden = !show;
+
+      if (show) visible++;
+    });
+
+    results.textContent =
+      "Showing " + visible + " of " + tracks.length +
+      " demonstration listings.";
+
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", filterMusic);
+  category.addEventListener("change", filterMusic);
+
+  filterMusic();
+})();
+</script>
+
+<!-- PAM UPGRADE 18.0 END -->
+
+<!-- PAM UPGRADE 18.0 START -->
+
+<style>
+#pam18 {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 22px 14px;
+  font-family: Arial, sans-serif;
+  color: inherit;
+}
+#pam18 .p18-header {
+  text-align: center;
+  padding: 20px 5px;
+}
+#pam18 .p18-card {
+  border: 1px solid rgba(128,128,128,.35);
+  background: rgba(128,128,128,.06);
+  padding: 18px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+#pam18 .p18-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 14px;
+}
+#pam18 .p18-track {
+  border: 1px solid rgba(128,128,128,.3);
+  border-radius: 12px;
+  padding: 15px;
+  background: rgba(30,140,200,.07);
+}
+#pam18 input,
+#pam18 select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  background: transparent;
+  color: inherit;
+  margin: 7px 0 13px;
+}
+#pam18 button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #087db5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px;
+}
+#pam18 button:hover {
+  opacity: .85;
+}
+#pam18 .p18-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(30,140,200,.15);
+  font-size: 12px;
+  margin: 3px 2px;
+}
+#pam18 .p18-note {
+  font-size: 13px;
+  opacity: .75;
+  line-height: 1.5;
+}
+#pam18 .p18-empty {
+  text-align: center;
+  padding: 20px;
+  opacity: .75;
+}
+#pam18 .p18-results {
+  margin: 12px 0;
+  font-weight: bold;
+}
+</style>
+
+<section id="pam18">
+
+  <div class="p18-header">
+    <p>🌏 PACIFIC AI MUSIC</p>
+    <h2>Artist Catalogue & Music Discovery Centre</h2>
+    <p>Discover talent. Explore music. Connect with creators.</p>
+  </div>
+
+  <div class="p18-card">
+    <h3>🎧 Discover Music</h3>
+    <p>
+      Explore the future home of music discovery,
+      featuring artists and original creative works
+      from Papua New Guinea, the Pacific and beyond.
+    </p>
+    <p class="p18-note">
+      The entries below are illustrative demonstration
+      listings, not confirmed artists or published songs.
+    </p>
+  </div>
+
+  <div class="p18-card">
+    <h3>🔎 Find Music</h3>
+
+    <label for="pam18-search">Search by song title or artist</label>
+    <input id="pam18-search"
+      type="search"
+      placeholder="Search music or artists...">
+
+    <label for="pam18-category">Music category</label>
+    <select id="pam18-category">
+      <option value="all">All categories</option>
+      <option value="PNG Island Music">PNG Island Music</option>
+      <option value="Gospel">Gospel</option>
+      <option value="Reggae">Reggae</option>
+      <option value="R&B">R&B</option>
+      <option value="Pacific Fusion">Pacific Fusion</option>
+      <option value="AI-Assisted Music">AI-Assisted Music</option>
+    </select>
+
+    <div class="p18-results" id="pam18-results"
+      aria-live="polite">Showing demonstration listings.</div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🌟 Featured Music Catalogue</h3>
+
+    <div class="p18-grid" id="pam18-catalogue">
+
+      <article class="p18-track"
+        data-title="Pacific Sunrise"
+        data-artist="Island Harmony"
+        data-category="PNG Island Music">
+        <span class="p18-tag">PNG Island Music</span>
+        <h3>Pacific Sunrise</h3>
+        <p>Artist: Island Harmony</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Songs of Hope"
+        data-artist="Pacific Voices"
+        data-category="Gospel">
+        <span class="p18-tag">Gospel</span>
+        <h3>Songs of Hope</h3>
+        <p>Artist: Pacific Voices</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Island Rhythm"
+        data-artist="Coastal Sound"
+        data-category="Reggae">
+        <span class="p18-tag">Reggae</span>
+        <h3>Island Rhythm</h3>
+        <p>Artist: Coastal Sound</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Across the Ocean"
+        data-artist="Pacific Dreams"
+        data-category="R&B">
+        <span class="p18-tag">R&B</span>
+        <h3>Across the Ocean</h3>
+        <p>Artist: Pacific Dreams</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="One Pacific"
+        data-artist="Ocean Collective"
+        data-category="Pacific Fusion">
+        <span class="p18-tag">Pacific Fusion</span>
+        <h3>One Pacific</h3>
+        <p>Artist: Ocean Collective</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+      <article class="p18-track"
+        data-title="Tomorrow's Sound"
+        data-artist="Creative Future"
+        data-category="AI-Assisted Music">
+        <span class="p18-tag">AI-Assisted Music</span>
+        <h3>Tomorrow's Sound</h3>
+        <p>Artist: Creative Future</p>
+        <p class="p18-note">Demonstration listing</p>
+      </article>
+
+    </div>
+
+    <div class="p18-empty" id="pam18-empty" hidden>
+      No matching music found. Try another search.
+    </div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🎤 A Marketplace for Every Creator</h3>
+    <div class="p18-grid">
+      <div>
+        <h4>PNG Artists</h4>
+        <p>Showcase original music and local talent.</p>
+      </div>
+      <div>
+        <h4>Pacific Artists</h4>
+        <p>Connect creators across the Pacific region.</p>
+      </div>
+      <div>
+        <h4>International Artists</h4>
+        <p>Build connections beyond geographical borders.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="p18-card">
+    <h3>🛡️ Creator Ownership Comes First</h3>
+    <p>
+      Music displayed on PAM must follow the platform's
+      rights verification, creator approval and applicable
+      licensing requirements.
+    </p>
+    <ul>
+      <li>Respect original creators and rights owners.</li>
+      <li>Verify authority before licensing.</li>
+      <li>Provide transparent pricing and licensing terms.</li>
+      <li>Protect creators against unauthorised use.</li>
+    </ul>
+  </div>
+
+  <div class="p18-card">
+    <h3>🌏 More Than Music. A Music Economy.</h3>
+    <p>
+      Our vision is to give music and creative work a
+      marketplace where discovery, ownership and fair
+      opportunities can grow together.
+    </p>
+    <strong>Built in Papua New Guinea. Open to the Pacific.
+    Connected to the world.</strong>
+  </div>
+
+  <p class="p18-note">
+    Development notice: This is a front-end catalogue
+    demonstration. It does not yet connect to a live music
+    database, audio streaming, artist accounts, payments
+    or licensing transactions.
+  </p>
+
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById("pam18");
+  if (!root || root.dataset.initialized === "true") return;
+  root.dataset.initialized = "true";
+
+  const search = root.querySelector("#pam18-search");
+  const category = root.querySelector("#pam18-category");
+  const tracks = Array.from(
+    root.querySelectorAll("#pam18-catalogue .p18-track")
+  );
+  const results = root.querySelector("#pam18-results");
+  const empty = root.querySelector("#pam18-empty");
+
+  function filterMusic() {
+    const term = search.value.trim().toLowerCase();
+    const selected = category.value;
+    let visible = 0;
+
+    tracks.forEach(function (track) {
+      const title = track.dataset.title.toLowerCase();
+      const artist = track.dataset.artist.toLowerCase();
+      const type = track.dataset.category;
+
+      const matchesText =
+        title.includes(term) || artist.includes(term);
+
+      const matchesCategory =
+        selected === "all" || type === selected;
+
+      const show = matchesText && matchesCategory;
+      track.hidden = !show;
+
+      if (show) visible++;
+    });
+
+    results.textContent =
+      "Showing " + visible + " of " + tracks.length +
+      " demonstration listings.";
+
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", filterMusic);
+  category.addEventListener("change", filterMusic);
+
+  filterMusic();
+})();
+</script>
+
+<!-- PAM UPGRADE 18.0 END -->
+
 </body>
 </html>
 
