@@ -5428,6 +5428,512 @@ backend integration.
 
 <!-- PAM UPGRADE 18.0 END -->
 
+<!-- PAM UPGRADE 19.0 START -->
+
+<section id="pam19-artist-profiles" class="pam19-section">
+  <style>
+    #pam19-artist-profiles {
+      padding: 35px 18px;
+      margin: 25px auto;
+      max-width: 1100px;
+      color: #eef7ff;
+      background: linear-gradient(145deg,#07182c,#102c4c);
+      border: 1px solid #24618b;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+    }
+    #pam19-artist-profiles h2,
+    #pam19-artist-profiles h3 {
+      color: #54d9ff;
+    }
+    #pam19-artist-profiles .pam19-intro {
+      line-height: 1.7;
+      color: #d1e5f5;
+    }
+    #pam19-artist-profiles .pam19-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    #pam19-artist-profiles input,
+    #pam19-artist-profiles select {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #4386ad;
+      background: #102b45;
+      color: white;
+    }
+    #pam19-artist-profiles .pam19-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 16px;
+    }
+    #pam19-artist-profiles .pam19-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: #123553;
+      border: 1px solid #36749a;
+    }
+    #pam19-artist-profiles .pam19-avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #087ca5;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #pam19-artist-profiles .pam19-tag {
+      display: inline-block;
+      margin: 4px 3px 4px 0;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #164b69;
+      color: #a9eaff;
+      font-size: 12px;
+    }
+    #pam19-artist-profiles button {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #16bce9;
+      color: #05243a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #pam19-artist-profiles .pam19-profile {
+      display: none;
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #09243b;
+      line-height: 1.65;
+    }
+    #pam19-artist-profiles .pam19-note {
+      margin-top: 25px;
+      padding: 14px;
+      border-left: 4px solid #16bce9;
+      background: #0a2942;
+      line-height: 1.6;
+    }
+    #pam19-artist-profiles .pam19-empty {
+      display: none;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+
+  <h2>🌏 Artist Profile & Public Creator Pages</h2>
+  <p class="pam19-intro">
+    Every creator deserves a professional identity.
+    PAM gives musicians and creative rights owners a place
+    to introduce their work, share their story and connect
+    with listeners around the world.
+  </p>
+
+  <div class="pam19-tools">
+    <input id="pam19-search" type="search"
+      placeholder="Search artist or country...">
+    <select id="pam19-genre">
+      <option value="">All music genres</option>
+      <option value="PNG Island Music">PNG Island Music</option>
+      <option value="Gospel">Gospel</option>
+      <option value="Reggae">Reggae</option>
+      <option value="R&B">R&B</option>
+      <option value="Pacific Fusion">Pacific Fusion</option>
+    </select>
+  </div>
+
+  <div class="pam19-grid" id="pam19-grid">
+
+    <article class="pam19-card"
+      data-search="ocean voices papua new guinea png"
+      data-genre="PNG Island Music">
+      <div class="pam19-avatar">OV</div>
+      <h3>Ocean Voices</h3>
+      <p>🇵🇬 Papua New Guinea</p>
+      <span class="pam19-tag">PNG Island Music</span>
+      <span class="pam19-tag">Pacific Fusion</span>
+      <p>A demonstration profile celebrating island sounds and Pacific musical identity.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-1',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-1">
+        <strong>Artist biography</strong>
+        <p>Ocean Voices represents a fictional Pacific music group bringing island-inspired sounds to a global audience.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Island Dreams · Ocean Calling</p>
+        <strong>Creator rights</strong>
+        <p>Original creators retain ownership of their work, subject to verified rights and written agreements.</p>
+      </div>
+    </article>
+
+    <article class="pam19-card"
+      data-search="hope singers australia"
+      data-genre="Gospel">
+      <div class="pam19-avatar">HS</div>
+      <h3>Hope Singers</h3>
+      <p>🇦🇺 Australia</p>
+      <span class="pam19-tag">Gospel</span>
+      <span class="pam19-tag">R&B</span>
+      <p>A fictional gospel creator profile focused on inspiration and harmony.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-2',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-2">
+        <strong>Artist biography</strong>
+        <p>Hope Singers is a fictional demonstration of an international gospel music profile.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Songs of Hope · Faithful Heart</p>
+        <strong>Creator rights</strong>
+        <p>Creator ownership and licensing permissions must be verified before commercial use.</p>
+      </div>
+    </article>
+
+    <article class="pam19-card"
+      data-search="coastal rhythm indonesia"
+      data-genre="Reggae">
+      <div class="pam19-avatar">CR</div>
+      <h3>Coastal Rhythm</h3>
+      <p>🇮🇩 Indonesia</p>
+      <span class="pam19-tag">Reggae</span>
+      <span class="pam19-tag">Pacific Fusion</span>
+      <p>A fictional international creator profile inspired by coastal rhythms.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-3',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-3">
+        <strong>Artist biography</strong>
+        <p>Coastal Rhythm demonstrates how an Indonesian creator could introduce music to PAM listeners.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Coastal Nights · Rhythm of Life</p>
+        <strong>Creator rights</strong>
+        <p>Artists retain their ownership unless a separate written agreement states otherwise.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="pam19-empty" id="pam19-empty">
+    No demonstration profiles match your search.
+  </p>
+
+  <div class="pam19-note">
+    <strong>Our international creator promise</strong>
+    <p>
+      PAM aims to provide equal respect and royalty protection
+      regardless of an artist's nationality. Payment methods,
+      currency conversion, tax requirements and local payout
+      thresholds may differ, but nationality must not determine
+      the value or fairness of an artist's rights.
+    </p>
+  </div>
+
+  <div class="pam19-note">
+    <strong>Development notice</strong>
+    <p>
+      These are demonstration profiles. Live artist registration,
+      verified identity, profile editing, real music catalogues,
+      streaming and licensing transactions require secure backend
+      services and artist approval.
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const section = document.getElementById("pam19-artist-profiles");
+  if (!section) return;
+
+  const search = section.querySelector("#pam19-search");
+  const genre = section.querySelector("#pam19-genre");
+  const cards = section.querySelectorAll(".pam19-card");
+  const empty = section.querySelector("#pam19-empty");
+
+  window.pam19Toggle = function (id, button) {
+    const profile = document.getElementById(id);
+    if (!profile) return;
+    const opening = profile.style.display !== "block";
+    profile.style.display = opening ? "block" : "none";
+    button.textContent = opening ? "Close Artist Profile" : "View Artist Profile";
+  };
+
+  function filterProfiles() {
+    const term = search.value.toLowerCase().trim();
+    const selectedGenre = genre.value;
+    let visible = 0;
+
+    cards.forEach(function (card) {
+      const matchesText = card.dataset.search.includes(term);
+      const matchesGenre = !selectedGenre ||
+        card.dataset.genre === selectedGenre;
+
+      card.style.display = matchesText && matchesGenre ? "" : "none";
+      if (matchesText && matchesGenre) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+  }
+
+  search.addEventListener("input", filterProfiles);
+  genre.addEventListener("change", filterProfiles);
+})();
+</script>
+
+<!-- PAM UPGRADE 19.0 END -->
+
+<!-- PAM UPGRADE 19.0 START -->
+
+<section id="pam19-artist-profiles" class="pam19-section">
+  <style>
+    #pam19-artist-profiles {
+      padding: 35px 18px;
+      margin: 25px auto;
+      max-width: 1100px;
+      color: #eef7ff;
+      background: linear-gradient(145deg,#07182c,#102c4c);
+      border: 1px solid #24618b;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+    }
+    #pam19-artist-profiles h2,
+    #pam19-artist-profiles h3 {
+      color: #54d9ff;
+    }
+    #pam19-artist-profiles .pam19-intro {
+      line-height: 1.7;
+      color: #d1e5f5;
+    }
+    #pam19-artist-profiles .pam19-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    #pam19-artist-profiles input,
+    #pam19-artist-profiles select {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #4386ad;
+      background: #102b45;
+      color: white;
+    }
+    #pam19-artist-profiles .pam19-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 16px;
+    }
+    #pam19-artist-profiles .pam19-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: #123553;
+      border: 1px solid #36749a;
+    }
+    #pam19-artist-profiles .pam19-avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #087ca5;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    #pam19-artist-profiles .pam19-tag {
+      display: inline-block;
+      margin: 4px 3px 4px 0;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #164b69;
+      color: #a9eaff;
+      font-size: 12px;
+    }
+    #pam19-artist-profiles button {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #16bce9;
+      color: #05243a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #pam19-artist-profiles .pam19-profile {
+      display: none;
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #09243b;
+      line-height: 1.65;
+    }
+    #pam19-artist-profiles .pam19-note {
+      margin-top: 25px;
+      padding: 14px;
+      border-left: 4px solid #16bce9;
+      background: #0a2942;
+      line-height: 1.6;
+    }
+    #pam19-artist-profiles .pam19-empty {
+      display: none;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+
+  <h2>🌏 Artist Profile & Public Creator Pages</h2>
+  <p class="pam19-intro">
+    Every creator deserves a professional identity.
+    PAM gives musicians and creative rights owners a place
+    to introduce their work, share their story and connect
+    with listeners around the world.
+  </p>
+
+  <div class="pam19-tools">
+    <input id="pam19-search" type="search"
+      placeholder="Search artist or country...">
+    <select id="pam19-genre">
+      <option value="">All music genres</option>
+      <option value="PNG Island Music">PNG Island Music</option>
+      <option value="Gospel">Gospel</option>
+      <option value="Reggae">Reggae</option>
+      <option value="R&B">R&B</option>
+      <option value="Pacific Fusion">Pacific Fusion</option>
+    </select>
+  </div>
+
+  <div class="pam19-grid" id="pam19-grid">
+
+    <article class="pam19-card"
+      data-search="ocean voices papua new guinea png"
+      data-genre="PNG Island Music">
+      <div class="pam19-avatar">OV</div>
+      <h3>Ocean Voices</h3>
+      <p>🇵🇬 Papua New Guinea</p>
+      <span class="pam19-tag">PNG Island Music</span>
+      <span class="pam19-tag">Pacific Fusion</span>
+      <p>A demonstration profile celebrating island sounds and Pacific musical identity.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-1',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-1">
+        <strong>Artist biography</strong>
+        <p>Ocean Voices represents a fictional Pacific music group bringing island-inspired sounds to a global audience.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Island Dreams · Ocean Calling</p>
+        <strong>Creator rights</strong>
+        <p>Original creators retain ownership of their work, subject to verified rights and written agreements.</p>
+      </div>
+    </article>
+
+    <article class="pam19-card"
+      data-search="hope singers australia"
+      data-genre="Gospel">
+      <div class="pam19-avatar">HS</div>
+      <h3>Hope Singers</h3>
+      <p>🇦🇺 Australia</p>
+      <span class="pam19-tag">Gospel</span>
+      <span class="pam19-tag">R&B</span>
+      <p>A fictional gospel creator profile focused on inspiration and harmony.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-2',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-2">
+        <strong>Artist biography</strong>
+        <p>Hope Singers is a fictional demonstration of an international gospel music profile.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Songs of Hope · Faithful Heart</p>
+        <strong>Creator rights</strong>
+        <p>Creator ownership and licensing permissions must be verified before commercial use.</p>
+      </div>
+    </article>
+
+    <article class="pam19-card"
+      data-search="coastal rhythm indonesia"
+      data-genre="Reggae">
+      <div class="pam19-avatar">CR</div>
+      <h3>Coastal Rhythm</h3>
+      <p>🇮🇩 Indonesia</p>
+      <span class="pam19-tag">Reggae</span>
+      <span class="pam19-tag">Pacific Fusion</span>
+      <p>A fictional international creator profile inspired by coastal rhythms.</p>
+      <button type="button" onclick="pam19Toggle('pam19-profile-3',this)">View Artist Profile</button>
+      <div class="pam19-profile" id="pam19-profile-3">
+        <strong>Artist biography</strong>
+        <p>Coastal Rhythm demonstrates how an Indonesian creator could introduce music to PAM listeners.</p>
+        <strong>Music catalogue</strong>
+        <p>Sample catalogue: Coastal Nights · Rhythm of Life</p>
+        <strong>Creator rights</strong>
+        <p>Artists retain their ownership unless a separate written agreement states otherwise.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="pam19-empty" id="pam19-empty">
+    No demonstration profiles match your search.
+  </p>
+
+  <div class="pam19-note">
+    <strong>Our international creator promise</strong>
+    <p>
+      PAM aims to provide equal respect and royalty protection
+      regardless of an artist's nationality. Payment methods,
+      currency conversion, tax requirements and local payout
+      thresholds may differ, but nationality must not determine
+      the value or fairness of an artist's rights.
+    </p>
+  </div>
+
+  <div class="pam19-note">
+    <strong>Development notice</strong>
+    <p>
+      These are demonstration profiles. Live artist registration,
+      verified identity, profile editing, real music catalogues,
+      streaming and licensing transactions require secure backend
+      services and artist approval.
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const section = document.getElementById("pam19-artist-profiles");
+  if (!section) return;
+
+  const search = section.querySelector("#pam19-search");
+  const genre = section.querySelector("#pam19-genre");
+  const cards = section.querySelectorAll(".pam19-card");
+  const empty = section.querySelector("#pam19-empty");
+
+  window.pam19Toggle = function (id, button) {
+    const profile = document.getElementById(id);
+    if (!profile) return;
+    const opening = profile.style.display !== "block";
+    profile.style.display = opening ? "block" : "none";
+    button.textContent = opening ? "Close Artist Profile" : "View Artist Profile";
+  };
+
+  function filterProfiles() {
+    const term = search.value.toLowerCase().trim();
+    const selectedGenre = genre.value;
+    let visible = 0;
+
+    cards.forEach(function (card) {
+      const matchesText = card.dataset.search.includes(term);
+      const matchesGenre = !selectedGenre ||
+        card.dataset.genre === selectedGenre;
+
+      card.style.display = matchesText && matchesGenre ? "" : "none";
+      if (matchesText && matchesGenre) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+  }
+
+  search.addEventListener("input", filterProfiles);
+  genre.addEventListener("change", filterProfiles);
+})();
+</script>
+
+<!-- PAM UPGRADE 19.0 END -->
+
 </body>
 </html>
 
