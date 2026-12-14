@@ -4041,6 +4041,181 @@ function pamSendAI() {
 
 <!-- PAM UPGRADE 14.0 END -->
 
+<!-- PAM UPGRADE 15.0 START -->
+
+<section id="pam15-licensing-centre">
+<style>
+#pam15-licensing-centre {
+  padding: 35px 18px;
+  margin: 25px auto;
+  max-width: 1100px;
+  background: #08172b;
+  color: #fff;
+  border-radius: 16px;
+  font-family: Arial, sans-serif;
+}
+#pam15-licensing-centre h2 {
+  color: #38d9ff;
+  font-size: 27px;
+}
+#pam15-licensing-centre h3 {
+  color: #ffd166;
+}
+#pam15-licensing-centre .pam15-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 14px;
+}
+#pam15-licensing-centre .pam15-card {
+  background: #122945;
+  border: 1px solid #285477;
+  padding: 18px;
+  border-radius: 12px;
+}
+#pam15-licensing-centre input,
+#pam15-licensing-centre select,
+#pam15-licensing-centre textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border-radius: 7px;
+  border: 1px solid #7892aa;
+  background: #fff;
+  color: #111;
+}
+#pam15-licensing-centre button {
+  background: #00bde8;
+  color: #06172a;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#pam15-licensing-centre .pam15-note {
+  color: #b8d1e5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+</style>
+
+<h2>Licensing & Payments Centre</h2>
+
+<p>
+Discover original Pacific music, request licences,
+manage creator approvals and understand music revenue.
+</p>
+
+<div class="pam15-grid">
+
+  <div class="pam15-card">
+    <h3>🎵 Music Licensing</h3>
+    <p>Discover original music and request permission
+    to use music from verified rights owners.</p>
+  </div>
+
+  <div class="pam15-card">
+    <h3>🛡️ Artist Approval</h3>
+    <p>Artists retain control over licensing decisions,
+    permissions and their approved prices.</p>
+  </div>
+
+  <div class="pam15-card">
+    <h3>💰 Revenue Sharing</h3>
+    <p>85% creator and rights-owner pool.</p>
+    <p>15% PAM platform commission.</p>
+  </div>
+
+  <div class="pam15-card">
+    <h3>🌏 Financial Reporting</h3>
+    <p>Designed for transparent reporting in
+    Papua New Guinea Kina (PGK) and US Dollars (USD).</p>
+  </div>
+
+</div>
+
+<h3>Submit a Music Licensing Request</h3>
+
+<form id="pam15-licence-form">
+
+  <label>Applicant name</label>
+  <input type="text" name="applicant"
+  placeholder="Your full name" required>
+
+  <label>Email address</label>
+  <input type="email" name="email"
+  placeholder="Your email address" required>
+
+  <label>Song title</label>
+  <input type="text" name="song"
+  placeholder="Name of the original song" required>
+
+  <label>Intended use</label>
+  <select name="usage" required>
+    <option value="">Select intended use</option>
+    <option>Film and documentary</option>
+    <option>Advertising and commercial use</option>
+    <option>Social media and digital content</option>
+    <option>Public performance</option>
+    <option>Other licensing purpose</option>
+  </select>
+
+  <label>Additional information</label>
+  <textarea name="details" rows="4"
+  placeholder="Describe your licensing request"></textarea>
+
+  <button type="submit">Prepare Licensing Request</button>
+
+  <p id="pam15-licence-result" aria-live="polite"></p>
+
+</form>
+
+<div class="pam15-card">
+  <h3>Monthly Creator Payments</h3>
+  <p>Minimum proposed payout: K50.</p>
+  <p>Monthly payout reporting and payment records.</p>
+  <p>Copyright protection charge: 2% of eligible
+  artist revenue, recorded separately under PAM's
+  approved accounting rules.</p>
+</div>
+
+<p class="pam15-note">
+IMPORTANT: This is an interface preview. Licensing requests
+are not transmitted to PAM, and no payments, royalty
+calculations or financial transactions are processed yet.
+All licensing requires rights verification and appropriate
+rights-owner approval. Actual payments require secure
+backend integration.
+</p>
+
+<script>
+(function(){
+  const form = document.getElementById("pam15-licence-form");
+  const result = document.getElementById("pam15-licence-result");
+
+  if (!form || form.dataset.initialized) return;
+  form.dataset.initialized = "true";
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    result.textContent =
+      "Your licensing request preview is ready. " +
+      "Live submission will become available after PAM " +
+      "backend integration.";
+
+    result.style.color = "#38d9ff";
+  });
+})();
+</script>
+
+</section>
+
+<!-- PAM UPGRADE 15.0 END -->
+
 </body>
 </html>
 
