@@ -117,7 +117,33 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
-  </style>
+  
+/* PAM PREMIUM DASHBOARD VISUAL SYSTEM */
+.pam-dashboard-showcase{padding:64px 7%;background:radial-gradient(circle at 12% 0%,#10385b 0,transparent 36%),linear-gradient(145deg,#061326,#091d35 58%,#071426);color:#f4f8ff}
+.pam-dashboard-shell{max-width:1180px;margin:28px auto 0;padding:22px;border:1px solid #1d4667;border-radius:22px;background:linear-gradient(145deg,rgba(13,34,58,.97),rgba(5,17,33,.98));box-shadow:0 24px 70px #0008}
+.pam-dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #24445f}
+.pam-dashboard-brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#65dcff}
+.pam-dashboard-status{font-size:11px;color:#ffd778;border:1px solid #80642d;background:#352b17;padding:6px 10px;border-radius:30px}
+.pam-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:18px}
+.pam-dash-card{min-width:0;padding:17px;border:1px solid #214562;border-radius:15px;background:linear-gradient(145deg,#102b47,#0a1b30)}
+.pam-dash-card .pam-dash-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#123e5a;color:#63e1ff;font-size:19px;margin-bottom:13px}
+.pam-dash-label{font-size:12px;color:#a9c1d6}
+.pam-dash-value{font-size:22px;font-weight:800;color:#fff;margin:4px 0}
+.pam-dash-note{font-size:11px;color:#72d9ee}
+.pam-dashboard-lower{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:14px}
+.pam-dash-panel{padding:19px;border:1px solid #214562;border-radius:15px;background:#0a1b30}
+.pam-dash-panel h3{font-size:15px;color:#fff;margin:0 0 14px}
+.pam-dash-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1c3851;font-size:12px;color:#c3d5e5}
+.pam-dash-row:last-child{border-bottom:0}
+.pam-dash-tag{font-size:10px;border-radius:20px;padding:4px 8px;background:#24364b;color:#ffd778;white-space:nowrap}
+.pam-dash-bars{height:118px;display:flex;align-items:end;gap:9px;padding:12px 4px 0;border-bottom:1px solid #35536b}
+.pam-dash-bars span{flex:1;min-width:8px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4de1ff,#1479bd);opacity:.8}
+.pam-dash-foot{margin-top:16px;font-size:11px;line-height:1.6;color:#90a9c0}
+.pam-dashboard-principle{max-width:850px;margin:24px auto 0;text-align:center;color:#b9cee0}
+@media(max-width:760px){.pam-dashboard-showcase{padding:44px 16px}.pam-dashboard-shell{padding:13px;border-radius:17px}.pam-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pam-dashboard-lower{grid-template-columns:1fr}.pam-dash-card{padding:13px}.pam-dash-value{font-size:19px}}
+@media(max-width:380px){.pam-dashboard-grid{grid-template-columns:1fr 1fr}.pam-dashboard-top{align-items:flex-start}}
+
+</style>
 <style id="pam-visual-thumbnail-styles">
 .pam-visual-thumbnail{width:100%;margin:0 auto 18px;overflow:hidden;border:1px solid rgba(61,211,255,.65);border-radius:16px;background:#071426;box-shadow:0 8px 26px rgba(0,190,255,.14)}
 .pam-visual-thumbnail img{display:block;width:100%;height:auto;max-height:230px;object-fit:cover}
@@ -2030,6 +2056,50 @@
 </section>
 
 <!-- END PAM AUDIO & EVIDENCE UPLOAD SYSTEM -->
+
+
+<!-- PAM COMMUNICATIONS, SUPPORT & AUDIT CENTRE -->
+<section class="pam-dashboard-showcase" id="pam-communications-audit-centre">
+  <div style="max-width:900px;margin:auto;text-align:center">
+    <div class="tag">PAM PLATFORM OPERATIONS</div>
+    <h2 style="color:#fff;font-size:clamp(27px,4vw,40px);margin:12px 0">Communications, Support &amp; Audit Centre</h2>
+    <p style="color:#b9cee0;max-width:720px;margin:0 auto">A clear, secure record of communications and technical issues that happen inside PAM — so every user can get help and every issue can be followed through.</p>
+  </div>
+  <div class="pam-dashboard-shell">
+    <div class="pam-dashboard-top">
+      <div>
+        <div class="pam-dashboard-brand">PACIFIC AI MUSIC · OPERATIONS</div>
+        <div style="font-size:20px;font-weight:800;margin-top:5px">Platform overview</div>
+      </div>
+      <span class="pam-dashboard-status">DESIGN PREVIEW · BACKEND NOT CONNECTED</span>
+    </div>
+    <div class="pam-dashboard-grid">
+      <div class="pam-dash-card"><div class="pam-dash-icon">☎</div><div class="pam-dash-label">PAM calls</div><div class="pam-dash-value">—</div><div class="pam-dash-note">Awaiting call-service integration</div></div>
+      <div class="pam-dash-card"><div class="pam-dash-icon">✉</div><div class="pam-dash-label">PAM emails</div><div class="pam-dash-value">—</div><div class="pam-dash-note">Awaiting email-service integration</div></div>
+      <div class="pam-dash-card"><div class="pam-dash-icon">⚙</div><div class="pam-dash-label">Technical incidents</div><div class="pam-dash-value">—</div><div class="pam-dash-note">Incident tracking not connected</div></div>
+      <div class="pam-dash-card"><div class="pam-dash-icon">☁</div><div class="pam-dash-label">Secure storage</div><div class="pam-dash-value">—</div><div class="pam-dash-note">Protected storage setup required</div></div>
+    </div>
+    <div class="pam-dashboard-lower">
+      <div class="pam-dash-panel">
+        <h3>Activity &amp; annual reporting</h3>
+        <div class="pam-dash-bars" aria-label="Illustrative annual reporting chart">
+          <span style="height:32%"></span><span style="height:49%"></span><span style="height:42%"></span><span style="height:68%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:62%"></span><span style="height:92%"></span><span style="height:72%"></span><span style="height:58%"></span><span style="height:78%"></span><span style="height:100%"></span>
+        </div>
+        <div class="pam-dash-foot">Illustrative chart only. Live monthly totals and annual PDF/Excel reports will appear after secure PAM services are connected.</div>
+      </div>
+      <div class="pam-dash-panel">
+        <h3>Protection &amp; follow-up</h3>
+        <div class="pam-dash-row"><span>Account security alerts</span><span class="pam-dash-tag">Planned</span></div>
+        <div class="pam-dash-row"><span>Failed payments &amp; uploads</span><span class="pam-dash-tag">Planned</span></div>
+        <div class="pam-dash-row"><span>Support case tracking</span><span class="pam-dash-tag">Planned</span></div>
+        <div class="pam-dash-row"><span>Backup &amp; recovery logs</span><span class="pam-dash-tag">Planned</span></div>
+      </div>
+    </div>
+    <div class="pam-dash-foot">Privacy by design: PAM will record only activity that takes place through PAM and is covered by its terms and user permissions. This visual is a front-end design preview, not a live monitoring or recording service.</div>
+  </div>
+  <p class="pam-dashboard-principle"><strong style="color:#ffd778">NO PAM USER LEFT BEHIND.</strong><br>Every issue recorded. Every report traceable. Every user treated with respect.</p>
+</section>
+<!-- END PAM COMMUNICATIONS, SUPPORT & AUDIT CENTRE -->
 
 <footer>
   <div class="logo">PACIFIC <span>AI MUSIC</span></div>
