@@ -172,4 +172,55 @@ document.addEventListener("DOMContentLoaded", function () {
   
   // END PAM UPGRADE 6.1 JAVASCRIPT
 
+
+  // PAM PROFESSIONAL IDENTITY & FORMS SYSTEM 1.0
+  (function(){
+    if(document.getElementById("pam-identity-form-styles")) return;
+    const style=document.createElement("style");
+    style.id="pam-identity-form-styles";
+    style.textContent=`
+      .pam-identity-form,.pam-identity-panel{position:relative;border:1px solid rgba(76,198,255,.38)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(13,39,65,.98),rgba(8,20,42,.98))!important;box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.04)}
+      .pam-identity-form{padding:clamp(16px,3vw,28px)!important}
+      .pam-identity-form label,.pam-identity-panel label{display:block;color:#dceeff;font-weight:650;line-height:1.45;margin:13px 0 7px}
+      .pam-identity-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.pam-identity-form select,.pam-identity-form textarea,.pam-identity-panel input:not([type=checkbox]):not([type=radio]):not([type=file]),.pam-identity-panel select,.pam-identity-panel textarea{width:100%;max-width:100%;min-height:46px;padding:12px 14px;border:1px solid #426782;border-radius:10px;background:#071426;color:#f5f9ff;font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+      .pam-identity-form textarea,.pam-identity-panel textarea{min-height:110px;resize:vertical}
+      .pam-identity-form input:focus,.pam-identity-form select:focus,.pam-identity-form textarea:focus,.pam-identity-panel input:focus,.pam-identity-panel select:focus,.pam-identity-panel textarea:focus{border-color:#48caff;box-shadow:0 0 0 3px rgba(72,202,255,.16)}
+      .pam-identity-form input[type=checkbox],.pam-identity-form input[type=radio],.pam-identity-panel input[type=checkbox],.pam-identity-panel input[type=radio]{accent-color:#48caff;transform:scale(1.08);margin-right:8px}
+      .pam-identity-form input[type=file],.pam-identity-panel input[type=file]{width:100%;padding:12px;border:1px dashed #5283a5;border-radius:10px;background:rgba(5,18,35,.65);color:#dceeff}
+      .pam-identity-form button,.pam-identity-panel button{min-height:44px;border:0;border-radius:10px;padding:12px 18px;font-weight:800;letter-spacing:.2px;cursor:pointer}
+      .pam-identity-form button:focus-visible,.pam-identity-panel button:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+      .pam-identity-form [aria-invalid=true]{border-color:#ff8794!important;box-shadow:0 0 0 3px rgba(255,95,120,.12)}
+      .pam-identity-form .pam-form-kicker,.pam-identity-panel .pam-form-kicker{display:inline-flex;align-items:center;gap:7px;color:#7de8ff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+      .pam-identity-form .pam-form-kicker:before,.pam-identity-panel .pam-form-kicker:before{content:"";width:18px;height:2px;background:linear-gradient(90deg,#48caff,#c18cff)}
+      .pam-identity-form .pam-form-help,.pam-identity-panel .pam-form-help{color:#a9c1d6;font-size:12px;line-height:1.55}
+      @media(max-width:600px){.pam-identity-form,.pam-identity-panel{border-radius:14px!important}.pam-identity-form button,.pam-identity-panel button{width:100%}}
+    `;
+    document.head.appendChild(style);
+    const scopes=[...document.querySelectorAll("form,section[id*='registration'],section[id*='submission'],section[id*='profile'],section[id*='account'],section[id*='licens'],section[id*='creative-lab'],section[id*='declaration'],#creator-media-upload")];
+    scopes.forEach((scope)=>{
+      if(scope.dataset.pamIdentityReady==="1")return;
+      const controls=scope.querySelectorAll("input,select,textarea");
+      if(!controls.length)return;
+      scope.dataset.pamIdentityReady="1";
+      scope.classList.add(scope.tagName==="FORM"?"pam-identity-form":"pam-identity-panel");
+      if(!scope.querySelector(".pam-form-kicker")){
+        const kicker=document.createElement("div");
+        kicker.className="pam-form-kicker";
+        kicker.textContent="Pacific AI Music · Creator Identity";
+        scope.insertBefore(kicker,scope.firstChild);
+      }
+      controls.forEach((field)=>{
+        if(field.type==="hidden"||field.type==="submit"||field.type==="button")return;
+        if(!field.getAttribute("aria-label")&&!field.labels?.length&&field.placeholder){
+          field.setAttribute("aria-label",field.placeholder);
+        }
+        if(field.type==="email")field.autocomplete="email";
+        if(field.type==="tel")field.autocomplete="tel";
+        if(field.type==="password")field.autocomplete=field.autocomplete||"current-password";
+      });
+    });
+    console.info("PAM Professional Identity & Forms System 1.0 ready. Visual and accessibility enhancement only.");
+  })();
+
+
 });
