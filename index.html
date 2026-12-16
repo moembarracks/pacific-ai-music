@@ -6150,6 +6150,138 @@ Prototype notice: This form creates a local registration preview only. It does n
 
 <!-- PAM UPGRADE 22.0 END -->
 
+<!-- PAM UPGRADE 23.0 START: CREATOR PROFILE -->
+
+<section id="pam-creator-profile"
+style="background:#071426;color:white;padding:35px 18px;font-family:Arial,sans-serif;">
+
+<div style="max-width:850px;margin:auto;">
+
+<h2 style="text-align:center;color:#00d9ff;">
+🌟 PAM CREATOR PROFILE
+</h2>
+
+<p style="text-align:center;color:#c5d8e8;">
+Show the Pacific and the world who you are.
+</p>
+
+<div style="background:#102b46;padding:22px;border-radius:14px;">
+
+<label>Artist Name</label>
+<input id="pam23-name" type="text" placeholder="Artist name"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;">
+
+<label>Country</label>
+<input id="pam23-country" type="text" placeholder="Your country"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;">
+
+<label>Music Genre</label>
+<input id="pam23-genre" type="text" placeholder="Your music genre"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;">
+
+<label>Artist Biography</label>
+<textarea id="pam23-bio" rows="4"
+placeholder="Tell listeners about your musical journey..."
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;"></textarea>
+
+<label>Music Portfolio / Project Titles</label>
+<textarea id="pam23-music" rows="3"
+placeholder="Enter your original song or project titles"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;"></textarea>
+
+<label>AI Music Tools Used (if applicable)</label>
+<input id="pam23-ai" type="text"
+placeholder="e.g. Suno, FL Studio Mobile, other tools"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;">
+
+<label>Human Creative Contributions</label>
+<textarea id="pam23-human" rows="3"
+placeholder="Describe your lyrics, vocals, production or other contributions"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;"></textarea>
+
+<button type="button" id="pam23-preview"
+style="width:100%;padding:15px;background:#00c9ed;color:#071426;border:0;border-radius:8px;font-weight:bold;">
+PREVIEW ARTIST PROFILE
+</button>
+
+<div id="pam23-result" aria-live="polite"
+style="margin-top:20px;line-height:1.7;"></div>
+
+</div>
+
+<p style="font-size:12px;color:#a9bfd2;margin-top:18px;">
+Prototype notice: Profile information is used only to create a temporary preview in this browser. It is not published, uploaded or stored in a PAM creator account.
+</p>
+
+</div>
+</section>
+
+<script>
+(function(){
+  const button = document.getElementById("pam23-preview");
+  const result = document.getElementById("pam23-result");
+
+  if (!button || button.dataset.ready) return;
+  button.dataset.ready = "true";
+
+  button.addEventListener("click", function(){
+
+    const fields = [
+      ["Artist Name","pam23-name"],
+      ["Country","pam23-country"],
+      ["Music Genre","pam23-genre"],
+      ["Biography","pam23-bio"],
+      ["Music Portfolio","pam23-music"],
+      ["AI Tools","pam23-ai"],
+      ["Human Contributions","pam23-human"]
+    ];
+
+    let output = "";
+
+    fields.forEach(function(field){
+      const value = document.getElementById(field[1]).value.trim();
+      if(value){
+        const heading = document.createElement("strong");
+        heading.textContent = field[0] + ": ";
+        const paragraph = document.createElement("p");
+        paragraph.appendChild(heading);
+        paragraph.appendChild(document.createTextNode(value));
+        output += paragraph.outerHTML;
+      }
+    });
+
+    if(!output){
+      result.textContent = "Please enter some artist profile information first.";
+      return;
+    }
+
+    const preview = document.createElement("div");
+    preview.style.cssText =
+      "background:#071426;padding:18px;border-radius:10px;border:1px solid #00d9ff;";
+
+    const title = document.createElement("h3");
+    title.style.color = "#00d9ff";
+    title.textContent = "Your Artist Profile Preview";
+
+    const content = document.createElement("div");
+    content.innerHTML = output;
+
+    preview.appendChild(title);
+    preview.appendChild(content);
+
+    const notice = document.createElement("p");
+    notice.style.color = "#ffd166";
+    notice.textContent =
+      "Preview only. Your profile has not been published or saved.";
+
+    preview.appendChild(notice);
+    result.replaceChildren(preview);
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 23.0 END -->
+
 </body>
 </html>
 
