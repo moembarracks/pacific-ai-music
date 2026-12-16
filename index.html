@@ -6282,6 +6282,131 @@ Prototype notice: Profile information is used only to create a temporary preview
 
 <!-- PAM UPGRADE 23.0 END -->
 
+<!-- PAM UPGRADE 24.0 START: CREATOR VERIFICATION & TRUST CENTRE -->
+
+<section id="pam24-verification" style="background:#071426;color:#fff;padding:35px 18px;font-family:Arial,sans-serif;">
+  <div style="max-width:950px;margin:auto;">
+    <h2 style="color:#00d9ff;text-align:center;">Creator Verification & Trust Centre</h2>
+    <p style="text-align:center;color:#cbd5e1;">
+      Protecting creators, original music and intellectual property across the Pacific.
+    </p>
+
+    <div style="background:#10243d;border:1px solid #00d9ff;border-radius:12px;padding:20px;margin-top:22px;">
+      <h3 style="color:#ffd166;">Creator Verification Application</h3>
+
+      <form id="pam24-form">
+        <label for="pam24-name">Artist / Creator Name</label>
+        <input id="pam24-name" required maxlength="100"
+          placeholder="Enter your artist name"
+          style="display:block;width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:6px;">
+
+        <label for="pam24-email">Contact Email</label>
+        <input id="pam24-email" type="email" required maxlength="150"
+          placeholder="Enter your email"
+          style="display:block;width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:6px;">
+
+        <label for="pam24-type">Creator Category</label>
+        <select id="pam24-type" required
+          style="display:block;width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:6px;">
+          <option value="">Select category</option>
+          <option>Independent Music Artist</option>
+          <option>Music Producer</option>
+          <option>Songwriter / Composer</option>
+          <option>AI Music Creator</option>
+          <option>Band / Music Group</option>
+          <option>Music Rights Owner</option>
+        </select>
+
+        <h3 style="color:#00d9ff;">Verification Checklist</h3>
+
+        <label style="display:block;margin:12px 0;">
+          <input type="checkbox" id="pam24-identity" required>
+          I confirm that I am the creator or authorised representative.
+        </label>
+
+        <label style="display:block;margin:12px 0;">
+          <input type="checkbox" id="pam24-rights" required>
+          I confirm that I own or have permission to use the submitted music.
+        </label>
+
+        <label style="display:block;margin:12px 0;">
+          <input type="checkbox" id="pam24-ai">
+          My music uses AI-generated or AI-assisted tools.
+        </label>
+
+        <label style="display:block;margin:12px 0;">
+          <input type="checkbox" id="pam24-original" required>
+          I agree to PAM's creator ownership and copyright protection principles.
+        </label>
+
+        <button type="submit"
+          style="width:100%;padding:15px;background:#00d9ff;color:#071426;font-weight:bold;border:0;border-radius:7px;margin-top:18px;">
+          PREPARE VERIFICATION APPLICATION
+        </button>
+      </form>
+
+      <div id="pam24-result" aria-live="polite"
+        style="margin-top:20px;color:#ffd166;"></div>
+    </div>
+
+    <div style="background:#10243d;padding:20px;border-radius:12px;margin-top:20px;">
+      <h3 style="color:#00d9ff;">Verification Status</h3>
+      <p>Application status: <strong style="color:#ffd166;">Not submitted</strong></p>
+      <p>Identity review: Pending</p>
+      <p>Copyright review: Pending</p>
+      <p>AI transparency: Disclosure required where applicable</p>
+    </div>
+
+    <p style="font-size:12px;color:#9ca3af;text-align:center;margin-top:20px;">
+      Demonstration application only. This form does not transmit or store
+      personal information. Verification requires secure backend processing
+      and authorised administrator review. No creator is verified merely
+      by completing this form.
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById("pam24-form");
+  const result = document.getElementById("pam24-result");
+
+  if (!form || !result || form.dataset.pam24Ready) return;
+  form.dataset.pam24Ready = "true";
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("pam24-name").value.trim();
+    const email = document.getElementById("pam24-email").value.trim();
+    const category = document.getElementById("pam24-type").value;
+    const ai = document.getElementById("pam24-ai").checked;
+
+    if (!name || !email || !category) return;
+
+    result.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Verification Application Prepared";
+    heading.style.color = "#00d9ff";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Creator: " + name +
+      " | Category: " + category +
+      " | AI disclosure: " + (ai ? "Yes" : "No");
+
+    const notice = document.createElement("p");
+    notice.textContent =
+      "Status: DEMONSTRATION ONLY — Application has not been submitted to PAM. Email and other personal information have not been transmitted or stored.";
+
+    result.append(heading, details, notice);
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 24.0 END -->
+
 </body>
 </html>
 
