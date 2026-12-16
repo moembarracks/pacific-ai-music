@@ -6043,6 +6043,113 @@ backend integration.
 
 <!-- PAM UPGRADE 21.0 END -->
 
+<!-- PAM UPGRADE 22.0 START: CREATOR REGISTRATION -->
+
+<section id="pam-creator-registration"
+style="background:#071426;color:white;padding:35px 18px;font-family:Arial,sans-serif;">
+
+<div style="max-width:800px;margin:auto;">
+
+<h2 style="text-align:center;color:#00d9ff;">
+🎤 PAM CREATOR REGISTRATION
+</h2>
+
+<p style="text-align:center;color:#c5d8e8;">
+Join Pacific AI Music and introduce your original music to the world.
+</p>
+
+<form id="pam22-registration-form"
+style="background:#102b46;padding:22px;border-radius:14px;">
+
+<label>Artist / Creator Name</label>
+<input id="pam22-name" type="text" required
+placeholder="Enter your artist name"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;border-radius:7px;">
+
+<label>Country</label>
+<input id="pam22-country" type="text" required
+placeholder="e.g. Papua New Guinea"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;border-radius:7px;">
+
+<label>Music Genre</label>
+<select id="pam22-genre" required
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;border-radius:7px;">
+<option value="">Select your genre</option>
+<option>Gospel</option>
+<option>Reggae</option>
+<option>Island Music</option>
+<option>R&B</option>
+<option>Hip-Hop / Rap</option>
+<option>Afrobeats</option>
+<option>Traditional Music</option>
+<option>Other</option>
+</select>
+
+<label>Contact Email</label>
+<input id="pam22-email" type="email" required
+placeholder="Enter your email address"
+style="width:100%;padding:12px;margin:8px 0 18px;box-sizing:border-box;border-radius:7px;">
+
+<label style="display:flex;gap:10px;align-items:flex-start;margin:15px 0;">
+<input id="pam22-ownership" type="checkbox" required>
+<span>I confirm that I have the necessary rights to submit my music and agree to PAM's applicable creator and licensing terms.</span>
+</label>
+
+<button type="submit"
+style="width:100%;padding:15px;background:#00bfe8;color:#071426;border:0;border-radius:8px;font-weight:bold;font-size:16px;">
+PREVIEW REGISTRATION
+</button>
+
+<div id="pam22-status" aria-live="polite"
+style="margin-top:18px;line-height:1.6;"></div>
+
+</form>
+
+<p style="color:#a9bfd2;font-size:12px;margin-top:18px;">
+Prototype notice: This form creates a local registration preview only. It does not create an account, transmit information, or securely register a creator with PAM.
+</p>
+
+</div>
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById("pam22-registration-form");
+  if (!form || form.dataset.initialized) return;
+  form.dataset.initialized = "true";
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("pam22-name").value.trim();
+    const country = document.getElementById("pam22-country").value.trim();
+    const genre = document.getElementById("pam22-genre").value;
+    const email = document.getElementById("pam22-email").value.trim();
+    const ownership = document.getElementById("pam22-ownership").checked;
+
+    if (!name || !country || !genre || !email || !ownership) {
+      return;
+    }
+
+    document.getElementById("pam22-status").innerHTML =
+      "<strong style='color:#00d9ff;'>Registration preview prepared!</strong><br>" +
+      "Creator: " + escapeText(name) + "<br>" +
+      "Country: " + escapeText(country) + "<br>" +
+      "Genre: " + escapeText(genre) + "<br>" +
+      "Email: " + escapeText(email) +
+      "<br><br>This is a preview only. No account has been created.";
+  });
+
+  function escapeText(value) {
+    const element = document.createElement("span");
+    element.textContent = value;
+    return element.innerHTML;
+  }
+})();
+</script>
+
+<!-- PAM UPGRADE 22.0 END -->
+
 </body>
 </html>
 
