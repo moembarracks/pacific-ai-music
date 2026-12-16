@@ -6407,6 +6407,133 @@ Prototype notice: Profile information is used only to create a temporary preview
 
 <!-- PAM UPGRADE 24.0 END -->
 
+<!-- PAM UPGRADE 25.0 START -->
+
+<section id="pam25" style="background:#061326;color:white;padding:35px 16px;font-family:Arial,sans-serif;">
+
+<style>
+#pam25 .wrap{max-width:1100px;margin:auto}
+#pam25 h2{font-size:clamp(30px,6vw,52px);color:white}
+#pam25 .gold{color:#ffd34e}
+#pam25 .hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+#pam25 .portrait{width:100%;max-width:350px;border:2px solid #16d9f5;border-radius:20px;box-shadow:0 0 25px #00bfff}
+#pam25 .panel{background:#0b2140;border:1px solid #16d9f5;border-radius:14px;padding:18px}
+#pam25 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#pam25 .tile{background:#102c50;border:1px solid #1685b5;border-radius:12px;padding:16px;text-align:center}
+#pam25 .songs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#pam25 .song{background:#102c50;border-radius:12px;overflow:hidden;border:1px solid #1685b5}
+#pam25 .art{height:115px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#075b91,#18264a,#806027)}
+#pam25 button{background:#ffd34e;color:#071426;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+#pam25 input{padding:13px;border-radius:8px;border:1px solid #16d9f5;background:#10243d;color:white;width:100%;box-sizing:border-box}
+#pam25 .song[hidden]{display:none}
+@media(max-width:650px){
+#pam25 .hero{grid-template-columns:1fr;text-align:center}
+#pam25 .portrait{max-width:280px}
+#pam25 .grid,#pam25 .songs{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+<div class="wrap">
+
+<header style="border-bottom:1px solid #1685b5;padding-bottom:18px">
+<h3>♫ PACIFIC <span class="gold">AI MUSIC</span></h3>
+<p style="color:#16d9f5">BUILT IN PNG · OPEN TO THE PACIFIC</p>
+</header>
+
+<div class="hero" style="padding:30px 0">
+<div>
+<p style="color:#16d9f5">WELCOME TO THE PACIFIC MUSIC WORLD</p>
+<h2>Discover <span class="gold">Your Sound.</span></h2>
+<p>A digital home for Pacific music, artists and original creators.</p>
+<input id="pam25-search" placeholder="Search artists and music...">
+<p style="margin-top:15px">
+<button onclick="document.getElementById('pam25-music').scrollIntoView({behavior:'smooth'})">EXPLORE MUSIC</button>
+</p>
+</div>
+
+<div style="text-align:center">
+<img class="portrait"
+src="file_000000003af881faa45f735a46186ff2.png"
+alt="Izzy Kentis original futuristic artist portrait">
+<h3>IZZY KENTIS</h3>
+<p style="color:#ffd34e">Featured PNG Music Creator</p>
+</div>
+</div>
+
+<h2 style="font-size:25px">Explore PAM</h2>
+
+<div class="grid">
+<div class="tile"><div style="font-size:30px">🎤</div><b>Artists</b><p>Creator profiles</p></div>
+<div class="tile"><div style="font-size:30px">🎵</div><b>Discover</b><p>Pacific music</p></div>
+<div class="tile"><div style="font-size:30px">🛡️</div><b>Creator Safety</b><p>Protect ownership</p></div>
+<div class="tile"><div style="font-size:30px">🌏</div><b>Pacific Talent</b><p>Worldwide reach</p></div>
+</div>
+
+<div id="pam25-music" style="margin-top:35px">
+<h2 style="font-size:27px">Latest Music Showcase</h2>
+<div class="songs">
+
+<div class="song" data-search="who is your god izzy kentis gospel">
+<div class="art">🌅</div>
+<div style="padding:12px">
+<b>Who Is Your God</b>
+<p>Izzy Kentis</p>
+</div></div>
+
+<div class="song" data-search="pacific praise band gospel">
+<div class="art">🎙️</div>
+<div style="padding:12px">
+<b>Pacific Praise</b>
+<p>Band Showcase</p>
+</div></div>
+
+<div class="song" data-search="island vibes pacific">
+<div class="art">🏝️</div>
+<div style="padding:12px">
+<b>Island Vibes</b>
+<p>Pacific Sounds</p>
+</div></div>
+
+<div class="song" data-search="new horizons ai music">
+<div class="art">✨</div>
+<div style="padding:12px">
+<b>New Horizons</b>
+<p>AI Creator Showcase</p>
+</div></div>
+
+</div>
+</div>
+
+<p style="text-align:center;color:#ffd34e;margin-top:30px">
+DISCOVER · CREATE · SHARE · EARN
+</p>
+
+<p style="text-align:center;color:#a8c9e0;font-size:12px">
+Demonstration showcase. Music playback, payments and verification require connected services.
+</p>
+
+</div>
+
+<script>
+(function(){
+const root=document.getElementById("pam25");
+if(!root||root.dataset.ready)return;
+root.dataset.ready="true";
+const search=root.querySelector("#pam25-search");
+const cards=root.querySelectorAll(".song");
+search.addEventListener("input",function(){
+const q=this.value.toLowerCase().trim();
+cards.forEach(card=>{
+card.hidden=!card.dataset.search.includes(q);
+});
+});
+})();
+</script>
+
+</section>
+
+<!-- PAM UPGRADE 25.0 END -->
+
 </body>
 </html>
 
