@@ -136,6 +136,7 @@
   <a href="#artist-registration">Register</a>
   <a href="#artist-dashboard">Dashboard</a>
   <a href="#music-submission">Submit Music</a>
+  <a href="#pam-creative-lab">Creative Lab</a>
   <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -6263,6 +6264,177 @@ card.hidden=!card.dataset.search.includes(q);
 
 <!-- PAM UPGRADE 27.0 END -->
 
+
+
+<!-- PAM CREATIVE LAB — FOUNDER EDITION START -->
+<style>
+#pam-creative-lab{padding:54px 5%;background:linear-gradient(145deg,#071426,#0b2440 58%,#071426);color:#f4f7ff}
+#pam-creative-lab .pcl-wrap{max-width:1120px;margin:auto}
+#pam-creative-lab .pcl-kicker{color:#e5b84c;font-size:12px;font-weight:800;letter-spacing:2px}
+#pam-creative-lab h2{font-size:clamp(28px,5vw,42px);margin:8px 0;color:#fff}
+#pam-creative-lab .pcl-lead{color:#b9cbe0;max-width:760px;margin:0 auto 25px}
+#pam-creative-lab .pcl-panel{background:#10243a;border:1px solid #294966;border-radius:16px;padding:20px;margin-top:18px}
+#pam-creative-lab .pcl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+#pam-creative-lab .pcl-tool{border:1px solid #31516d;border-radius:12px;background:#10243a;color:#f4f7ff;padding:17px 12px;text-align:left;cursor:pointer;min-height:112px}
+#pam-creative-lab .pcl-tool:hover,#pam-creative-lab .pcl-tool[aria-pressed=true]{border-color:#48caff;background:#153653}
+#pam-creative-lab .pcl-tool strong{display:block;color:#48caff;margin:7px 0 3px}
+#pam-creative-lab .pcl-tool span{font-size:12px;color:#b9cbe0}
+#pam-creative-lab label{display:block;text-align:left;font-weight:700;margin:13px 0 6px}
+#pam-creative-lab input,#pam-creative-lab select,#pam-creative-lab textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #36536d;background:#071a2d;color:#fff;font:inherit}
+#pam-creative-lab textarea{min-height:115px;resize:vertical}
+#pam-creative-lab .pcl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#pam-creative-lab .pcl-btn{border:0;border-radius:8px;padding:12px 17px;font-weight:800;cursor:pointer;background:#168bd0;color:#fff}
+#pam-creative-lab .pcl-btn.gold{background:#d9aa3c;color:#071426}
+#pam-creative-lab .pcl-btn.secondary{background:#203d58;color:#eaf5ff;border:1px solid #45617a}
+#pam-creative-lab .pcl-note{font-size:13px;color:#b9cbe0;line-height:1.65}
+#pam-creative-lab .pcl-status{margin-top:13px;padding:12px;border-radius:8px;background:#0a1b2d;color:#9fe7ff;min-height:22px;overflow-wrap:anywhere}
+#pam-creative-lab .pcl-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+#pam-creative-lab .pcl-preview{border:1px dashed #496781;border-radius:12px;min-height:170px;padding:14px;text-align:center;display:grid;place-items:center;color:#aebfd1}
+#pam-creative-lab .pcl-preview img{max-width:100%;max-height:260px;border-radius:8px}
+#pam-creative-lab .pcl-gold{color:#e5b84c}
+@media(max-width:700px){#pam-creative-lab{padding:38px 16px}#pam-creative-lab .pcl-cols{grid-template-columns:1fr}#pam-creative-lab .pcl-panel{padding:15px}}
+</style>
+<section id="pam-creative-lab">
+ <div class="pcl-wrap">
+  <div style="text-align:center">
+   <div class="pcl-kicker">PRIVATE FOUNDER WORKSPACE • PRODUCTION & COMMERCIAL CREATIONS</div>
+   <h2>PAM Creative Lab</h2>
+   <p class="pcl-lead">One creative workspace for your original music, lyrics, movies, videos, 3D artwork, wallpapers, stickers, voice projects and projection visuals.</p>
+  </div>
+  <div class="pcl-panel">
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+    <div><strong class="pcl-gold">Director's Creator Studio</strong><div class="pcl-note">No PAM studio access fee is planned for the Director's account.</div></div>
+    <span style="border:1px solid #3b785e;color:#9ce6b6;padding:6px 10px;border-radius:30px;font-size:12px">FOUNDER EDITION</span>
+   </div>
+   <div class="pcl-grid" id="pcl-tools">
+    <button class="pcl-tool" type="button" data-kind="Music & audio" aria-pressed="true"><span>♫</span><strong>Music & Audio</strong><span>Songs, instrumentals, soundtracks</span></button>
+    <button class="pcl-tool" type="button" data-kind="Lyrics & writing" aria-pressed="false"><span>✍</span><strong>Lyrics & Writing</strong><span>Lyrics, poems, scripts, stories</span></button>
+    <button class="pcl-tool" type="button" data-kind="Movies & videos" aria-pressed="false"><span>▶</span><strong>Movies & Videos</strong><span>Short films, music videos, animation</span></button>
+    <button class="pcl-tool" type="button" data-kind="3D & digital art" aria-pressed="false"><span>◇</span><strong>3D & Digital Art</strong><span>Characters, scenes, illustrations</span></button>
+    <button class="pcl-tool" type="button" data-kind="Wallpapers" aria-pressed="false"><span>▣</span><strong>Wallpapers</strong><span>Android backgrounds and collections</span></button>
+    <button class="pcl-tool" type="button" data-kind="Stickers & print" aria-pressed="false"><span>✂</span><strong>Stickers & Print</strong><span>Die-cut concepts and print artwork</span></button>
+    <button class="pcl-tool" type="button" data-kind="Talking images & voice" aria-pressed="false"><span>◖</span><strong>Talking Images</strong><span>Narration, voice and lip-sync concepts</span></button>
+    <button class="pcl-tool" type="button" data-kind="Projection visuals" aria-pressed="false"><span>✧</span><strong>Projection Visuals</strong><span>Wall visuals, loops, event graphics</span></button>
+   </div>
+   <div class="pcl-cols">
+    <div>
+     <label for="pcl-title">Project name</label>
+     <input id="pcl-title" maxlength="120" placeholder="e.g. The Talking Sepik Crocodile">
+     <label for="pcl-prompt">Describe what you want to create</label>
+     <textarea id="pcl-prompt" maxlength="2500" placeholder="Write your idea in simple words. Alathreem's prompt helper can help structure it."></textarea>
+     <label for="pcl-style">Creative style</label>
+     <select id="pcl-style"><option>Cinematic realistic</option><option>High-detail 3D animation</option><option>Traditional-inspired contemporary art</option><option>Futuristic neon</option><option>Cartoon and family-friendly</option><option>Minimal professional design</option><option>Documentary and natural</option></select>
+     <label for="pcl-output">Intended output</label>
+     <select id="pcl-output"><option>Digital preview</option><option>HD / 4K image</option><option>Video / animation</option><option>Audio / narration</option><option>Print-ready sticker / poster</option><option>Projection-ready visual</option><option>Music / lyrics document</option></select>
+     <div class="pcl-actions">
+      <button class="pcl-btn gold" id="pcl-enhance" type="button">Improve my prompt</button>
+      <button class="pcl-btn" id="pcl-read" type="button">Read my prompt aloud</button>
+      <button class="pcl-btn secondary" id="pcl-copy" type="button">Copy prompt</button>
+     </div>
+    </div>
+    <div>
+     <label for="pcl-reference">Add a reference image (optional)</label>
+     <input id="pcl-reference" type="file" accept="image/*">
+     <div class="pcl-preview" id="pcl-preview" style="margin-top:10px">Your reference image preview will appear here.</div>
+     <p class="pcl-note">A reference image helps guide a future connected generation engine. Please use images you own or are authorised to use.</p>
+    </div>
+   </div>
+   <div class="pcl-actions">
+    <button class="pcl-btn gold" id="pcl-save" type="button">Prepare project brief</button>
+    <button class="pcl-btn secondary" id="pcl-reset" type="button">Clear workspace</button>
+   </div>
+   <div class="pcl-status" id="pcl-status" role="status" aria-live="polite">Select a creative tool and describe your idea to prepare your first project brief.</div>
+  </div>
+  <div class="pcl-panel">
+   <h3 class="pcl-gold" style="margin-top:0">Prepare a product for PAM Marketplace</h3>
+   <p class="pcl-note">When your creation is finished and rights are confirmed, prepare its proposed listing details here.</p>
+   <label for="pcl-product">Product title</label><input id="pcl-product" maxlength="120" placeholder="Name your finished creation">
+   <label for="pcl-price">Your proposed price (PGK)</label><input id="pcl-price" type="number" min="0" step="0.01" placeholder="e.g. 25.00">
+   <label for="pcl-license">Customer licence</label>
+   <select id="pcl-license"><option>Personal use only</option><option>Commercial use by permission</option><option>Event / projection use</option><option>Print and display licence</option><option>Custom licence agreement required</option></select>
+   <div class="pcl-actions"><button class="pcl-btn gold" id="pcl-listing" type="button">Preview product listing</button></div>
+   <div class="pcl-status" id="pcl-listing-result" role="status" aria-live="polite">No listing prepared yet.</div>
+   <p class="pcl-note"><strong>Founder earnings:</strong> creator income must be recorded separately from PAM company revenue. The existing standard marketplace split is 85% creator / 15% PAM, unless a separately approved founder-product policy is adopted.</p>
+  </div>
+  <div class="pcl-panel">
+   <strong class="pcl-gold">Important build status</strong>
+   <p class="pcl-note">This first release adds the Creative Lab interface, prompt preparation, browser read-aloud, reference-image preview and product-listing preview. It does not yet generate finished AI images, music, videos, 3D models, stickers or laser/projection files; those require connected production services. This static website also cannot securely enforce founder-only access or process real sales. Secure sign-in, private storage, generation integrations, payments and marketplace publishing must be connected before launch. Any third-party generation costs must be shown before use.</p>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('pam-creative-lab');
+ if(!root||root.dataset.ready==='yes')return;
+ root.dataset.ready='yes';
+ let kind='Music & audio';
+ const $=id=>document.getElementById(id);
+ const status=$('pcl-status');
+ root.querySelectorAll('.pcl-tool').forEach(btn=>btn.addEventListener('click',()=>{
+  kind=btn.dataset.kind;
+  root.querySelectorAll('.pcl-tool').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  status.textContent='Selected: '+kind+'. Describe the creation you want to make.';
+ }));
+ $('pcl-enhance').addEventListener('click',()=>{
+  const idea=$('pcl-prompt').value.trim();
+  if(!idea){status.textContent='Please describe your idea first.';return;}
+  const style=$('pcl-style').value, output=$('pcl-output').value;
+  $('pcl-prompt').value='Create an original '+kind.toLowerCase()+' in a '+style.toLowerCase()+' style. Concept: '+idea+' Output requirement: '+output+'. Use clear composition, polished professional quality, consistent details and an original visual identity. Respect copyright, cultural permissions and the rights of any people depicted. Avoid copying protected characters, artwork, music or another creator’s style exactly.';
+  status.textContent='Prompt structure prepared. Review and edit it before using a connected production engine.';
+ });
+ $('pcl-read').addEventListener('click',()=>{
+  const text=$('pcl-prompt').value.trim();
+  if(!text){status.textContent='Enter a prompt before using read-aloud.';return;}
+  if(!('speechSynthesis' in window)){status.textContent='Read-aloud is not supported by this browser.';return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-PG';
+  window.speechSynthesis.speak(utterance);
+  status.textContent='Your prompt has been sent to your device’s available text-to-speech voice.';
+ });
+ $('pcl-copy').addEventListener('click',()=>{
+  const text=$('pcl-prompt').value;
+  if(!text){status.textContent='There is no prompt to copy.';return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>status.textContent='Prompt copied.').catch(()=>status.textContent='Copy was blocked by the browser.');}
+  else{ $('pcl-prompt').select();status.textContent='Select and copy the highlighted prompt.';}
+ });
+ $('pcl-reference').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  const preview=$('pcl-preview');
+  preview.replaceChildren();
+  if(!file){preview.textContent='Your reference image preview will appear here.';return;}
+  if(!file.type.startsWith('image/')){preview.textContent='Please choose an image file.';return;}
+  const img=document.createElement('img');
+  img.alt='Selected reference image preview';
+  const url=URL.createObjectURL(file);
+  img.src=url;
+  preview.appendChild(img);
+  const caption=document.createElement('div');caption.className='pcl-note';caption.textContent=file.name;preview.appendChild(caption);
+ });
+ $('pcl-save').addEventListener('click',()=>{
+  const title=$('pcl-title').value.trim(),prompt=$('pcl-prompt').value.trim();
+  if(!title||!prompt){status.textContent='Enter a project name and a prompt before preparing the brief.';return;}
+  const brief=['PAM CREATIVE LAB — PROJECT BRIEF','Project: '+title,'Creative type: '+kind,'Style: '+$('pcl-style').value,'Output: '+$('pcl-output').value,'Prompt: '+prompt,'Status: BRIEF ONLY — no AI generation or upload has occurred.'].join('\n');
+  const blob=new Blob([brief],{type:'text/plain'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=title.replace(/[^a-z0-9-_]+/gi,'-').toLowerCase()+'-pam-project-brief.txt';a.click();URL.revokeObjectURL(url);
+  status.textContent='Project brief downloaded to your device. The project has not been uploaded to PAM.';
+ });
+ $('pcl-reset').addEventListener('click',()=>{
+  $('pcl-title').value='';$('pcl-prompt').value='';$('pcl-reference').value='';$('pcl-preview').textContent='Your reference image preview will appear here.';
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  status.textContent='Workspace cleared.';
+ });
+ $('pcl-listing').addEventListener('click',()=>{
+  const title=$('pcl-product').value.trim(),price=Number($('pcl-price').value);
+  const out=$('pcl-listing-result');
+  if(!title||$('pcl-price').value===''||!Number.isFinite(price)||price<0){out.textContent='Enter a product title and a valid non-negative price.';return;}
+  const creator=price*.85,commission=price*.15;
+  out.textContent='LISTING PREVIEW ONLY — '+title+' | Proposed price: K'+price.toFixed(2)+' | Illustrative creator share (85%): K'+creator.toFixed(2)+' | Illustrative PAM commission (15%): K'+commission.toFixed(2)+' | Licence: '+$('pcl-license').value+'. Not published and no payment has been taken.';
+ });
+})();
+</script>
+<!-- PAM CREATIVE LAB — FOUNDER EDITION END -->
 
 </body>
 </html>
