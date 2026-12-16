@@ -6534,6 +6534,116 @@ card.hidden=!card.dataset.search.includes(q);
 
 <!-- PAM UPGRADE 25.0 END -->
 
+<!-- PAM UPGRADE 26.0 START: PACIFIC CREATOR DISCOVERY HUB -->
+
+<section id="pam26" style="background:#071426;color:#fff;padding:45px 18px;font-family:Arial,sans-serif;">
+  <div style="max-width:1100px;margin:auto;">
+
+    <div style="text-align:center;margin-bottom:30px;">
+      <div style="font-size:13px;letter-spacing:3px;color:#f5c542;">BUILT IN PAPUA NEW GUINEA</div>
+      <h2 style="font-size:clamp(27px,5vw,42px);margin:12px 0;color:#fff;">
+        Pacific Creator Discovery Hub
+      </h2>
+      <p style="color:#b9d5e8;line-height:1.7;max-width:700px;margin:auto;">
+        Discover the talent, creativity and cultural stories of Papua New Guinea and the Pacific.
+      </p>
+    </div>
+
+    <div style="background:linear-gradient(120deg,#10365a,#087e9b);padding:25px;border-radius:18px;text-align:center;margin-bottom:28px;">
+      <div style="font-size:48px;">🌏🎨🎵</div>
+      <h3 style="margin:10px 0;">One Pacific. Many Talents.</h3>
+      <p style="color:#e0f5ff;line-height:1.6;">
+        A discovery space for musicians, filmmakers, photographers, cultural creators and digital artists.
+      </p>
+    </div>
+
+    <input id="pam26Search" type="search"
+      placeholder="Search creator categories..."
+      style="box-sizing:border-box;width:100%;padding:15px;border-radius:10px;border:1px solid #24c8df;background:#10263d;color:white;font-size:16px;margin-bottom:25px;">
+
+    <div id="pam26Grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;">
+
+      <article data-search="music musicians singers bands gospel reggae island songs" style="background:#102943;border:1px solid #168ca8;border-radius:15px;padding:22px;">
+        <div style="font-size:42px;">🎵</div>
+        <h3 style="color:#52e0f2;">Music & Musicians</h3>
+        <p style="color:#c6d8e8;line-height:1.6;">Discover singers, bands, songwriters, producers and original Pacific music.</p>
+        <span style="color:#f5c542;font-size:12px;">PAM CORE DIVISION</span>
+      </article>
+
+      <article data-search="film video filmmakers movies documentaries animation" style="background:#102943;border:1px solid #168ca8;border-radius:15px;padding:22px;">
+        <div style="font-size:42px;">🎬</div>
+        <h3 style="color:#52e0f2;">Film & Video</h3>
+        <p style="color:#c6d8e8;line-height:1.6;">Showcase filmmakers, video producers, storytellers and animation creators.</p>
+        <span style="color:#f5c542;font-size:12px;">CREATIVE DIVISION</span>
+      </article>
+
+      <article data-search="photography photographers pictures portraits nature events" style="background:#102943;border:1px solid #168ca8;border-radius:15px;padding:22px;">
+        <div style="font-size:42px;">📸</div>
+        <h3 style="color:#52e0f2;">Photography</h3>
+        <p style="color:#c6d8e8;line-height:1.6;">Discover Pacific photographers, portraits, landscapes and visual stories.</p>
+        <span style="color:#f5c542;font-size:12px;">CREATIVE DIVISION</span>
+      </article>
+
+      <article data-search="culture heritage traditional dance customs language history" style="background:#102943;border:1px solid #168ca8;border-radius:15px;padding:22px;">
+        <div style="font-size:42px;">🌺</div>
+        <h3 style="color:#52e0f2;">Cultural Heritage</h3>
+        <p style="color:#c6d8e8;line-height:1.6;">Celebrate traditional dance, cultural knowledge, languages and heritage.</p>
+        <span style="color:#f5c542;font-size:12px;">PACIFIC HERITAGE</span>
+      </article>
+
+      <article data-search="digital arts design graphics illustration creative artwork" style="background:#102943;border:1px solid #168ca8;border-radius:15px;padding:22px;">
+        <div style="font-size:42px;">🖌️</div>
+        <h3 style="color:#52e0f2;">Digital Arts & Design</h3>
+        <p style="color:#c6d8e8;line-height:1.6;">A space for digital artists, graphic designers and visual creators.</p>
+        <span style="color:#f5c542;font-size:12px;">CREATIVE DIVISION</span>
+      </article>
+
+    </div>
+
+    <p id="pam26NoResults" style="display:none;text-align:center;color:#f5c542;padding:20px;">
+      No matching categories found. Try another search.
+    </p>
+
+    <div style="margin-top:30px;padding:20px;border:1px solid #31516b;border-radius:12px;text-align:center;">
+      <h3 style="color:#f5c542;">Creator Ownership Comes First</h3>
+      <p style="color:#c6d8e8;line-height:1.7;">
+        Creators retain ownership of their original work. Any licensing or commercial use must follow agreed terms and creator approval.
+      </p>
+    </div>
+
+    <p style="font-size:12px;color:#91aabe;text-align:center;margin-top:22px;">
+      DEMONSTRATION: Category discovery and search are currently front-end features. Creator registration, uploads, licensing and payments require connected backend services.
+    </p>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  const search = document.getElementById("pam26Search");
+  const grid = document.getElementById("pam26Grid");
+  const empty = document.getElementById("pam26NoResults");
+
+  if (!search || !grid || !empty) return;
+
+  search.addEventListener("input", function () {
+    const term = search.value.toLowerCase().trim();
+    let visible = 0;
+
+    grid.querySelectorAll("article").forEach(function (card) {
+      const match = card.dataset.search.includes(term) ||
+        card.innerText.toLowerCase().includes(term);
+      card.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 26.0 END -->
+
 </body>
 </html>
 
