@@ -106,21 +106,17 @@
   object-fit: contain;
 }
 
-.pam-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 480px;
-  object-fit: contain;
+@media (max-width: 600px) {
+  .header { flex-direction: column; gap: 12px; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .hero { padding: 60px 18px; }
+  .section { padding: 45px 20px; }
 }
 
-@media(max-width: 600px) {
-    @media(max-width: 600px) {
-      .header { flex-direction: column; gap: 12px; }
-      nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
-      .hero { padding: 60px 18px; }
-      .section { padding: 45px 20px; }
-    }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
   </style>
 </head>
 
@@ -596,7 +592,7 @@
       alt="Izzy Kentis - PAM Upgrade 6.0 Creator Submission System"
       style="width:100%; max-width:1100px; height:auto; border-radius:16px; display:block; margin:auto;"
     >
-    <h2 style="color:#00d9ff;">PAM Upgrade 6.0</h2>
+    <h2 style="color:#00d9ff;">Creator Submission System</h2>
     <p style="color:#ffffff;">Creator Submission System — Create, Share, Earn and Grow.</p>
   </div>
 
@@ -678,7 +674,7 @@
   <div class="container">
     <span class="tag">CREATOR MEDIA CENTRE</span>
 
-    <h2>PAM Upgrade 6.1</h2>
+    <h2>Creator Media Centre</h2>
     <h3>Audio, Video & Evidence Upload System</h3>
 
     <p>
@@ -1595,7 +1591,7 @@
   <div class="container">
     <span class="tag">PAM CREATOR ECONOMY</span>
 
-    <h2>PAM Upgrade 9.0</h2>
+    <h2>Licensing & Payments Centre</h2>
     <h3>Licensing & Payments Centre</h3>
 
     <p>
@@ -1939,7 +1935,7 @@
 
 </section>
 
-<!-- END PAM UPGRADE 10.0 -->
+<!-- END PAM ALATHREEM ADMINISTRATION SECTION -->
 
 <!-- PAM UPGRADE 6.1: AUDIO & EVIDENCE UPLOAD SYSTEM -->
 
@@ -2007,7 +2003,7 @@
 
 </section>
 
-<!-- END PAM UPGRADE 6.1 -->
+<!-- END PAM AUDIO & EVIDENCE UPLOAD SYSTEM -->
 
 <footer>
   <div class="logo">PACIFIC <span>AI MUSIC</span></div>
