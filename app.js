@@ -193,6 +193,27 @@ document.addEventListener("DOMContentLoaded", function () {
       .pam-identity-form .pam-form-kicker,.pam-identity-panel .pam-form-kicker{display:inline-flex;align-items:center;gap:7px;color:#7de8ff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
       .pam-identity-form .pam-form-kicker:before,.pam-identity-panel .pam-form-kicker:before{content:"";width:18px;height:2px;background:linear-gradient(90deg,#48caff,#c18cff)}
       .pam-identity-form .pam-form-help,.pam-identity-panel .pam-form-help{color:#a9c1d6;font-size:12px;line-height:1.55}
+
+      /* PAM GLOBAL FORM FIELD FINISH — replace browser-white fields everywhere */
+      body :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=reset]),select,textarea){
+        color-scheme:dark!important;
+        background:linear-gradient(135deg,#102b46 0%,#0b1d33 100%)!important;
+        color:#f4f9ff!important;
+        border:1px solid #39708f!important;
+        border-radius:11px!important;
+        box-shadow:inset 0 1px 3px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.12)!important;
+        caret-color:#55dcff!important;
+      }
+      body :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=reset]),select,textarea)::placeholder{color:#91aec5!important;opacity:1}
+      body :where(input,select,textarea):focus{border-color:#55dcff!important;outline:none!important;box-shadow:0 0 0 3px rgba(85,220,255,.19),0 0 18px rgba(0,190,255,.09)!important}
+      body :where(select option){background:#102b46!important;color:#f4f9ff!important}
+      body :where(input[type=file]){color:#d9efff!important;background:linear-gradient(135deg,#102b46,#0b1d33)!important;border:1px dashed #55bfe5!important;border-radius:11px!important;padding:12px!important}
+      body :where(input[type=checkbox],input[type=radio]){accent-color:#55dcff!important}
+      body :where(input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus){
+        -webkit-text-fill-color:#f4f9ff!important;
+        -webkit-box-shadow:0 0 0 1000px #102b46 inset!important;
+        transition:background-color 99999s ease-out 0s;
+      }
       @media(max-width:600px){.pam-identity-form,.pam-identity-panel{border-radius:14px!important}.pam-identity-form button,.pam-identity-panel button{width:100%}}
     `;
     document.head.appendChild(style);
