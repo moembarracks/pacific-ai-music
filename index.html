@@ -6644,6 +6644,348 @@ card.hidden=!card.dataset.search.includes(q);
 
 <!-- PAM UPGRADE 26.0 END -->
 
+<!-- PAM UPGRADE 27.0 START: COPYRIGHT DISPUTE RESOLUTION CENTRE -->
+
+<section id="pam-copyright-disputes" style="background:#071426;color:#fff;padding:35px 18px;font-family:Arial,sans-serif;">
+  <div style="max-width:950px;margin:auto;">
+    <div style="text-align:center;">
+      <div style="font-size:45px;">⚖️🛡️</div>
+      <h2 style="color:#39d9ff;">COPYRIGHT DISPUTE RESOLUTION CENTRE</h2>
+      <p style="color:#d8e8f5;">Fair protection for traditional musicians, AI creators and every original rights holder.</p>
+      <div style="display:inline-block;background:#123c55;color:#55e5ff;padding:9px 16px;border-radius:20px;font-weight:bold;">
+        PAM RIGHTS REVIEW PRINCIPLES
+      </div>
+    </div>
+
+    <div style="background:#10243b;padding:20px;border-radius:12px;margin-top:25px;">
+      <h3 style="color:#ffd166;">Our Equal Rights Commitment</h3>
+      <p>PAM does not automatically favour traditional recording artists over AI music creators, or AI creators over traditional artists.</p>
+      <p>Every copyright dispute will be assessed using evidence, applicable copyright law, ownership records, licences and the actual contributions of the parties.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">01. Types of Disputes</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🎙️ Traditional vs AI</h4>
+        <p>Disputes involving traditional recording artists and AI music creators.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🤖 AI vs Traditional</h4>
+        <p>Claims involving AI-assisted works and traditional music ownership.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🎼 Creator vs Creator</h4>
+        <p>Disagreements involving lyrics, melodies, recordings and collaborations.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>📀 Recording & Sampling</h4>
+        <p>Unauthorised use of recordings, samples, beats, remixes or protected material.</p>
+      </div>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">02. Evidence Required</h3>
+    <ul style="line-height:1.9;color:#d8e8f5;">
+      <li>Original lyrics, compositions and recording files.</li>
+      <li>Creation dates, drafts and project records.</li>
+      <li>AI tool and assistance disclosure, where applicable.</li>
+      <li>Licences, permissions and collaboration agreements.</li>
+      <li>Proof of ownership or authorised representation.</li>
+      <li>Relevant communications and supporting documents.</li>
+    </ul>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">03. PAM Six-Stage Rights Review</h3>
+    <div style="background:#10243b;padding:18px;border-radius:10px;line-height:2;">
+      <p>📥 <b>1. RECEIVE</b> — Receive the complaint.</p>
+      <p>🔍 <b>2. VERIFY</b> — Verify identities and evidence.</p>
+      <p>🛡️ <b>3. PROTECT</b> — Apply appropriate temporary protections.</p>
+      <p>🕵️ <b>4. INVESTIGATE</b> — Examine both parties' claims.</p>
+      <p>⚖️ <b>5. DECIDE</b> — Reach a reasoned platform decision.</p>
+      <p>🤝 <b>6. RESOLVE</b> — Communicate the outcome and appeal options.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">04. Submit a Dispute (Demonstration Form)</h3>
+    <form id="pam-dispute-form" style="background:#10243b;padding:20px;border-radius:12px;">
+      <label for="pam-dispute-name">Your full name / creator name</label>
+      <input id="pam-dispute-name" required maxlength="100" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter creator name">
+
+      <label for="pam-dispute-email">Contact email</label>
+      <input id="pam-dispute-email" type="email" required maxlength="150" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter email address">
+
+      <label for="pam-dispute-type">Dispute category</label>
+      <select id="pam-dispute-type" required style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;">
+        <option value="">Select dispute type</option>
+        <option>Traditional artist vs AI creator</option>
+        <option>AI creator vs traditional artist</option>
+        <option>AI creator vs AI creator</option>
+        <option>Traditional artist vs traditional artist</option>
+        <option>Recording, sampling or remix dispute</option>
+        <option>Other copyright dispute</option>
+      </select>
+
+      <label for="pam-dispute-work">Song / work title</label>
+      <input id="pam-dispute-work" required maxlength="150" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter work title">
+
+      <label for="pam-dispute-description">Describe the dispute and evidence available</label>
+      <textarea id="pam-dispute-description" required maxlength="3000" rows="5" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Explain your claim and supporting evidence"></textarea>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;">
+        <input type="checkbox" id="pam-dispute-confirm" required style="margin-top:4px;">
+        <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
+      </label>
+
+      <button type="submit" style="width:100%;padding:14px;background:#00bcd4;color:#071426;font-weight:bold;border:0;border-radius:7px;font-size:16px;">
+        PREVIEW DISPUTE APPLICATION
+      </button>
+    </form>
+
+    <div id="pam-dispute-result" aria-live="polite" style="margin-top:18px;"></div>
+
+    <div style="background:#172b40;border-left:4px solid #ffd166;padding:16px;margin-top:25px;border-radius:6px;">
+      <b style="color:#ffd166;">Important: Demonstration Only</b>
+      <p>This form currently creates a local preview only. It does not submit a complaint to PAM, transmit personal information, upload evidence or open an investigation. A secure backend and authorised review team must be implemented before real submissions are accepted.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">05. Fairness & Appeals</h3>
+    <ul style="line-height:1.9;color:#d8e8f5;">
+      <li>Both parties must have a reasonable opportunity to respond.</li>
+      <li>No automatic guilt based solely on whether a work uses AI.</li>
+      <li>No automatic ownership based solely on being a traditional recording artist.</li>
+      <li>Temporary restrictions must be proportionate and reviewable.</li>
+      <li>Decisions must explain the evidence and applicable rules.</li>
+      <li>Both parties may request an internal appeal.</li>
+      <li>Complex legal ownership disputes may require independent legal or court determination.</li>
+    </ul>
+
+    <div style="text-align:center;margin-top:30px;padding:20px;background:#10243b;border-radius:12px;">
+      <h3 style="color:#ffd166;">PACIFIC AI MUSIC</h3>
+      <p>Built in Papua New Guinea. Open to the Pacific. Connected to the world.</p>
+      <p style="color:#39d9ff;font-weight:bold;">CREATIVITY DESERVES RESPECT. OWNERSHIP DESERVES PROTECTION.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const form = document.getElementById("pam-dispute-form");
+  const result = document.getElementById("pam-dispute-result");
+
+  if (!form || form.dataset.pamReady === "yes") return;
+  form.dataset.pamReady = "yes";
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const fields = [
+      ["Creator", "pam-dispute-name"],
+      ["Email", "pam-dispute-email"],
+      ["Category", "pam-dispute-type"],
+      ["Work title", "pam-dispute-work"],
+      ["Description", "pam-dispute-description"]
+    ];
+
+    const heading = document.createElement("h3");
+    heading.style.color = "#39d9ff";
+    heading.textContent = "Dispute Application Preview";
+
+    const details = document.createElement("div");
+    details.style.cssText = "background:#10243b;padding:16px;border-radius:10px;";
+
+    fields.forEach(function(field){
+      const p = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = field[0] + ": ";
+      p.append(strong, document.createTextNode(
+        document.getElementById(field[1]).value
+      ));
+      details.appendChild(p);
+    });
+
+    const notice = document.createElement("p");
+    notice.style.color = "#ffd166";
+    notice.textContent =
+      "DEMONSTRATION ONLY — This application has not been submitted, transmitted or stored by PAM.";
+
+    result.replaceChildren(heading, details, notice);
+    result.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 27.0 END -->
+
+<!-- PAM UPGRADE 27.0 START: COPYRIGHT DISPUTE RESOLUTION CENTRE -->
+
+<section id="pam-copyright-disputes" style="background:#071426;color:#fff;padding:35px 18px;font-family:Arial,sans-serif;">
+  <div style="max-width:950px;margin:auto;">
+    <div style="text-align:center;">
+      <div style="font-size:45px;">⚖️🛡️</div>
+      <h2 style="color:#39d9ff;">COPYRIGHT DISPUTE RESOLUTION CENTRE</h2>
+      <p style="color:#d8e8f5;">Fair protection for traditional musicians, AI creators and every original rights holder.</p>
+      <div style="display:inline-block;background:#123c55;color:#55e5ff;padding:9px 16px;border-radius:20px;font-weight:bold;">
+        PAM RIGHTS REVIEW PRINCIPLES
+      </div>
+    </div>
+
+    <div style="background:#10243b;padding:20px;border-radius:12px;margin-top:25px;">
+      <h3 style="color:#ffd166;">Our Equal Rights Commitment</h3>
+      <p>PAM does not automatically favour traditional recording artists over AI music creators, or AI creators over traditional artists.</p>
+      <p>Every copyright dispute will be assessed using evidence, applicable copyright law, ownership records, licences and the actual contributions of the parties.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">01. Types of Disputes</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🎙️ Traditional vs AI</h4>
+        <p>Disputes involving traditional recording artists and AI music creators.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🤖 AI vs Traditional</h4>
+        <p>Claims involving AI-assisted works and traditional music ownership.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>🎼 Creator vs Creator</h4>
+        <p>Disagreements involving lyrics, melodies, recordings and collaborations.</p>
+      </div>
+      <div style="background:#10243b;padding:16px;border-radius:10px;">
+        <h4>📀 Recording & Sampling</h4>
+        <p>Unauthorised use of recordings, samples, beats, remixes or protected material.</p>
+      </div>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">02. Evidence Required</h3>
+    <ul style="line-height:1.9;color:#d8e8f5;">
+      <li>Original lyrics, compositions and recording files.</li>
+      <li>Creation dates, drafts and project records.</li>
+      <li>AI tool and assistance disclosure, where applicable.</li>
+      <li>Licences, permissions and collaboration agreements.</li>
+      <li>Proof of ownership or authorised representation.</li>
+      <li>Relevant communications and supporting documents.</li>
+    </ul>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">03. PAM Six-Stage Rights Review</h3>
+    <div style="background:#10243b;padding:18px;border-radius:10px;line-height:2;">
+      <p>📥 <b>1. RECEIVE</b> — Receive the complaint.</p>
+      <p>🔍 <b>2. VERIFY</b> — Verify identities and evidence.</p>
+      <p>🛡️ <b>3. PROTECT</b> — Apply appropriate temporary protections.</p>
+      <p>🕵️ <b>4. INVESTIGATE</b> — Examine both parties' claims.</p>
+      <p>⚖️ <b>5. DECIDE</b> — Reach a reasoned platform decision.</p>
+      <p>🤝 <b>6. RESOLVE</b> — Communicate the outcome and appeal options.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">04. Submit a Dispute (Demonstration Form)</h3>
+    <form id="pam-dispute-form" style="background:#10243b;padding:20px;border-radius:12px;">
+      <label for="pam-dispute-name">Your full name / creator name</label>
+      <input id="pam-dispute-name" required maxlength="100" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter creator name">
+
+      <label for="pam-dispute-email">Contact email</label>
+      <input id="pam-dispute-email" type="email" required maxlength="150" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter email address">
+
+      <label for="pam-dispute-type">Dispute category</label>
+      <select id="pam-dispute-type" required style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;">
+        <option value="">Select dispute type</option>
+        <option>Traditional artist vs AI creator</option>
+        <option>AI creator vs traditional artist</option>
+        <option>AI creator vs AI creator</option>
+        <option>Traditional artist vs traditional artist</option>
+        <option>Recording, sampling or remix dispute</option>
+        <option>Other copyright dispute</option>
+      </select>
+
+      <label for="pam-dispute-work">Song / work title</label>
+      <input id="pam-dispute-work" required maxlength="150" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Enter work title">
+
+      <label for="pam-dispute-description">Describe the dispute and evidence available</label>
+      <textarea id="pam-dispute-description" required maxlength="3000" rows="5" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border-radius:6px;" placeholder="Explain your claim and supporting evidence"></textarea>
+
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;">
+        <input type="checkbox" id="pam-dispute-confirm" required style="margin-top:4px;">
+        <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
+      </label>
+
+      <button type="submit" style="width:100%;padding:14px;background:#00bcd4;color:#071426;font-weight:bold;border:0;border-radius:7px;font-size:16px;">
+        PREVIEW DISPUTE APPLICATION
+      </button>
+    </form>
+
+    <div id="pam-dispute-result" aria-live="polite" style="margin-top:18px;"></div>
+
+    <div style="background:#172b40;border-left:4px solid #ffd166;padding:16px;margin-top:25px;border-radius:6px;">
+      <b style="color:#ffd166;">Important: Demonstration Only</b>
+      <p>This form currently creates a local preview only. It does not submit a complaint to PAM, transmit personal information, upload evidence or open an investigation. A secure backend and authorised review team must be implemented before real submissions are accepted.</p>
+    </div>
+
+    <h3 style="color:#39d9ff;margin-top:30px;">05. Fairness & Appeals</h3>
+    <ul style="line-height:1.9;color:#d8e8f5;">
+      <li>Both parties must have a reasonable opportunity to respond.</li>
+      <li>No automatic guilt based solely on whether a work uses AI.</li>
+      <li>No automatic ownership based solely on being a traditional recording artist.</li>
+      <li>Temporary restrictions must be proportionate and reviewable.</li>
+      <li>Decisions must explain the evidence and applicable rules.</li>
+      <li>Both parties may request an internal appeal.</li>
+      <li>Complex legal ownership disputes may require independent legal or court determination.</li>
+    </ul>
+
+    <div style="text-align:center;margin-top:30px;padding:20px;background:#10243b;border-radius:12px;">
+      <h3 style="color:#ffd166;">PACIFIC AI MUSIC</h3>
+      <p>Built in Papua New Guinea. Open to the Pacific. Connected to the world.</p>
+      <p style="color:#39d9ff;font-weight:bold;">CREATIVITY DESERVES RESPECT. OWNERSHIP DESERVES PROTECTION.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const form = document.getElementById("pam-dispute-form");
+  const result = document.getElementById("pam-dispute-result");
+
+  if (!form || form.dataset.pamReady === "yes") return;
+  form.dataset.pamReady = "yes";
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const fields = [
+      ["Creator", "pam-dispute-name"],
+      ["Email", "pam-dispute-email"],
+      ["Category", "pam-dispute-type"],
+      ["Work title", "pam-dispute-work"],
+      ["Description", "pam-dispute-description"]
+    ];
+
+    const heading = document.createElement("h3");
+    heading.style.color = "#39d9ff";
+    heading.textContent = "Dispute Application Preview";
+
+    const details = document.createElement("div");
+    details.style.cssText = "background:#10243b;padding:16px;border-radius:10px;";
+
+    fields.forEach(function(field){
+      const p = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = field[0] + ": ";
+      p.append(strong, document.createTextNode(
+        document.getElementById(field[1]).value
+      ));
+      details.appendChild(p);
+    });
+
+    const notice = document.createElement("p");
+    notice.style.color = "#ffd166";
+    notice.textContent =
+      "DEMONSTRATION ONLY — This application has not been submitted, transmitted or stored by PAM.";
+
+    result.replaceChildren(heading, details, notice);
+    result.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+})();
+</script>
+
+<!-- PAM UPGRADE 27.0 END -->
+
 </body>
 </html>
 
