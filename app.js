@@ -243,5 +243,54 @@ document.addEventListener("DOMContentLoaded", function () {
     console.info("PAM Professional Identity & Forms System 1.0 ready. Visual and accessibility enhancement only.");
   })();
 
+  // PAM PROFESSIONAL IDENTITY & FORMS SYSTEM 1.1 — COMPLETE FORM COVERAGE
+  (function(){
+    if(document.getElementById("pam-complete-form-finish")) return;
+    const style=document.createElement("style");
+    style.id="pam-complete-form-finish";
+    style.textContent=`
+      body form{position:relative;color:#edf7ff;border:1px solid rgba(72,202,255,.34);border-radius:16px;background:linear-gradient(145deg,rgba(15,43,69,.96),rgba(7,20,38,.98));box-shadow:0 12px 32px rgba(0,0,0,.18)}
+      body form label{display:block;color:#dceeff;font-weight:650;line-height:1.45;margin:13px 0 7px}
+      body form input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=reset]),body form select,body form textarea{display:block;width:100%;max-width:100%;min-height:46px;padding:12px 14px;border:1px solid #39708f!important;border-radius:10px!important;background:linear-gradient(135deg,#102b46,#0b1d33)!important;color:#f4f9ff!important;font:inherit;color-scheme:dark}
+      body form textarea{min-height:112px;resize:vertical}
+      body form input[type=file]{display:block;width:100%;padding:12px;border:1px dashed #55bfe5!important;border-radius:10px;background:#0b1d33!important;color:#d9efff!important}
+      body form input[type=checkbox],body form input[type=radio]{accent-color:#55dcff;transform:scale(1.08);margin-right:8px}
+      body form button,body form input[type=submit]{min-height:46px;border-radius:10px;font-weight:800;cursor:pointer}
+      body form :focus-visible{outline:2px solid #55dcff;outline-offset:3px}
+      body form [aria-invalid=true]{border-color:#ff8794!important;box-shadow:0 0 0 3px rgba(255,95,120,.14)!important}
+      body form .pam-form-kicker{display:block;margin:0 0 12px;color:#7de8ff;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+      body form .pam-form-kicker:before{content:"";display:inline-block;width:18px;height:2px;margin:0 8px 3px 0;background:linear-gradient(90deg,#48caff,#c18cff)}
+      @media(max-width:600px){body form{border-radius:13px}body form button,body form input[type=submit]{width:100%;margin-top:8px}}
+    `;
+    document.head.appendChild(style);
+    document.querySelectorAll("form").forEach(function(form){
+      form.classList.add("pam-identity-form");
+      form.setAttribute("data-pam-form-ready","1");
+      if(!form.querySelector(".pam-form-kicker")){
+        const kicker=document.createElement("div");
+        kicker.className="pam-form-kicker";
+        kicker.textContent="Pacific AI Music · Secure Creator Experience";
+        form.insertBefore(kicker,form.firstChild);
+      }
+      form.querySelectorAll("input,select,textarea").forEach(function(field){
+        if(field.type==="hidden"||field.type==="submit"||field.type==="button")return;
+        if(!field.id&&field.name)field.id="pam-field-"+field.name.replace(/[^a-zA-Z0-9_-]/g,"-");
+        if(!field.getAttribute("aria-label")&&!field.labels?.length&&field.placeholder)field.setAttribute("aria-label",field.placeholder);
+        if(field.required)field.setAttribute("aria-required","true");
+        if(field.type==="email")field.autocomplete="email";
+        if(field.type==="tel")field.autocomplete="tel";
+      });
+      form.addEventListener("invalid",function(event){event.target.setAttribute("aria-invalid","true")},true);
+      ["input","change"].forEach(function(eventName){
+        form.addEventListener(eventName,function(event){
+          const field=event.target;
+          if(field.matches("input,select,textarea")&&field.checkValidity())field.removeAttribute("aria-invalid");
+        });
+      });
+    });
+    console.info("PAM complete form finish 1.1 ready — all existing forms covered.");
+  })();
+
+
 
 });
