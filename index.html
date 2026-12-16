@@ -123,6 +123,11 @@
 .pam-visual-thumbnail img{display:block;width:100%;height:auto;max-height:230px;object-fit:cover}
 @media(max-width:600px){.pam-visual-thumbnail{margin-bottom:14px;border-radius:12px}.pam-visual-thumbnail img{max-height:170px}}
 </style>
+<style id="pam-subtopic-visual-styles">
+.pam-subtopic-visual{display:block;width:100%;max-width:760px;margin:10px 0 18px;border-radius:13px;overflow:hidden;border:1px solid rgba(80,220,255,.42);box-shadow:0 7px 22px rgba(0,0,0,.22);background:#071426}
+.pam-subtopic-visual img{display:block;width:100%;height:auto;max-height:150px;object-fit:cover}
+@media(max-width:600px){.pam-subtopic-visual{margin:8px 0 14px;border-radius:10px}.pam-subtopic-visual img{max-height:112px}}
+</style>
 </head>
 
 <body>
@@ -6555,6 +6560,54 @@ card.hidden=!card.dataset.search.includes(q);
 </script>
 <!-- PAM AI MUSIC CREATION & PRODUCTION STANDARDS 1.0 END -->
 
+<script id="PAM-SUBTOPIC-VISUALS-1.0">
+(function(){
+  function addPamTopicVisuals(){
+    const headings=[...document.querySelectorAll('h2,h3,h4')];
+    const palettes=[
+      ['#071426','#073b65','#00d4ff'],['#170b38','#51206f','#e56bff'],['#062f2c','#087d70','#64ffd2'],
+      ['#351408','#8d3b13','#ffc45c'],['#101c48','#274da0','#75aaff'],['#3c102b','#8c245e','#ff83c7'],
+      ['#172b0b','#456d19','#c4ff62'],['#2a1c08','#805c12','#ffe16b'],['#071e35','#075a72','#48f0ff']
+    ];
+    const icons=[
+      ['copyright','©'],['licen','📜'],['royalt','💰'],['payment','💳'],['music','🎵'],['artist','🎤'],
+      ['creator','✨'],['ai ','🤖'],['studio','🎛️'],['video','🎬'],['photo','📸'],['culture','🌺'],
+      ['dashboard','📊'],['analytic','📈'],['dispute','⚖️'],['evidence','🗂️'],['security','🛡️'],
+      ['privacy','🔐'],['support','🎧'],['award','🏆'],['chart','📈'],['profile','👤'],
+      ['registration','📝'],['submission','📤'],['marketplace','🛒'],['community','👥'],
+      ['pacific','🌊'],['png','🇵🇬'],['vision','🌏'],['mission','💡'],['email','✉️'],
+      ['financial','💹'],['fl studio','🎹'],['harmony','🎼'],['song','🎶']
+    ];
+    function iconFor(t){
+      const s=t.toLowerCase();
+      for(const [k,v] of icons){if(s.includes(k))return v;}
+      return ['🌴','🔷','🎧','⚡','🌅','🎨'][Math.abs([...s].reduce((a,c)=>a+c.charCodeAt(0),0))%6];
+    }
+    headings.forEach((h,i)=>{
+      if(h.dataset.pamVisualDone==='1')return;
+      if(h.closest('.pam-visual-thumbnail,.pam-subtopic-visual'))return;
+      const label=(h.textContent||'').replace(/\s+/g,' ').trim();
+      if(!label)return;
+      const [a,b,c]=palettes[i%palettes.length];
+      const symbol=iconFor(label);
+      const safe=label.replace(/[&<>"]/g,' ').slice(0,72);
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><radialGradient id="glow"><stop stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient></defs><rect width="900" height="190" rx="18" fill="url(#bg)"/><circle cx="760" cy="85" r="190" fill="url(#glow)"/><path d="M0 155 Q160 100 320 155 T640 155 T960 155" fill="none" stroke="'+c+'" stroke-width="3" opacity=".55"/><g fill="none" stroke="'+c+'" opacity=".5"><circle cx="760" cy="92" r="65" stroke-width="2"/><circle cx="760" cy="92" r="88" stroke-width="1.5"/></g><text x="48" y="47" fill="'+c+'" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">PACIFIC AI MUSIC</text><text x="48" y="108" fill="#fff" font-family="Arial,sans-serif" font-size="31" font-weight="700">'+safe.replace(/&/g,'&amp;')+'</text><text x="760" y="122" text-anchor="middle" font-size="76">'+symbol+'</text><rect x="48" y="137" width="165" height="5" rx="3" fill="'+c+'"/></svg>';
+      const box=document.createElement('div');
+      box.className='pam-subtopic-visual';
+      box.setAttribute('aria-label',label+' visual');
+      const img=document.createElement('img');
+      img.alt=label+' — Pacific AI Music visual';
+      img.loading='lazy';img.decoding='async';
+      img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+      box.appendChild(img);
+      h.insertAdjacentElement('afterend',box);
+      h.dataset.pamVisualDone='1';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addPamTopicVisuals);
+  else addPamTopicVisuals();
+})();
+</script>
 </body>
 </html>
 
