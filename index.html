@@ -143,6 +143,24 @@
 @media(max-width:760px){.pam-dashboard-showcase{padding:44px 16px}.pam-dashboard-shell{padding:13px;border-radius:17px}.pam-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pam-dashboard-lower{grid-template-columns:1fr}.pam-dash-card{padding:13px}.pam-dash-value{font-size:19px}}
 @media(max-width:380px){.pam-dashboard-grid{grid-template-columns:1fr 1fr}.pam-dashboard-top{align-items:flex-start}}
 
+
+/* PAM GRAPHIC SYSTEM BACKGROUNDS 1.0 */
+.pam-dashboard-showcase{position:relative;isolation:isolate;overflow:hidden;background-color:#061326;background-image:radial-gradient(ellipse at 8% 15%,rgba(0,210,255,.23),transparent 31%),radial-gradient(ellipse at 92% 22%,rgba(190,73,255,.2),transparent 28%),radial-gradient(ellipse at 52% 100%,rgba(255,184,55,.13),transparent 36%),linear-gradient(135deg,#061326 0%,#0a2140 48%,#101333 100%)}
+.pam-dashboard-showcase:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(104,204,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(104,204,255,.2) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.pam-dashboard-showcase:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-110px;top:190px;border:1px solid rgba(90,220,255,.3);border-radius:50%;box-shadow:0 0 0 28px rgba(90,220,255,.035),0 0 0 58px rgba(90,220,255,.025),0 0 75px rgba(0,195,255,.12)}
+.pam-dashboard-shell{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(11,34,60,.97),rgba(13,20,49,.98));border-color:rgba(76,198,255,.4)}
+.pam-dashboard-shell:before{content:"";position:absolute;pointer-events:none;right:-90px;top:-100px;width:300px;height:210px;background:linear-gradient(120deg,rgba(0,218,255,.17),rgba(180,83,255,.12),rgba(255,190,75,.12));filter:blur(30px);transform:rotate(-18deg)}
+.pam-dash-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(20,57,88,.96),rgba(10,26,48,.98));border-color:rgba(94,190,235,.28);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.pam-dash-card:nth-child(1){border-top:3px solid #36d8ff}.pam-dash-card:nth-child(2){border-top:3px solid #bb83ff}.pam-dash-card:nth-child(3){border-top:3px solid #ffbd59}.pam-dash-card:nth-child(4){border-top:3px solid #58e0b1}
+.pam-dash-card:nth-child(1) .pam-dash-icon{background:linear-gradient(135deg,#07577a,#087fa0);color:#80efff}.pam-dash-card:nth-child(2) .pam-dash-icon{background:linear-gradient(135deg,#4d287c,#773b9f);color:#e2bdff}.pam-dash-card:nth-child(3) .pam-dash-icon{background:linear-gradient(135deg,#76501a,#9b681d);color:#ffe0a0}.pam-dash-card:nth-child(4) .pam-dash-icon{background:linear-gradient(135deg,#155d4d,#16856a);color:#a0ffda}
+.pam-dash-panel{background:linear-gradient(145deg,rgba(12,35,59,.98),rgba(15,23,49,.98));border-color:rgba(102,180,220,.3)}
+.pam-dash-bars span:nth-child(4n+1){background:linear-gradient(180deg,#4de4ff,#1686c7)}.pam-dash-bars span:nth-child(4n+2){background:linear-gradient(180deg,#d7a0ff,#8147d5)}.pam-dash-bars span:nth-child(4n+3){background:linear-gradient(180deg,#ffe08a,#d18b2d)}.pam-dash-bars span:nth-child(4n){background:linear-gradient(180deg,#83f5c4,#1b9d7d)}
+.pam-system-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1180px;margin:22px auto 0}
+.pam-system-step{position:relative;padding:13px 10px;text-align:center;border:1px solid rgba(117,196,235,.25);border-radius:12px;background:linear-gradient(135deg,rgba(12,65,91,.8),rgba(41,31,81,.72));color:#dceeff;font-size:12px;font-weight:700}
+.pam-system-step:nth-child(2){background:linear-gradient(135deg,rgba(63,39,104,.8),rgba(31,42,82,.72))}.pam-system-step:nth-child(3){background:linear-gradient(135deg,rgba(103,66,25,.75),rgba(46,39,67,.72))}.pam-system-step:nth-child(4){background:linear-gradient(135deg,rgba(20,91,70,.8),rgba(22,46,75,.72))}
+.pam-system-step span{display:block;font-size:19px;margin-bottom:5px}
+@media(max-width:650px){.pam-system-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pam-dashboard-showcase:after{width:210px;height:210px;right:-120px}}
+
 </style>
 <style id="pam-visual-thumbnail-styles">
 .pam-visual-thumbnail{width:100%;margin:0 auto 18px;overflow:hidden;border:1px solid rgba(61,211,255,.65);border-radius:16px;background:#071426;box-shadow:0 8px 26px rgba(0,190,255,.14)}
@@ -2064,6 +2082,12 @@
     <div class="tag">PAM PLATFORM OPERATIONS</div>
     <h2 style="color:#fff;font-size:clamp(27px,4vw,40px);margin:12px 0">Communications, Support &amp; Audit Centre</h2>
     <p style="color:#b9cee0;max-width:720px;margin:0 auto">A clear, secure record of communications and technical issues that happen inside PAM — so every user can get help and every issue can be followed through.</p>
+  </div>
+  <div class="pam-system-flow" aria-label="PAM information workflow">
+    <div class="pam-system-step"><span>📡</span>CAPTURE PAM ACTIVITY</div>
+    <div class="pam-system-step"><span>🛡️</span>VERIFY &amp; PROTECT</div>
+    <div class="pam-system-step"><span>📊</span>REPORT &amp; REVIEW</div>
+    <div class="pam-system-step"><span>☁️</span>SECURE &amp; RECOVER</div>
   </div>
   <div class="pam-dashboard-shell">
     <div class="pam-dashboard-top">
