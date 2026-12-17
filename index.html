@@ -7334,6 +7334,18 @@ Prototype notice: This form creates a local registration preview only. It does n
    <article class="pam-ready-card"><div class="pam-ready-art" style="--c1:#3a1b0a;--c2:#8c4b13;--glow:#ffd16a"><span class="pam-ready-number">04 · INFRASTRUCTURE</span><span class="pam-ready-emoji">🔐</span></div><div><h3>Secure Operational Infrastructure</h3><p>Plan the production backend, database, secure accounts, payment-provider integrations and auditable royalty records. Prototype screens must not be represented as live financial services.</p><span class="pam-ready-status">BACKEND REQUIRED BEFORE LAUNCH</span></div></article>
    <article class="pam-ready-card"><div class="pam-ready-art" style="--c1:#10234c;--c2:#2363a0;--glow:#8ac8ff"><span class="pam-ready-number">05 · DEVICES</span><span class="pam-ready-emoji">💻</span></div><div><h3>Mobile, Tablet &amp; Laptop Testing</h3><p>Check responsive layouts, readable text, touch targets, media previews and navigation across Android phones, tablets and desktop browsers.</p><span class="pam-ready-status">CROSS-DEVICE TESTING</span></div></article>
   </div>
+  <div class="pam-audit-panel" style="border-color:#397a91;margin-top:20px">
+   <h3>Engineering Review · Source Inspection</h3>
+   <p class="pam-ready-intro">A static inspection of the current index.html source has been completed. These are source-level findings, not a claim that every feature has been tested in a live browser.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0">
+    <div style="background:#102b43;border:1px solid #28617a;border-radius:11px;padding:14px"><strong style="display:block;color:#72e4ff;font-size:25px">351</strong><span style="color:#c4d8e8;font-size:12px">Unique element IDs checked</span></div>
+    <div style="background:#102b43;border:1px solid #28617a;border-radius:11px;padding:14px"><strong style="display:block;color:#72e4ff;font-size:25px">0</strong><span style="color:#c4d8e8;font-size:12px">Duplicate IDs found</span></div>
+    <div style="background:#102b43;border:1px solid #28617a;border-radius:11px;padding:14px"><strong style="display:block;color:#72e4ff;font-size:25px">27 / 27</strong><span style="color:#c4d8e8;font-size:12px">Internal navigation targets found</span></div>
+    <div style="background:#102b43;border:1px solid #80632e;border-radius:11px;padding:14px"><strong style="display:block;color:#ffd47a;font-size:25px">14</strong><span style="color:#c4d8e8;font-size:12px">Application forms needing backend connection</span></div>
+   </div>
+   <p style="color:#ffdc9a;font-size:13px;line-height:1.65;margin:0"><strong>Important next priority:</strong> the 14 forms currently have no server submission endpoint configured in their form markup. They must not be treated as received applications. Secure account authentication, protected file storage, application processing, privacy controls and audit logs must be implemented and tested before public operational use.</p>
+   <p class="pam-audit-note">Inspection scope: current index.html source only. This does not certify JavaScript runtime behaviour, accessibility, security, external services, payment processing or the complete app.js file.</p>
+  </div>
   <div class="pam-audit-panel">
    <h3>Run PAM's First Browser Quality Check</h3>
    <p class="pam-ready-intro">This test checks the page currently loaded in your browser for duplicate element IDs, internal links pointing to missing IDs and JavaScript syntax errors that the browser reports.</p>
