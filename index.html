@@ -7902,6 +7902,18 @@ Prototype notice: This form creates a local registration preview only. It does n
     <h3 style="color:#f5c542;margin-top:0;">3 · Lyrics to music video</h3>
     <p style="color:#c5d9e8;font-size:13px;line-height:1.6;">Prepare a visual concept from original lyrics, with scene planning for performance, story and branding.</p>
     <textarea id="pam-avatar-lyrics" rows="4" placeholder="Paste your original lyrics here..." style="box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #39708f;background:#071426;color:#fff;"></textarea>
+    <label for="pam-avatar-movie-style" style="display:block;margin:12px 0 6px;color:#dceeff;font-weight:700;">Movie visual style</label>
+    <select id="pam-avatar-movie-style" style="box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #39708f;background:#071426;color:#fff;">
+     <option value="cinematic realistic Pacific island film">Cinematic Pacific island film</option>
+     <option value="high-energy performance music video">High-energy performance video</option>
+     <option value="animated 3D story film">Animated 3D story film</option>
+     <option value="documentary-style community story">Documentary-style community story</option>
+     <option value="futuristic science-fiction music film">Futuristic science-fiction film</option>
+    </select>
+    <button type="button" id="pam-avatar-build-movie-plan" style="margin-top:12px;background:#174b69;color:#fff;padding:12px 16px;border:1px solid #55dcff;border-radius:9px;font-weight:800;width:100%;">Build my lyrics-to-movie plan</button>
+    <p id="pam-avatar-movie-plan-status" role="status" style="color:#a9c4d8;font-size:12px;line-height:1.5;"></p>
+    <textarea id="pam-avatar-movie-plan-output" rows="12" readonly aria-label="Generated music video scene plan" style="box-sizing:border-box;width:100%;margin-top:8px;padding:11px;border-radius:9px;border:1px solid #39708f;background:#071426;color:#fff;line-height:1.6;" placeholder="Your scene-by-scene movie plan will appear here."></textarea>
+    <button type="button" id="pam-avatar-download-movie-plan" style="margin-top:10px;background:#174b69;color:#fff;padding:11px 14px;border:1px solid #39708f;border-radius:9px;font-weight:700;width:100%;">Download movie plan</button>
    </div>
    <div style="background:#102943;border:1px solid #28516e;border-radius:14px;padding:17px;">
     <h3 style="color:#f5c542;margin-top:0;">4 · Audio to music video</h3>
@@ -7945,6 +7957,28 @@ Prototype notice: This form creates a local registration preview only. It does n
   const script=byId('pam-avatar-script').value.trim();
   if(!script){byId('pam-avatar-script-status').textContent='Add a script first.';return;}
   byId('pam-avatar-script-status').textContent='Script ready ('+script.length+' characters). Voice preference: '+byId('pam-avatar-voice').selectedOptions[0].text+'. This is a preview only; no voice has been generated.';
+ });
+ byId('pam-avatar-build-movie-plan').addEventListener('click',function(){
+  const lyrics=byId('pam-avatar-lyrics').value.trim();
+  const style=byId('pam-avatar-movie-style').value;
+  const status=byId('pam-avatar-movie-plan-status');
+  if(!lyrics){status.textContent='Paste your original lyrics first.';return;}
+  const chunks=lyrics.split(/\\n\\s*\\n/).map(x=>x.trim()).filter(Boolean);
+  const sections=chunks.length?chunks:[lyrics];
+  const sceneNames=['OPENING — INTRODUCE THE WORLD','VERSE — SHOW THE STORY','CHORUS — MAIN PERFORMANCE','SECOND VERSE — BUILD THE JOURNEY','BRIDGE — EMOTIONAL TURN','FINAL CHORUS — BIG FINISH','ENDING — ARTIST AND TITLE'];
+  const scenes=sceneNames.map((name,i)=>{
+   const lyric=sections[Math.min(i,sections.length-1)].slice(0,700);
+   return name+'\\nVISUAL PROMPT: Create a '+style+' scene. Keep the lead artist and wardrobe visually consistent. Use expressive cinematic camera movement, natural lighting and imagery that supports the song.\\nLYRIC / STORY CUE: '+lyric+'\\n';
+  });
+  const plan='PAM LYRICS-TO-MOVIE PRODUCTION PLAN\\nVISUAL STYLE: '+style+'\\n\\n'+scenes.join('\\n')+'\\nPRODUCTION CHECKLIST\\n- Generate each scene using an approved video-generation provider.\\n- Keep the same artist identity and visual continuity between scenes.\\n- Match edits to the actual song tempo and lyric timing.\\n- Add the authorised master recording, captions and PAM/artist credits.\\n- Review rights, consent and AI disclosure before export.\\n\\nSTATUS: This is a scene plan and prompt pack, not a rendered movie. Connect a video-generation provider and secure PAM backend to render the actual MP4.';
+  byId('pam-avatar-movie-plan-output').value=plan;
+  status.textContent='Your scene-by-scene movie plan is ready. Download it and use it with a connected video engine. No video has been rendered yet.';
+ });
+ byId('pam-avatar-download-movie-plan').addEventListener('click',function(){
+  const content=byId('pam-avatar-movie-plan-output').value;
+  if(!content){byId('pam-avatar-movie-plan-status').textContent='Build your movie plan first.';return;}
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='PAM-Lyrics-to-Movie-Production-Plan.txt';a.click();URL.revokeObjectURL(url);
  });
  byId('pam-avatar-audio').addEventListener('change',function(){
   const file=this.files&&this.files[0];
