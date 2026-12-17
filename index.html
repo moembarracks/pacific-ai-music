@@ -7677,6 +7677,77 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- PAM UPGRADE 29.0 END -->
 
+
+<!-- PAM UPGRADE 30.0 START: FINAL SECURITY & LAUNCH READINESS -->
+<section id="pam30" style="background:#071426;color:#fff;padding:40px 18px;font-family:Arial,sans-serif;">
+ <div style="max-width:1100px;margin:auto;">
+  <div style="border:1px solid #2785a4;border-radius:22px;padding:clamp(24px,5vw,42px);background:radial-gradient(circle at 85% 12%,rgba(245,197,66,.18),transparent 30%),linear-gradient(125deg,#123b59,#071426 74%);">
+   <div style="font-size:12px;letter-spacing:2.5px;color:#f5c542;font-weight:800;">PACIFIC AI MUSIC • PROTECT THE CREATORS</div>
+   <h2 style="font-size:clamp(30px,5vw,46px);line-height:1.12;margin:12px 0;color:#fff;">Final Security &amp; Launch Readiness</h2>
+   <p style="max-width:780px;color:#d0e5f2;line-height:1.75;margin:0;">The final pre-launch control centre. PAM must protect creator identities, original works, private information, payments and ownership records before real public transactions begin.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0;">
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:17px;"><div style="font-size:24px;">🔐</div><h3 style="color:#52e0f2;margin:8px 0;">Account security</h3><p style="color:#c8d9e7;font-size:14px;line-height:1.6;margin:0;">Server-verified sign-in, MFA, secure password handling and role-based permissions.</p></div>
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:17px;"><div style="font-size:24px;">🎼</div><h3 style="color:#52e0f2;margin:8px 0;">Creator rights</h3><p style="color:#c8d9e7;font-size:14px;line-height:1.6;margin:0;">Ownership evidence, consent, audit history, disputes and controlled access to works.</p></div>
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:17px;"><div style="font-size:24px;">💳</div><h3 style="color:#52e0f2;margin:8px 0;">Payments integrity</h3><p style="color:#c8d9e7;font-size:14px;line-height:1.6;margin:0;">Trusted payment verification, reconciliation, payout controls and refund handling.</p></div>
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:17px;"><div style="font-size:24px;">🧰</div><h3 style="color:#52e0f2;margin:8px 0;">Recovery &amp; response</h3><p style="color:#c8d9e7;font-size:14px;line-height:1.6;margin:0;">Backups, monitoring, incident response and tested restoration procedures.</p></div>
+  </div>
+  <div style="background:#0b2035;border:1px solid #287b99;border-radius:16px;padding:20px;margin-top:18px;">
+   <h3 style="margin:0 0 6px;color:#fff;">Launch control checklist</h3>
+   <p style="font-size:13px;color:#a9c4d8;line-height:1.6;margin:0 0 14px;">Tick an item only after the relevant test or independent review has actually been completed. Your selections are temporary in this browser page and are not submitted or saved to a PAM server.</p>
+   <div id="pam30Checklist" style="display:grid;gap:11px;">
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="hosting"> <span><strong>HTTPS and hosting</strong><br><small style="color:#9db8cc;">HTTPS enforced; domain, DNS and hosting configuration reviewed.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="auth"> <span><strong>Authentication and MFA</strong><br><small style="color:#9db8cc;">Real server-side identity checks, secure sessions, recovery and MFA tested.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="roles"> <span><strong>Permissions and administration</strong><br><small style="color:#9db8cc;">Creator, listener, reviewer and administrator permissions tested; least privilege applied.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="secrets"> <span><strong>Secrets and configuration</strong><br><small style="color:#9db8cc;">No private keys, passwords or payment secrets exposed in browser code or public repository.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="data"> <span><strong>Data privacy and protection</strong><br><small style="color:#9db8cc;">Server-side validation, safe database rules, data minimisation and privacy review completed.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="uploads"> <span><strong>Uploads and content safety</strong><br><small style="color:#9db8cc;">File type/size limits, malware scanning, access controls and safe media delivery tested.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="rights"> <span><strong>Copyright and creator ownership</strong><br><small style="color:#9db8cc;">Rights evidence, declarations, review workflow, disputes and audit trail tested.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="payments"> <span><strong>Payments and payouts</strong><br><small style="color:#9db8cc;">Provider-side payment confirmation, signed webhooks, duplicate-payment protection and payout reconciliation tested.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="abuse"> <span><strong>Abuse resistance and monitoring</strong><br><small style="color:#9db8cc;">Rate limits, suspicious activity alerts, security logs and incident response tested.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="backup"> <span><strong>Backups and recovery</strong><br><small style="color:#9db8cc;">Protected backups and a successful restore test completed.</small></span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;color:#d9eaf6;line-height:1.5;"><input type="checkbox" value="review"> <span><strong>Independent review and sign-off</strong><br><small style="color:#9db8cc;">Qualified security review, legal/privacy review and founder approval recorded.</small></span></label>
+   </div>
+   <div style="margin-top:17px;background:#102943;border-radius:10px;padding:13px;">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><strong style="color:#fff;">Manual sign-off progress</strong><strong id="pam30Progress" style="color:#52e0f2;">0 / 11 completed</strong></div>
+    <div style="height:9px;background:#071426;border-radius:99px;overflow:hidden;margin-top:10px;"><div id="pam30Bar" style="height:100%;width:0%;background:linear-gradient(90deg,#52e0f2,#f5c542);transition:width .2s;"></div></div>
+    <p id="pam30Notice" role="status" aria-live="polite" style="font-size:13px;color:#f5c542;line-height:1.6;margin:12px 0 0;">Not launch-approved. Complete and verify every requirement, then obtain independent review and founder sign-off.</p>
+   </div>
+  </div>
+  <div style="margin-top:18px;background:#102943;border-left:3px solid #f5c542;border-radius:12px;padding:18px;">
+   <h3 style="margin:0 0 9px;color:#f5c542;">Important technical boundary</h3>
+   <p style="color:#d0e5f2;line-height:1.7;margin:0;">This GitHub Pages website is a public front-end. A checklist, hidden button or browser-side script cannot provide real authentication, enforce access permissions, securely store creator records, process trusted payments or protect private files. Those controls require a properly configured backend and independent testing. Do not enter real identity documents, passwords, banking details or confidential creator files into a demonstration form.</p>
+  </div>
+  <p style="font-size:12px;color:#91aabe;line-height:1.65;text-align:center;margin:18px 0 0;">READINESS TRACKER ONLY • No security certification is implied. Public launch remains blocked until all required technical, operational and legal controls are independently verified.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('pam30');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const checks=Array.from(root.querySelectorAll('#pam30Checklist input[type="checkbox"]'));
+ const progress=root.querySelector('#pam30Progress');
+ const bar=root.querySelector('#pam30Bar');
+ const notice=root.querySelector('#pam30Notice');
+ function update(){
+  const done=checks.filter(function(c){return c.checked;}).length;
+  const total=checks.length;
+  if(progress)progress.textContent=done+' / '+total+' completed';
+  if(bar)bar.style.width=(total?done/total*100:0)+'%';
+  if(notice){
+   notice.textContent=done===total
+    ?'All checklist items have been marked complete. This is not proof of completion: retain evidence, obtain independent security and legal review, and record founder approval before launch.'
+    :'Not launch-approved. '+(total-done)+' requirement(s) remain unchecked; verify each item with evidence and independent review.';
+   notice.style.color=done===total?'#8ee6b5':'#f5c542';
+  }
+ }
+ checks.forEach(function(c){c.addEventListener('change',update);});
+ update();
+})();
+</script>
+<!-- PAM UPGRADE 30.0 END -->
+
 <script id="pam-application-consolidation-v2">
 (function(){
  var legacy=['artist-registration','music-submission','pam-audio-upload','pam-copyright-centre','pam13-registration','pam14-rights','pam15-licensing-centre','pam-creator-registration','pam24-verification','pam25','pam-copyright-disputes'];
