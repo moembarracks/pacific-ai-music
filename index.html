@@ -2340,17 +2340,22 @@ function pamSendAI() {
 function pamSendAI() {
   const input = document.getElementById("alathreem-input");
   const messages = document.getElementById("alathreem-messages");
-  const question = input.value.trim();
+  if (!input || !messages) return;
 
+  const question = input.value.trim();
   if (!question) return;
 
   const q = question.toLowerCase();
 
   function addMessage(text, className) {
     const div = document.createElement("div");
-    div.className = "alathreem-msg " + className;
+    div.className = "alathreem-msg " + (className || "");
     div.textContent = text;
     messages.appendChild(div);
+  }
+
+  function has(pattern) {
+    return pattern.test(q);
   }
 
   addMessage(question, "alathreem-user");
@@ -2358,59 +2363,64 @@ function pamSendAI() {
 
   let reply = "";
 
-  // 1. Payment system — customer payments, gateways, fees, accounting and payouts
-  if (/payment|pay me|how.*pay|pay out|payout|bank transfer|refund|chargeback|transaction|payment method|payment system|subscription payment/.test(q)) {
-    reply = "PAM PAYMENT SYSTEM — FULL GUIDE:\\n\\n1) Customers may purchase individual songs, 24-hour/7-day/30-day access, 30-day or 12-month subscriptions, and business music licences. The price, currency, access period and conditions must be shown before checkout.\\n\\n2) Planned payment methods include supported Visa/Mastercard, bank transfers, PNG mobile payment services and international payment gateways. These are planned integrations, not all active yet. Gateway availability, fees and settlement must be confirmed before launch. Payments should settle through an approved provider into PAM's registered business account.\\n\\n3) After payment, the provider confirms success. Only confirmed payments activate paid access. Pending or failed payments do not unlock paid content. PAM records a unique transaction reference, sends a receipt and updates the customer's and creator's records.\\n\\n4) PAM's approved revenue share is 85% for the creator/approved rights-owner pool and 15% PAM commission. The agreed accounting example deducts applicable payment-processing fees first, then applies 85/15 to the remaining distributable amount. Example: K100 paid less an illustrative K2 processing fee = K98; creator pool K83.30 and PAM K14.70. Actual provider fees vary.\\n\\n5) The 2% copyright-protection charge is a separate item whose collection, calculation, recipient and accounting treatment still require formal approval. It must not be silently deducted from creator earnings.\\n\\n6) Artist payout rules: K50 minimum; monthly payout cycle; verified artist bank account; balances below K50 carry forward. Pending transactions must clear and the transfer must be confirmed before a payout is marked completed. Exact payout dates and settlement times must be published.\\n\\n7) Subscription royalties require a published, auditable allocation formula. PAM proposes qualified genuine listening/watch activity, eligible subscriptions, fraud checks and rights ownership as factors; no final formula should be claimed until approved.\\n\\n8) PGK and USD reporting should show original amount/currency, exchange rate, conversion fees, accounting amount, processing fees, royalty allocation and PAM commission.\\n\\n9) Failed or pending payments do not activate access. Duplicate payments, refunds, chargebacks, unauthorised transactions and royalty errors must be investigated, documented and corrected under a published policy.\\n\\n10) PAM must keep company revenue separate in its accounts from creator/rights-owner liabilities. Alathreem can prepare reports and flag unusual records, but cannot independently transfer funds, change royalty percentages or alter verified bank details. Human authorisation is required.\\n\\nThis is PAM's planned policy and design. Live payments, automatic royalty accounting and bank payouts require secure backend development, approved providers, legal/tax review and testing.";
+  // ALATHREEM 3.0 — PAM knowledge and guidance engine.
+  // This is a local rule-based assistant, not a live external AI connection.
 
-  // 2. Earnings and royalties
-  } else if (/earn|earning|money|royalt|income|85.?15|15.?85/.test(q)) {
-    reply = "PAM's approved revenue share is 85% to the creator and approved rights-owner pool and 15% to PAM. The agreed accounting approach deducts applicable payment-processing fees before calculating this split. Artist payouts have a K50 minimum and a monthly cycle; balances below K50 carry forward. Artists should see gross sales, fees, royalty allocations, pending and available balances, and payout history. Subscription royalty allocation needs a published, auditable formula. The 2% copyright-protection charge is separate and its accounting treatment still requires formal approval.";
+  if (has(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/)) {
+    reply = "Hello and welcome to Pacific AI Music! 🌏🎵 I am Alathreem, PAM's digital assistant. I can guide you through creator registration, original music submissions, AI music standards, copyright protection, licensing, payments, royalties, subscriptions and account safety. What would you like to know?";
 
-  // 3. Artist registration
-  } else if (/register|registration|sign up|join pam|become an artist/.test(q)) {
-    reply = "Welcome to PAM! Artists will be able to create an account, provide their creator details, verify their identity and submit original music for review.";
+  } else if (has(/what can you do|how can you help|help me|who are you|about alathreem/)) {
+    reply = "I am Alathreem, the Pacific AI Music assistant. I provide guidance about PAM's platform, creator services, music standards, rights protection, licensing, payments, royalties, subscriptions, account safety and support procedures. I explain PAM's current planned policies, and I will identify matters that still need implementation or formal approval. I cannot access private account records or move money.";
 
-  // 3. Music submission
-  } else if (/submit|upload|send music|song upload|audio|mp3|wav/.test(q)) {
-    reply = "PAM's Creator Submission Centre is designed for original music, WAV or MP3 audio, artwork, lyrics and ownership evidence. Make sure you have the necessary rights before submitting.";
+  } else if (has(/payment|pay by|payment method|payment gateway|checkout|refund|chargeback|transaction|customer pay|how.*pay/)) {
+    reply = "PAM PAYMENT SYSTEM — CUSTOMER GUIDE\n\nCustomers may purchase individual songs, temporary access for 24 hours, 7 days or 30 days, 30-day or 12-month subscriptions, and business licences. The price, currency, access period and conditions should be shown before checkout.\n\nPlanned payment options include supported Visa/Mastercard, bank transfers, PNG mobile payment services and international payment gateways. These integrations are not all confirmed or active yet. Payments must be processed through approved providers into PAM's registered business account.\n\nOnly a confirmed successful payment activates paid access. Pending or failed payments do not unlock content. PAM should issue a receipt and record a unique transaction reference. Duplicate payments, refunds, chargebacks and unauthorised transactions must be investigated and documented.\n\nActual provider availability, fees, settlement times and refund conditions must be confirmed before launch. Never send passwords, PINs or full card details in a chat message.";
 
-  // 4. Copyright and ownership
-  } else if (/copyright|ownership|own the song|protect my music|stolen music/.test(q)) {
-    reply = "PAM supports creators in documenting original music ownership through submission records and supporting evidence. Keep your original project files, lyrics and creation records.";
+  } else if (has(/payout|withdraw|when.*money|receive.*money|bank account|minimum.*k50|k50/)) {
+    reply = "ARTIST PAYOUT RULES\n\nPAM's approved minimum payout is K50, with a monthly payout cycle. An eligible creator balance below K50 carries forward until the minimum is reached. Payouts are intended for a verified artist bank account. Transactions must clear, payout records must be reconciled and a transfer must not be marked completed until it is confirmed. Exact monthly processing dates and settlement times must be published. Keep your bank details secure and update them only through PAM's authorised account-verification process.";
 
-  // 6. Licensing — rights, client requests, approval, contracts and revenue share
-  } else if (/licens|commercial use|permission|music rights|broadcast|film rights|sync/.test(q)) {
-    reply = "PAM MUSIC LICENSING GUIDE:\\n\\nA music licence is permission to use a song for a defined purpose; it does not sell or automatically transfer copyright ownership. Creators retain ownership unless a separate written agreement clearly says otherwise.\\n\\nPAM's proposed licence categories include broadcast (radio/TV), film and video, commercial advertising, church and public events, and digital content. Each licence must specify the song, permitted use, platforms/media, territory, duration, price, restrictions, exclusivity if any, renewal and whether sublicensing is allowed.\\n\\nProcess: (1) client selects music and submits intended use; (2) PAM verifies the creator, ownership and any co-owner, sample, composition, recording or other third-party rights; (3) creator/rightsholder reviews and gives final approval and agrees price and terms; (4) written licence is issued; (5) payment is confirmed; (6) permission becomes active only for the agreed scope and period.\\n\\nNo client may use music before permission and required payment. No use outside the licence, unauthorised sublicensing, hidden fees or continued use after expiry. Renewal or a new use needs fresh permission. Disputes and suspected misuse are recorded and investigated.\\n\\nFor an illustrative K1,000 transaction with no additional deductions and an agreed distributable base of K1,000, the 85/15 split is K850 creator/approved rights-owner pool and K150 PAM. Actual calculations follow the approved fee and rights-sharing rules. The separate 2% copyright-protection charge still needs formal accounting approval.\\n\\nPAM licensing is planned; binding e-signatures, rights verification, payment collection and automated payouts require backend, provider and legal implementation.";
+  } else if (has(/earn|earning|money|royalt|income|85.?15|15.?85|commission|revenue share/)) {
+    reply = "PAM CREATOR EARNINGS\n\nPAM's approved revenue share is 85% for the creator and approved rights-owner pool and 15% for PAM. The agreed accounting approach deducts applicable payment-processing fees before applying the 85/15 split to the distributable amount.\n\nExample only: K100 customer payment less an illustrative K2 processing fee leaves K98. The creator/rights-owner pool receives K83.30 and PAM receives K14.70. Actual fees depend on the provider.\n\nThe minimum artist payout is K50 and the payout cycle is monthly; balances below K50 carry forward. Creator statements should show sales, fees, royalty allocations, pending and available balances, and payout history.\n\nThe 2% copyright-protection charge is a separate item. Its collection, calculation, recipient and accounting treatment still require formal approval; it must not be silently deducted from creator earnings.";
 
-  // 7. Tok Pisin
+  } else if (has(/subscription|subscriber|monthly plan|annual plan|membership/)) {
+    reply = "PAM SUBSCRIPTIONS\n\nPAM's planned access options include a 30-day monthly subscription and a 12-month annual subscription. Customers must see the price, renewal or expiry conditions, included content and cancellation terms before paying.\n\nSubscription income allocated to creators should use a published and auditable royalty formula. Qualified genuine listening or viewing activity, eligible subscriptions, rights ownership and fraud checks may be considered. The final formula must be approved and disclosed before subscription royalties are calculated. PAM must not promise an unapproved amount per stream.";
 
-  // 6. Tok Pisin
-  } else if (/tok pisin|tokples|wantok/.test(q)) {
-    reply = "Gutpela de! Mi Alathreem, helpa bilong Pacific AI Music. Mi stap long rot bilong kisim strongpela Tok Pisin support. Askim mi long PAM, musik, copyright o artist registration.";
+  } else if (has(/licens|commercial use|permission|music rights|broadcast|film rights|sync|use.*song.*business/)) {
+    reply = "PAM MUSIC LICENSING\n\nA music licence is permission to use a song for a defined purpose. It does not sell or automatically transfer copyright ownership. The creator retains ownership unless a separate written agreement clearly states otherwise.\n\nProposed licence categories include radio/TV broadcast, film and video, commercial advertising, church and public events, and digital content. Each agreement should state the song, permitted use, media/platforms, territory, duration, price, restrictions, exclusivity, renewal and sublicensing rights.\n\nProcess: client submits a request; PAM checks ownership and third-party rights; the creator/rightsholder reviews and approves the price and terms; a written licence is issued; payment is confirmed; then permission becomes active for the agreed scope and period. No use before permission and required payment, beyond the licence scope, or after expiry.\n\nPAM's 85/15 revenue share applies to the agreed distributable amount under the approved accounting rules. Rights verification, binding agreements, payment collection and automated licence activation require implementation and legal review.";
 
-  // 7. AI music
-  } else if (/artificial intelligence| ai music|suno|fl studio|music production/.test(q)) {
-    reply = "PAM supports the development of AI-assisted music creation while respecting creator rights, original contributions and applicable licensing conditions.";
+  } else if (has(/copyright|ownership|own the song|protect my music|stolen music|copied my song|rights owner/)) {
+    reply = "COPYRIGHT AND CREATOR OWNERSHIP\n\nPAM's principle is to protect original creators. Keep your lyrics, original project files, stems, drafts, creation dates, AI-tool records and other evidence showing how the work was made. Declare all co-writers, producers, performers, samples and third-party material accurately.\n\nPAM's rights review principles are Receive, Verify, Protect, Investigate, Decide and Resolve. Submitting a song does not by itself prove ownership, and PAM does not replace a court or legal authority. Do not upload material you do not have permission to use.";
 
-  // 8. Greeting
-  } else if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q)) {
-    reply = "Hello! Welcome to Pacific AI Music! I am Alathreem, your PAM assistant. Ask me about artists, music submissions, copyright, licensing or earnings.";
+  } else if (has(/ai music|artificial intelligence|suno|udio|fl studio|ai tool|music production|creative lab/)) {
+    reply = "PAM AI MUSIC CREATION STANDARDS\n\nPAM supports legally compliant AI-assisted original music. Creators should contribute original lyrics, prompts, musical direction and creative decisions, and disclose the AI tools used, such as Suno or FL Studio, where applicable.\n\nDo not submit unauthorised remixes, covers, copied lyrics, imitations that misuse another person's identity or voice, uncleared samples, or other people's videos and copyrighted material. Keep project files and creation records. Confirm that each tool's current terms allow the intended use. Every submission remains subject to rights checks and PAM's review. AI assistance does not remove the need to respect copyright and other people's rights.";
 
-  // 9. Help
-  } else if (/help|what can you do|who are you/.test(q)) {
-    reply = "I am Alathreem, PAM's digital assistant. I can guide you through artist registration, original music submissions, copyright evidence, licensing, royalties and PAM information.";
+  } else if (has(/submit|upload|send music|song upload|mp3|wav|audio file|video file/)) {
+    reply = "CREATOR MUSIC SUBMISSION\n\nPAM's Creator Submission Centre is designed for original music and supporting materials such as audio, artwork, lyrics and ownership evidence. Provide accurate song and creator details, disclose AI tools where used, identify all contributors and confirm that you control or have permission for every included element. Keep your original project files. A submission may be reviewed before publication; uploading does not guarantee acceptance or prove ownership.";
 
-  // 10. General response
+  } else if (has(/register|registration|sign up|join pam|become an artist|artist account|profile/)) {
+    reply = "CREATOR REGISTRATION\n\nArtists should provide accurate profile and contact details, complete the required identity checks, confirm their rights and contributor information, and follow PAM's submission standards. Use only your own account and protect your sign-in details. Do not create duplicate or misleading artist identities. Account verification and payout eligibility may require additional checks.";
+
+  } else if (has(/fraud|fake account|security|scam|password|two.factor|2fa|hacked|privacy/)) {
+    reply = "ACCOUNT SAFETY AND FRAUD PREVENTION\n\nUse a strong unique password and enable two-factor authentication when available. Never share your password, verification code, banking PIN or full card details. PAM should verify suspicious accounts, protect creator and payment records, review artificial streaming and keep audit logs. If you suspect account misuse or a payment problem, use PAM's official in-platform support route when available. Alathreem cannot inspect private account records or reset credentials from this chat.";
+
+  } else if (has(/contact|support|technical problem|technical issue|problem|complaint|report/)) {
+    reply = "PAM SUPPORT\n\nFor account, submission, payment or technical problems, use the official support route provided inside Pacific AI Music when it is available. Include a clear description, the affected feature and any transaction reference. Never send passwords, PINs or full card details. Serious copyright or payment complaints should be recorded and referred for human review. Alathreem can explain procedures but cannot personally access or repair your account.";
+
+  } else if (has(/tok pisin|tokples|wantok/)) {
+    reply = "Gutpela de! Mi Alathreem, helpa bilong Pacific AI Music. Mi ken helpim yu long kisim save long PAM, musik, copyright, licensing na payment. Sapos yu gat hevi long account o payment, yusim official support rot insait long PAM taim em i stap. No ken salim password, PIN o bank secret long chat.";
+
+  } else if (has(/business|company|advertis|sponsor|partner/)) {
+    reply = "PAM BUSINESS AND PARTNERSHIPS\n\nPAM is designed to connect Pacific creators with listeners, businesses and licensing opportunities. Businesses may request permission to use music for advertising, programmes, events or other agreed purposes. Any sponsorship, partnership or commercial arrangement must be documented and approved by authorised PAM representatives. Do not assume a company or institution endorses PAM unless there is a confirmed written agreement.";
+
+  } else if (has(/dashboard|statistics|views|watch time|followers|analytics/)) {
+    reply = "PAM CREATOR DASHBOARD\n\nThe planned Creator Dashboard brings together music views and listening activity, watch time where relevant, reach, engagement, followers, song performance, licensing sales, subscription activity, earnings, payout history and rights information. Figures should be based on verified platform records. Analytics do not guarantee income, and suspicious or invalid activity may be excluded under published rules.";
+
   } else {
-    reply = "Thank you for your question! I am Alathreem 2.0. I am still expanding my knowledge of Pacific AI Music. Please try asking about artist registration, earnings, copyright, music submissions or licensing.";
+    reply = "Thank you for contacting Alathreem, PAM's digital assistant. I can currently provide guidance about payments, artist payouts, earnings and royalties, subscriptions, licensing, copyright, AI music standards, music submissions, registration, account safety, support and creator dashboards. Try asking one specific question, such as: 'How do artist payouts work?' or 'How do I license a song?'\n\nI am currently using PAM's built-in knowledge rules. A live external AI connection and access to private account or payment records are not enabled by this upgrade.";
   }
 
-  setTimeout(function() {
-    addMessage("🤖 Alathreem 2.0: " + reply, "");
-    messages.scrollTop = messages.scrollHeight;
-  }, 300);
-
+  addMessage("🤖 Alathreem 3.0\n" + reply, "");
   messages.scrollTop = messages.scrollHeight;
+  input.focus();
 }
 </script>
 <!-- END PAM ALATHREEM AI INTELLIGENCE UPGRADE 2.0 -->
