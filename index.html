@@ -8132,6 +8132,7 @@ Prototype notice: This form creates a local registration preview only. It does n
  const source=document.getElementById('alathreem-translate-source');
  const result=document.getElementById('alathreem-translate-result');
  const endpoint=String(window.PAM_ALATHREEM_API_URL||'').trim();
+ const legacySend=window.pamSendAI;
  const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
  function addMessage(text,kind){const node=document.createElement('div');node.className='alathreem-msg '+(kind||'');node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
  async function callService(payload){
@@ -8144,12 +8145,12 @@ Prototype notice: This form creates a local registration preview only. It does n
  }
  window.pamSendAI=async function(){
   const question=input.value.trim();if(!question)return;
-  addMessage(question,'alathreem-user');input.value='';
   if(!endpoint){
-   addMessage('Alathreem is ready to guide you with PAM services. The secure AI connection is not yet configured, so I cannot provide a live AI answer or translate this message yet. You can still use the existing PAM information guidance.','');
-   status.textContent='Prototype mode: secure AI endpoint not connected. No live AI or translation has been claimed.';
+   if(typeof legacySend==='function'){legacySend();status.textContent='PAM information guidance is running in local prototype mode. Live AI and translation require the secure service connection.';}
+   else addMessage('Alathreem is ready to help. The secure AI service is not connected yet.','');
    return;
   }
+  addMessage(question,'alathreem-user');input.value='';
   addMessage('Alathreem is preparing your response…','');
   const pending=messages.lastElementChild;
   try{const answer=await callService({action:'chat',message:question,response_language:language.value,product:'Pacific AI Music',assistant:'Alathreem'});pending.textContent=answer;}
