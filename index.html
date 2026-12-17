@@ -386,98 +386,103 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  const button=document.getElementById('pam-global-search-button');
  const results=document.getElementById('pam-global-search-results');
  const status=document.getElementById('pam-global-search-status');
- if(!input||!button||!results||!status||input.dataset.ready==='1')return;
- input.dataset.ready='1';
- const stopWords=new Set(['the','and','for','with','from','page','pam','system','your','how','what','where','to','a','an','of','in']);
- function words(value){return String(value||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w&&!stopWords.has(w));}
+ if(!input||!button||!results||!status||input.dataset.ready==='2')return;
+ input.dataset.ready='2';
+ const stop=new Set(['the','and','for','with','from','page','pam','system','your','how','what','where','to','a','an','of','in','is','on','my','me']);
+ const languageTerms={
+  'artist':['artist','musician','singer','performer','artis','seniman','penyanyi','artista','artiste','artista','mangani','man bilong singsing'],
+  'registration':['registration','register','signup','sign up','apply','pendaftaran','daftar','inscripcion','registro','inscription','enregistrement','rejistro','registrasyon'],
+  'music':['music','song','audio','track','musik','lagu','cancion','musique','chanson','musica','singsing','musik bilong mi'],
+  'submit':['submit','upload','send','unggah','kirim','subir','envoyer','carregar','i go','putim'],
+  'licensing':['licensing','licence','license','permit','lisensi','izin','licencia','licence musicale','licenca','laisens'],
+  'royalty':['royalty','royalties','earnings','income','payment','payout','bayaran','pembayaran','regalias','droits','pagamento','mani','pe'],
+  'copyright':['copyright','ownership','rights','protection','hak cipta','hak milik','derechos','droits dauteur','direitos autorais','lukautim copyright'],
+  'dashboard':['dashboard','studio','statistics','analytics','panel','tablero','tableau de bord','painel','dasbor'],
+  'help':['help','support','assistance','bantuan','ayuda','aide','ajuda','halivim','helpim'],
+  'creative lab':['creative lab','studio','music creator','create music','buat musik','crear musica','creer musique','wokim musik'],
+  'verification':['verification','verify','identity','identity check','verifikasi','identitas','verificacion','identite','pengesahan'],
+  'deceased artist':['deceased artist','estate','next of kin','heir','artis meninggal','ahli waris','artista fallecido','artiste decede','famili bilong artist']
+ };
+ const aliases={};
+ Object.keys(languageTerms).forEach(key=>languageTerms[key].forEach(term=>{const k=normal(term);aliases[k]=key;}));
+ function normal(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();}
+ function words(value){return normal(value).split(/\s+/).filter(w=>w&&!stop.has(w));}
+ function expandedTerms(query){
+  const raw=words(query),out=[];
+  raw.forEach(term=>{const mapped=aliases[term];out.push(term);if(mapped)out.push(...words(mapped));});
+  Object.keys(languageTerms).forEach(key=>{if(normal(query).includes(normal(key)))out.push(...words(key));});
+  return [...new Set(out)];
+ }
  function buildIndex(){
-  const entries=[];
-  document.querySelectorAll('section[id],article[id],[data-search-page]').forEach(section=>{
-   if(section.closest('#pam-global-page-finder'))return;
+  const entries=[],seen=new Set();
+  function add(el,id,title,section,extra){
+   if(!el||!id||seen.has(id))return;
+   if(el.closest('script,style,template,#pam-global-page-finder'))return;
+   const body=(el.innerText||el.textContent||'').slice(0,7000);
+   const keywords=el.getAttribute('data-search-keywords')||'';
+   const text=normal([title,section,id,body,keywords,extra||''].join(' '));
+   if(!text.trim())return;
+   seen.add(id);entries.push({id,title:title||'Open PAM feature',section:section||'Pacific AI Music',text});
+  }
+  document.querySelectorAll('section[id],article[id],[data-search-page][id]').forEach(section=>{
    const sectionTitle=section.querySelector('h1,h2,h3')?.textContent?.trim()||section.getAttribute('aria-label')||section.id.replace(/[-_]/g,' ');
-   const headings=section.querySelectorAll('h2,h3,h4,h5');
-   if(headings.length){
-    headings.forEach((heading,index)=>{
-     let id=heading.id;
-     if(!id){id='pam-search-target-'+section.id+'-'+index;heading.id=id;}
-     const parentText=heading.parentElement?.innerText||'';
-     entries.push({id,title:heading.textContent.trim(),section:sectionTitle,text:(heading.textContent+' '+parentText+' '+section.id).toLowerCase()});
-    });
-   }else{
-    entries.push({id:section.id,title:sectionTitle,section:sectionTitle,text:(section.innerText+' '+section.id).toLowerCase()});
-   }
+   add(section,section.id,sectionTitle,sectionTitle);
+   section.querySelectorAll('h1[id],h2[id],h3[id],h4[id],h5[id],h1:not([id]),h2:not([id]),h3:not([id]),h4:not([id]),h5:not([id])').forEach((heading,index)=>{
+    if(!heading.id)heading.id='pam-search-'+section.id+'-'+index;
+    add(heading,heading.id,heading.textContent.trim(),sectionTitle,heading.parentElement?.innerText||'');
+   });
   });
-  // Index every application form as its own searchable destination.
-  const formNames={
-   'artistRegistrationForm':'Artist Registration & Licence Application',
-   'musicSubmissionForm':'Music Submission Application',
-   'pam-audio-form':'Audio Upload Application',
-   'pam-cpc-form':'Copyright Protection Registration Form',
-   'pam13-form':'Rights & Ownership Declaration Form',
-   'pam14-rights-form':'Copyright & Rights Review Application',
-   'pam14-legacy-form':'Deceased Artist / Estate Representative Application',
-   'pam14-culture-form':'Cultural Rights & Custodian Approval Form',
-   'pam14-complaint-form':'Copyright Complaint & Takedown Request Form',
-   'pam15-licence-form':'Music Licensing Request Application',
-   'pam22-registration-form':'Creator Registration Application',
-   'pam24-form':'Creator Identity & Three-Step Verification Form',
-   'pam25-rights-form':'Creator Rights & Ownership Confirmation Form',
-   'pam-dispute-form':'Creator Dispute Resolution Form'
-  };
+  document.querySelectorAll('[id]').forEach(el=>{
+   if(el.matches('section,article,form,h1,h2,h3,h4,h5')||el.closest('#pam-global-page-finder'))return;
+   const label=el.getAttribute('aria-label')||el.getAttribute('data-search-title')||el.getAttribute('title');
+   if(label&&el.id)add(el,el.id,label,el.closest('section,article')?.querySelector('h1,h2,h3')?.textContent?.trim()||'PAM feature');
+  });
   document.querySelectorAll('form[id]').forEach(form=>{
-   if(form.closest('#pam-global-page-finder'))return;
-   const id=form.id;
-   const title=formNames[id]||form.querySelector('h1,h2,h3,h4')?.textContent?.trim()||id.replace(/[-_]/g,' ');
    const parent=form.closest('section,article');
-   const sectionTitle=parent?.querySelector('h1,h2,h3')?.textContent?.trim()||parent?.id?.replace(/[-_]/g,' ')||'PAM Applications';
-   const fields=Array.from(form.querySelectorAll('label,input,select,textarea')).map(el=>el.textContent||el.getAttribute('aria-label')||el.placeholder||el.name||'').join(' ');
-   entries.push({id,title,section:sectionTitle,text:(title+' '+id+' '+sectionTitle+' '+fields+' '+form.innerText).toLowerCase()});
+   const section=parent?.querySelector('h1,h2,h3')?.textContent?.trim()||parent?.id?.replace(/[-_]/g,' ')||'PAM Applications';
+   const title=form.getAttribute('data-search-title')||form.querySelector('h1,h2,h3,h4')?.textContent?.trim()||form.id.replace(/[-_]/g,' ');
+   const fields=Array.from(form.querySelectorAll('label,input,select,textarea,button')).map(el=>[el.textContent,el.getAttribute('aria-label'),el.placeholder,el.name].filter(Boolean).join(' ')).join(' ');
+   add(form,form.id,title,section,fields);
   });
   return entries;
  }
- let index=buildIndex();
  function runSearch(){
-  const query=input.value.trim();
-  results.innerHTML='';
+  const query=input.value.trim();results.replaceChildren();
   if(!query){results.style.display='none';status.textContent='Enter a topic to search PAM pages and features.';return;}
-  index=buildIndex();
-  const terms=words(query);
+  const index=buildIndex(),terms=expandedTerms(query);
   const matches=index.map(item=>{
-   const hay=item.text+' '+item.title.toLowerCase()+' '+item.section.toLowerCase();
-   let score=0;
+   let score=0;const title=normal(item.title),section=normal(item.section);
    terms.forEach(term=>{
-    if(item.title.toLowerCase().includes(term))score+=5;
-    else if(item.section.toLowerCase().includes(term))score+=3;
-    else if(hay.includes(term))score+=1;
+    if(title===term)score+=12;
+    else if(title.includes(term))score+=7;
+    else if(section.includes(term))score+=4;
+    else if(item.text.includes(term))score+=1;
    });
-   if(terms.length&&terms.every(term=>hay.includes(term)))score+=6;
+   if(terms.length>1&&terms.every(term=>item.text.includes(term)))score+=8;
+   if(normal(query)===title)score+=15;
    return {...item,score};
-  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,10);
-  if(!matches.length){results.style.display='block';status.textContent='No matching PAM page found. Try a shorter or different keyword.';return;}
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,12);
+  if(!matches.length){results.style.display='block';status.textContent='No match found yet. Try a shorter keyword, an English term, or a related word.';return;}
   matches.forEach(item=>{
-   const link=document.createElement('button');
-   link.type='button';link.className='pam-search-result';link.setAttribute('role','option');
-   const title=document.createElement('strong');title.textContent=item.title||'Open section';
+   const link=document.createElement('button');link.type='button';link.className='pam-search-result';link.setAttribute('role','option');
+   const title=document.createElement('strong');title.textContent=item.title;
    const detail=document.createElement('small');detail.textContent='In: '+item.section;
    link.append(title,detail);
    link.addEventListener('click',()=>{
     const target=document.getElementById(item.id);
-    if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
-    results.style.display='none';
-    status.textContent='Opened: '+item.title;
+    if(target){target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
+    results.style.display='none';status.textContent='Opened: '+item.title;
    });
    results.appendChild(link);
   });
   results.style.display='block';
-  status.textContent=matches.length+' matching page or feature'+(matches.length===1?'':'s')+'. Select one to jump straight to it.';
+  status.textContent=matches.length+' matching PAM destination'+(matches.length===1?'':'s')+'. Select one to open it.';
  }
  button.addEventListener('click',runSearch);
  input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runSearch();}if(event.key==='Escape'){results.style.display='none';}});
- input.addEventListener('input',()=>{if(input.value.trim().length>=2)runSearch();else{results.style.display='none';status.textContent='Type a topic to find the matching page or feature inside PAM.';}});
+ input.addEventListener('input',()=>{if(input.value.trim().length>=2)runSearch();else{results.style.display='none';status.textContent='Type a topic to find a PAM page or feature.';}});
  document.getElementById('pam-page-shortcuts')?.addEventListener('click',event=>{const shortcut=event.target.closest('[data-pam-query]');if(!shortcut)return;input.value=shortcut.dataset.pamQuery||'';runSearch();input.focus();});
- document.addEventListener('keydown',event=>{
-  if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){event.preventDefault();input.focus();}
- });
+ document.addEventListener('keydown',event=>{if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){event.preventDefault();input.focus();}});
 })();
 </script>
 <!-- PAM GLOBAL PAGE FINDER 1.0 END -->
