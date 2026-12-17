@@ -276,6 +276,111 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <a href="#contact">Contact</a>
 </nav>
 </header>
+
+<!-- PAM GLOBAL PAGE FINDER 1.0 START -->
+<style id="pam-global-page-finder-styles">
+#pam-global-page-finder{position:relative;z-index:50;padding:14px 7%;background:linear-gradient(110deg,#0b2037,#102d49);border-bottom:1px solid #24516d}
+#pam-global-page-finder .pam-search-wrap{max-width:1050px;margin:auto}
+#pam-global-page-finder .pam-search-label{display:block;margin:0 0 7px;color:#75e3ff;font-size:11px;font-weight:800;letter-spacing:1.5px}
+#pam-global-page-finder .pam-search-row{display:flex;gap:9px}
+#pam-global-search-input{flex:1;min-width:0;min-height:48px;padding:12px 15px;border:1px solid #397b9d;border-radius:10px;background:#07182b;color:#f4f9ff;font-size:16px;outline:none}
+#pam-global-search-input:focus{border-color:#52ddff;box-shadow:0 0 0 3px #38caff25}
+#pam-global-search-button{min-width:104px;padding:10px 17px;border:0;border-radius:10px;background:linear-gradient(100deg,#168bd0,#31c5e8);color:#041426;font-weight:800;cursor:pointer}
+#pam-global-search-results{display:none;margin-top:10px;max-height:360px;overflow:auto;border:1px solid #2b5876;border-radius:12px;background:#081a2d;box-shadow:0 14px 35px #0008}
+.pam-search-result{display:block;width:100%;padding:12px 14px;text-align:left;border:0;border-bottom:1px solid #1c3a53;background:transparent;color:#f3f8ff;cursor:pointer}
+.pam-search-result:last-child{border-bottom:0}
+.pam-search-result:hover,.pam-search-result:focus{background:#123653;outline:none}
+.pam-search-result strong{display:block;color:#6ee2ff;font-size:14px}
+.pam-search-result small{display:block;margin-top:3px;color:#a9bfd2;font-size:12px}
+#pam-global-search-status{margin:7px 2px 0;color:#a9bfd2;font-size:12px}
+@media(max-width:600px){#pam-global-page-finder{padding:12px 15px}.pam-search-row{gap:6px}#pam-global-search-button{min-width:76px;padding:9px 12px}}
+</style>
+<section id="pam-global-page-finder" aria-label="Search Pacific AI Music pages">
+ <div class="pam-search-wrap">
+  <label class="pam-search-label" for="pam-global-search-input">PAM PAGE FINDER · SEARCH ANY TOPIC</label>
+  <div class="pam-search-row">
+   <input id="pam-global-search-input" type="search" placeholder="Search e.g. artist registration, licensing, royalties..." autocomplete="off" aria-controls="pam-global-search-results">
+   <button id="pam-global-search-button" type="button">SEARCH</button>
+  </div>
+  <div id="pam-global-search-results" role="listbox" aria-label="Matching PAM pages"></div>
+  <p id="pam-global-search-status" aria-live="polite">Type a topic to find the matching page or feature inside PAM.</p>
+ </div>
+</section>
+<script id="pam-global-page-finder-script">
+(function(){
+ const input=document.getElementById('pam-global-search-input');
+ const button=document.getElementById('pam-global-search-button');
+ const results=document.getElementById('pam-global-search-results');
+ const status=document.getElementById('pam-global-search-status');
+ if(!input||!button||!results||!status||input.dataset.ready==='1')return;
+ input.dataset.ready='1';
+ const stopWords=new Set(['the','and','for','with','from','page','pam','system','your','how','what','where','to','a','an','of','in']);
+ function words(value){return String(value||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w&&!stopWords.has(w));}
+ function buildIndex(){
+  const entries=[];
+  document.querySelectorAll('main section[id],main article[id],main [data-search-page]').forEach(section=>{
+   const sectionTitle=section.querySelector('h1,h2,h3')?.textContent?.trim()||section.getAttribute('aria-label')||section.id.replace(/[-_]/g,' ');
+   const headings=section.querySelectorAll('h2,h3,h4,h5');
+   if(headings.length){
+    headings.forEach((heading,index)=>{
+     let id=heading.id;
+     if(!id){id='pam-search-target-'+section.id+'-'+index;heading.id=id;}
+     const parentText=heading.parentElement?.innerText||'';
+     entries.push({id,title:heading.textContent.trim(),section:sectionTitle,text:(heading.textContent+' '+parentText+' '+section.id).toLowerCase()});
+    });
+   }else{
+    entries.push({id:section.id,title:sectionTitle,section:sectionTitle,text:(section.innerText+' '+section.id).toLowerCase()});
+   }
+  });
+  return entries;
+ }
+ let index=buildIndex();
+ function runSearch(){
+  const query=input.value.trim();
+  results.innerHTML='';
+  if(!query){results.style.display='none';status.textContent='Enter a topic to search PAM pages and features.';return;}
+  index=buildIndex();
+  const terms=words(query);
+  const matches=index.map(item=>{
+   const hay=item.text+' '+item.title.toLowerCase()+' '+item.section.toLowerCase();
+   let score=0;
+   terms.forEach(term=>{
+    if(item.title.toLowerCase().includes(term))score+=5;
+    else if(item.section.toLowerCase().includes(term))score+=3;
+    else if(hay.includes(term))score+=1;
+   });
+   if(terms.length&&terms.every(term=>hay.includes(term)))score+=6;
+   return {...item,score};
+  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,10);
+  if(!matches.length){results.style.display='block';status.textContent='No matching PAM page found. Try a shorter or different keyword.';return;}
+  matches.forEach(item=>{
+   const link=document.createElement('button');
+   link.type='button';link.className='pam-search-result';link.setAttribute('role','option');
+   const title=document.createElement('strong');title.textContent=item.title||'Open section';
+   const detail=document.createElement('small');detail.textContent='In: '+item.section;
+   link.append(title,detail);
+   link.addEventListener('click',()=>{
+    const target=document.getElementById(item.id);
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
+    results.style.display='none';
+    status.textContent='Opened: '+item.title;
+   });
+   results.appendChild(link);
+  });
+  results.style.display='block';
+  status.textContent=matches.length+' matching page or feature'+(matches.length===1?'':'s')+'. Select one to jump straight to it.';
+ }
+ button.addEventListener('click',runSearch);
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runSearch();}if(event.key==='Escape'){results.style.display='none';}});
+ input.addEventListener('input',()=>{if(input.value.trim().length>=2)runSearch();else{results.style.display='none';status.textContent='Type a topic to find the matching page or feature inside PAM.';}});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){event.preventDefault();input.focus();}
+ });
+})();
+</script>
+<!-- PAM GLOBAL PAGE FINDER 1.0 END -->
+
+
 <main>
 
 <section class="pam-banner">
