@@ -8093,6 +8093,99 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- PAM AI CREATIVE STUDIO 1.0 END -->
 
+<!-- PAM ALATHREEM GLOBAL INTELLIGENCE 4.0 -->
+<style id="pam-alathreem-global-style">
+#alathreem-panel{width:min(430px,calc(100vw - 24px));height:min(690px,78vh);max-height:calc(100dvh - 105px);display:none;box-shadow:0 22px 70px #0009;border-color:#39cfff}
+#alathreem-head{background:linear-gradient(110deg,#075da8,#123b68 65%,#59421b);padding:15px 16px}
+#alathreem-messages{height:clamp(170px,32vh,330px);background:#061629}
+#alathreem-controls{align-items:stretch;background:#0a2037;border-top:1px solid #244b68}
+#alathreem-input{background:#102b46!important;color:#fff!important;border:1px solid #39708f!important;min-height:44px}
+#alathreem-send{min-width:64px;font-weight:800;cursor:pointer}
+.alathreem-global-tools{padding:11px 12px;background:#0b2036;border-top:1px solid #23445f;display:grid;gap:9px}
+.alathreem-global-tools label{font-size:11px;color:#a9c5dc;font-weight:700}
+.alathreem-global-tools select,.alathreem-global-tools textarea{width:100%;box-sizing:border-box;background:#102b46;color:#f5faff;border:1px solid #39708f;border-radius:9px;padding:10px;font:inherit}
+.alathreem-global-tools textarea{min-height:66px;resize:vertical}
+.alathreem-global-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alathreem-global-tools button{border:1px solid #3c91b7;border-radius:9px;padding:10px;background:#123e5d;color:#fff;font-weight:750;cursor:pointer}
+.alathreem-global-tools button:focus-visible,#alathreem-button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.alathreem-global-status{font-size:11px;color:#a9c5dc;line-height:1.45;margin:0}
+.alathreem-msg{white-space:pre-wrap;line-height:1.5}
+@media(max-width:480px){#alathreem-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(690px,82dvh)}#alathreem-messages{height:30vh}}
+</style>
+<script id="pam-alathreem-global-intelligence">
+(function(){
+ const panel=document.getElementById('alathreem-panel');
+ const messages=document.getElementById('alathreem-messages');
+ const input=document.getElementById('alathreem-input');
+ if(!panel||!messages||!input||panel.dataset.global40==='1')return;
+ panel.dataset.global40='1';
+ const tools=document.createElement('div');
+ tools.className='alathreem-global-tools';
+ tools.innerHTML=
+  '<div><label for="alathreem-language">YOUR RESPONSE LANGUAGE</label><select id="alathreem-language"><option value="en">English</option><option value="tpi">Tok Pisin</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option></select></div>'+
+  '<div class="alathreem-global-row"><button type="button" id="alathreem-quick-search">Find a PAM service</button><button type="button" id="alathreem-quick-help">Creator help</button></div>'+
+  '<div><label for="alathreem-translate-source">GLOBAL TRANSLATOR</label><textarea id="alathreem-translate-source" maxlength="5000" placeholder="Paste text to translate..."></textarea><div class="alathreem-global-row"><button type="button" id="alathreem-translate">Translate text</button><button type="button" id="alathreem-copy-translation">Copy translation</button></div><p class="alathreem-global-status" id="alathreem-global-status" role="status">Choose a language. Live AI answers and translation require PAM's secure AI service connection; no translation is fabricated offline.</p><textarea id="alathreem-translate-result" maxlength="6000" readonly aria-label="Translation result" placeholder="Verified service output will appear here."></textarea></div>';
+ const controls=document.getElementById('alathreem-controls');
+ if(controls)panel.insertBefore(tools,controls);
+ const language=document.getElementById('alathreem-language');
+ const status=document.getElementById('alathreem-global-status');
+ const source=document.getElementById('alathreem-translate-source');
+ const result=document.getElementById('alathreem-translate-result');
+ const endpoint=String(window.PAM_ALATHREEM_API_URL||'').trim();
+ const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
+ function addMessage(text,kind){const node=document.createElement('div');node.className='alathreem-msg '+(kind||'');node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
+ async function callService(payload){
+  if(!endpoint)throw new Error('PAM secure AI service is not connected yet.');
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error('The PAM AI service is unavailable right now. Please try again later.');
+  const data=await response.json();
+  if(!data||typeof data.output!=='string'||!data.output.trim())throw new Error('The service returned no usable answer.');
+  return data.output.trim();
+ }
+ window.pamSendAI=async function(){
+  const question=input.value.trim();if(!question)return;
+  addMessage(question,'alathreem-user');input.value='';
+  if(!endpoint){
+   addMessage('Alathreem is ready to guide you with PAM services. The secure AI connection is not yet configured, so I cannot provide a live AI answer or translate this message yet. You can still use the existing PAM information guidance.','');
+   status.textContent='Prototype mode: secure AI endpoint not connected. No live AI or translation has been claimed.';
+   return;
+  }
+  addMessage('Alathreem is preparing your response…','');
+  const pending=messages.lastElementChild;
+  try{const answer=await callService({action:'chat',message:question,response_language:language.value,product:'Pacific AI Music',assistant:'Alathreem'});pending.textContent=answer;}
+  catch(error){pending.textContent='Alathreem: '+error.message;}
+  messages.scrollTop=messages.scrollHeight;
+ };
+ document.getElementById('alathreem-translate').addEventListener('click',async function(){
+  const text=source.value.trim();if(!text){status.textContent='Paste the text you want translated first.';return;}
+  if(!endpoint){status.textContent='Translation is not activated yet. Connect PAM’s secure AI service before offering translations to users.';return;}
+  this.disabled=true;status.textContent='Translating into '+labels[language.value]+'…';
+  try{result.value=await callService({action:'translate',text, target_language:language.value, target_language_name:labels[language.value],preserve_meaning:true,product:'Pacific AI Music'});status.textContent='Translation received. Review it before using it in legal, licensing, cultural or financial documents.';}
+  catch(error){status.textContent=error.message;}
+  finally{this.disabled=false;}
+ });
+ document.getElementById('alathreem-copy-translation').addEventListener('click',async function(){
+  if(!result.value.trim()){status.textContent='There is no translation to copy.';return;}
+  try{await navigator.clipboard.writeText(result.value);status.textContent='Translation copied.';}
+  catch(error){result.focus();result.select();status.textContent='Select the result and use your device Copy command.';}
+ });
+ document.getElementById('alathreem-quick-search').addEventListener('click',function(){
+  input.value='Help me find the right PAM page or service for: ';input.focus();
+ });
+ document.getElementById('alathreem-quick-help').addEventListener('click',function(){
+  input.value='Please guide me through artist registration, original music standards, copyright protection, licensing and creator payments.';input.focus();
+ });
+ const originalToggle=window.pamToggleAI;
+ window.pamToggleAI=function(){
+  const isOpen=panel.style.display==='block';
+  panel.style.display=isOpen?'none':'block';
+  if(!isOpen){input.focus();}
+ };
+ if(typeof originalToggle!=='function')window.pamToggleAI=window.pamToggleAI;
+ console.info('Alathreem Global Intelligence 4.0 interface ready; secure AI endpoint:',endpoint?'configured':'not configured');
+})();
+</script>
+<!-- END PAM ALATHREEM GLOBAL INTELLIGENCE 4.0 -->
+
 </body>
 </html>
-
