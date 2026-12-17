@@ -687,7 +687,38 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
     <p style="color:#9db6c9;font-size:12px;line-height:1.5;margin:12px 0 0;">Complaints and disputes are reviewed under separate fair-process requirements.</p>
    </article>
   </div>
-  <div style="margin-top:22px;padding:17px 19px;border-radius:12px;background:#0a1d31;border-left:4px solid #f5c542;">
+  <style>
+#pam-application-centre .pam-app-pathway{margin:14px 0;background:#0c2239;border:1px solid #28516c;border-radius:13px;overflow:hidden}
+#pam-application-centre .pam-app-pathway>summary{cursor:pointer;list-style:none;padding:17px 19px;color:#67eaff;font-weight:700;display:flex;align-items:center;gap:12px}
+#pam-application-centre .pam-app-pathway>summary::-webkit-details-marker{display:none}
+#pam-application-centre .pam-app-pathway>summary:after{content:"＋";margin-left:auto;color:#f5c542;font-size:20px}
+#pam-application-centre .pam-app-pathway[open]>summary:after{content:"−"}
+#pam-application-centre .pam-app-pathway-content{padding:4px 12px 14px}
+#pam-application-centre .pam-app-pathway-content>section{margin:16px 0;border-top:1px solid #24445e;padding-top:16px}
+#pam-application-centre .pam-app-pathway-content>section:first-child{border-top:0}
+</style>
+<div id="pam-application-pathways" style="margin-top:28px;">
+ <h3 style="color:#fff;text-align:center;margin:0 0 8px;">Your application pathways</h3>
+ <p style="color:#a9c5d9;text-align:center;font-size:13px;line-height:1.6;margin:0 0 18px;">Open one pathway to see the relevant existing forms. Similar forms are grouped together while their individual declarations and review steps are preserved.</p>
+ <details class="pam-app-pathway" id="pam-pathway-creators">
+  <summary>🎤 1. Creator Registration & Verification</summary>
+  <div class="pam-app-pathway-content" data-pam-sections="artist-registration,pam13-registration,pam-creator-registration,pam24-verification"></div>
+ </details>
+ <details class="pam-app-pathway" id="pam-pathway-music">
+  <summary>🎵 2. Music Submission & Rights Records</summary>
+  <div class="pam-app-pathway-content" data-pam-sections="music-submission,pam-audio-upload,pam-copyright-centre,pam25"></div>
+ </details>
+ <details class="pam-app-pathway" id="pam-pathway-permissions">
+  <summary>📜 3. Licensing, Estate & Cultural Permissions</summary>
+  <div class="pam-app-pathway-content" data-pam-sections="pam15-licensing-centre"></div>
+  <p style="color:#a9c5d9;font-size:12px;line-height:1.55;padding:0 18px 12px;margin:0;">Estate and cultural review forms currently share a legacy rights section with complaint forms. They remain available in pathway 4 until those separate review processes can be safely split without changing their behaviour.</p>
+ </details>
+ <details class="pam-app-pathway" id="pam-pathway-rights">
+  <summary>🛡️ 4. Copyright Complaints, Estate, Cultural Review & Disputes</summary>
+  <div class="pam-app-pathway-content" data-pam-sections="pam14-rights,pam-copyright-disputes"></div>
+ </details>
+</div>
+<div style="margin-top:22px;padding:17px 19px;border-radius:12px;background:#0a1d31;border-left:4px solid #f5c542;">
    <h3 style="color:#f5c542;margin:0 0 7px;font-size:16px;">Important — application readiness</h3>
    <p style="color:#c8d9e7;margin:0;line-height:1.65;font-size:13px;">This centre is the new central starting point. The existing detailed forms are being consolidated in stages so their different legal declarations and review requirements are not lost. Current forms are interface previews only: do not submit identity numbers, private documents or confidential evidence here. No application is officially received until PAM connects a secure submission system and confirms receipt.</p>
   </div>
@@ -7594,6 +7625,44 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- PAM UPGRADE 28.0 END -->
 
+<script id="pam-application-consolidation-v1">
+(function(){
+ function consolidate(){
+  var root=document.getElementById('pam-application-centre');
+  if(!root||root.dataset.consolidated==='1')return;
+  var groups=root.querySelectorAll('[data-pam-sections]');
+  groups.forEach(function(group){
+   group.getAttribute('data-pam-sections').split(',').forEach(function(id){
+    var section=document.getElementById(id);
+    if(section && section.tagName.toLowerCase()==='section' && !group.contains(section)){
+     group.appendChild(section);
+    }
+   });
+  });
+  root.dataset.consolidated='1';
+ }
+ function openTarget(){
+  var id=decodeURIComponent((location.hash||'').slice(1));
+  if(!id)return;
+  var target=document.getElementById(id);
+  if(!target)return;
+  var details=target.closest('details.pam-app-pathway');
+  if(details)details.open=true;
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',function(){consolidate();openTarget();});
+ }else{consolidate();openTarget();}
+ document.addEventListener('click',function(event){
+  var link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  var id=decodeURIComponent(link.getAttribute('href').slice(1));
+  var target=document.getElementById(id);
+  var details=target&&target.closest('details.pam-app-pathway');
+  if(details)details.open=true;
+ });
+ window.addEventListener('hashchange',openTarget);
+})();
+</script>
 </body>
 </html>
 
