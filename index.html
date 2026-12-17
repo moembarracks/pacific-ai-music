@@ -536,10 +536,27 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
         autocomplete="nickname" placeholder="Your public artist or stage name"
         required maxlength="100" style="width:100%;padding:12px;margin:8px 0 18px;">
 
-      <label for="artistBased">Currently Based</label>
-      <input id="artistBased" name="currentlyBased" type="text"
-        autocomplete="address-level2" placeholder="City / Province / Country"
-        required maxlength="150" style="width:100%;padding:12px;margin:8px 0 18px;">
+      <label for="artistBasedCountry">Currently Based — Country</label>
+      <select id="artistBasedCountry" name="currentlyBasedCountry" required
+        style="width:100%;padding:12px;margin:8px 0 12px;">
+        <option value="">Loading world countries…</option>
+      </select>
+
+      <label for="artistBasedRegion">Province / State / Region / County</label>
+      <select id="artistBasedRegion" name="currentlyBasedRegion" required disabled
+        style="width:100%;padding:12px;margin:8px 0 12px;">
+        <option value="">Select a country first</option>
+      </select>
+
+      <label for="artistBasedCity">City / Town / Village</label>
+      <input id="artistBasedCity" name="currentlyBasedCity" type="text"
+        list="artistBasedCitySuggestions" autocomplete="address-level2"
+        placeholder="Start typing your city or town" required maxlength="150"
+        style="width:100%;padding:12px;margin:8px 0 8px;">
+      <datalist id="artistBasedCitySuggestions"></datalist>
+      <p id="artistBasedLocationStatus" style="color:#a9c5d9;font-size:12px;margin:0 0 18px;line-height:1.5;">
+        Country, administrative areas and populated places are loaded from a worldwide location directory. If a place is not listed, you can still type it manually.
+      </p>
 
       <label for="artistVerificationType">Identity Verification Type</label>
       <select id="artistVerificationType" name="verificationType" required
@@ -7159,6 +7176,106 @@ card.hidden=!card.dataset.search.includes(q);
 </script>
 <!-- PAM PLATFORM READINESS CENTRE 1.0 END -->
 
+<!-- PAM WORLD LOCATION PICKER START -->
+<script id="pam-world-location-picker">
+(function () {
+  const country = document.getElementById("artistBasedCountry");
+  const region = document.getElementById("artistBasedRegion");
+  const city = document.getElementById("artistBasedCity");
+  const suggestions = document.getElementById("artistBasedCitySuggestions");
+  const status = document.getElementById("artistBasedLocationStatus");
+  if (!country || !region || !city || !suggestions || !status) return;
+
+  const API = "https://api.placedb.org/v1";
+  let cityTimer = null;
+  let requestNumber = 0;
+  const setOptions = (select, items, placeholder, valueKey, labelKey) => {
+    select.innerHTML = "";
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+    items.forEach(item => {
+      const option = document.createElement("option");
+      option.value = String(item[valueKey]);
+      option.textContent = item[labelKey];
+      select.appendChild(option);
+    });
+  };
+
+  fetch(API + "/countries.json")
+    .then(response => { if (!response.ok) throw new Error("Country list unavailable"); return response.json(); })
+    .then(data => {
+      const countries = (data.countries || []).slice().sort((a,b) => a.name.localeCompare(b.name));
+      setOptions(country, countries, "Select your current country", "code", "name");
+      status.textContent = "Choose your country, then select your province, state, region or county. Start typing a city or town for suggestions. You can enter a place manually if it is missing.";
+    })
+    .catch(() => {
+      setOptions(country, [], "World location list temporarily unavailable", "code", "name");
+      status.textContent = "The live world location directory could not be reached. Please try again later; contact PAM support if the issue continues.";
+    });
+
+  country.addEventListener("change", async function () {
+    const code = country.value;
+    city.value = "";
+    suggestions.innerHTML = "";
+    region.disabled = true;
+    setOptions(region, [], code ? "Loading administrative areas…" : "Select a country first", "id", "name");
+    if (!code) return;
+    status.textContent = "Loading provinces, states, regions and counties…";
+    try {
+      const response = await fetch(API + "/regions/" + encodeURIComponent(code) + ".json");
+      if (!response.ok) throw new Error("Region list unavailable");
+      const data = await response.json();
+      const areas = (data.regions || []).filter(item => !item.unassigned).sort((a,b) => a.name.localeCompare(b.name));
+      setOptions(region, areas, areas.length ? "Select your province / state / region" : "No administrative area listed — enter your location below", "id", "name");
+      region.disabled = areas.length === 0;
+      status.textContent = areas.length
+        ? "Select the correct administrative area. Then type your city, town or village below for matching suggestions."
+        : "No administrative areas are listed for this country. Enter your city, town or village manually.";
+    } catch (error) {
+      setOptions(region, [], "Area list unavailable — enter location manually", "id", "name");
+      region.disabled = true;
+      status.textContent = "We could not load this country's administrative areas. You may still enter your city and region manually in the fields provided.";
+    }
+  });
+
+  city.addEventListener("input", function () {
+    clearTimeout(cityTimer);
+    const query = city.value.trim();
+    const code = country.value;
+    suggestions.innerHTML = "";
+    if (!code || query.length < 2) return;
+    const key = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    const normalized = key(query);
+    const thisRequest = ++requestNumber;
+    cityTimer = setTimeout(async function () {
+      try {
+        let best = null;
+        for (let depth = 1; depth <= normalized.length; depth++) {
+          const response = await fetch(API + "/ac/" + encodeURIComponent(code) + "/" + normalized.slice(0, depth) + ".json");
+          if (!response.ok) break;
+          best = await response.json();
+          if (best.complete) break;
+        }
+        if (thisRequest !== requestNumber || !best) return;
+        (best.places || []).filter(place => key(place.name).startsWith(normalized))
+          .sort((a,b) => a.name.localeCompare(b.name)).slice(0,80).forEach(place => {
+            const option = document.createElement("option");
+            option.value = place.name;
+            suggestions.appendChild(option);
+          });
+        status.textContent = suggestions.options.length
+          ? "Location suggestions found. Select a match or keep your own spelling."
+          : "No matching city suggestion found. You can still enter the city or village manually.";
+      } catch (error) {
+        status.textContent = "City suggestions are temporarily unavailable. You can still type your location manually.";
+      }
+    }, 250);
+  });
+})();
+</script>
+<!-- PAM WORLD LOCATION PICKER END -->
 </body>
 </html>
 
