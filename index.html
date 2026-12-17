@@ -8241,5 +8241,97 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- END PAM ALATHREEM GLOBAL INTELLIGENCE 4.0 -->
 
+
+<!-- PAM SHARED LANGUAGE PREFERENCE GATE: PAGE FINDER + ALATHREEM -->
+<style id="pam-language-gate-styles">
+#pam-language-gate{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:18px;background:#020a14dd;backdrop-filter:blur(7px)}
+#pam-language-gate[aria-hidden="false"]{display:flex}
+#pam-language-gate .pam-language-card{width:min(440px,100%);padding:22px;border:1px solid #3acfff;border-radius:18px;background:linear-gradient(145deg,#0b2540,#071426);color:#f5fbff;box-shadow:0 24px 80px #000b}
+#pam-language-gate h2{margin:0 0 8px;color:#72e4ff;font-size:21px}
+#pam-language-gate p{margin:0 0 15px;color:#c2d8e8;font-size:13px;line-height:1.5}
+#pam-language-gate label{display:block;margin:0 0 7px;color:#b9eaff;font-size:12px;font-weight:800}
+#pam-language-choice{width:100%;min-height:48px;padding:11px;border:1px solid #397b9d;border-radius:10px;background:#102b46;color:#fff;font-size:16px}
+#pam-language-confirm{width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:linear-gradient(100deg,#168bd0,#31c5e8);color:#041426;font-weight:900;font-size:14px}
+#pam-language-gate .pam-language-note{margin:12px 0 0;font-size:11px;color:#9bb7cb}
+</style>
+<div id="pam-language-gate" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pam-language-title">
+ <div class="pam-language-card">
+  <h2 id="pam-language-title">🌐 Choose your language</h2>
+  <p>Select your preferred language for PAM Search and Alathreem. Your choice will be remembered on this device and can be changed the next time you open either feature.</p>
+  <label for="pam-language-choice">YOUR PREFERRED LANGUAGE</label>
+  <select id="pam-language-choice">
+   <option value="en">English</option><option value="tpi">Tok Pisin</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option>
+  </select>
+  <button type="button" id="pam-language-confirm">CONTINUE</button>
+  <p class="pam-language-note">You can change this preference whenever you open PAM Search or Alathreem.</p>
+ </div>
+</div>
+<script id="pam-shared-language-gate-script">
+(function(){
+ const gate=document.getElementById('pam-language-gate');
+ const choice=document.getElementById('pam-language-choice');
+ const confirm=document.getElementById('pam-language-confirm');
+ const search=document.getElementById('pam-global-search-input');
+ const searchButton=document.getElementById('pam-global-search-button');
+ const assistantButton=document.getElementById('alathreem-button');
+ const assistantPanel=document.getElementById('alathreem-panel');
+ if(!gate||!choice||!confirm||gate.dataset.ready==='1')return;
+ gate.dataset.ready='1';
+ const key='pamPreferredLanguage';
+ const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'Français',es:'Español',pt:'Português',zh:'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',de:'Deutsch',it:'Italiano',nl:'Nederlands',ru:'Русский',th:'ไทย',tl:'Filipino',vi:'Tiếng Việt',sw:'Kiswahili'};
+ let pending=null;
+ function saved(){try{return localStorage.getItem(key)||'en';}catch(e){return 'en';}}
+ function apply(code){
+  try{localStorage.setItem(key,code);}catch(e){}
+  document.documentElement.lang=code==='tpi'?'tpi':code;
+  document.documentElement.dataset.pamLanguage=code;
+  if(search)search.dataset.preferredLanguage=code;
+  const alLang=document.getElementById('alathreem-language');
+  const translateLang=document.getElementById('pam-translation-language');
+  if(alLang&&Array.from(alLang.options).some(o=>o.value===code))alLang.value=code;
+  if(translateLang&&Array.from(translateLang.options).some(o=>o.value===code))translateLang.value=code;
+  const status=document.getElementById('pam-global-search-status');
+  if(status)status.textContent='Preferred language: '+(labels[code]||'English')+'. Search PAM using a topic or keyword.';
+ }
+ function openGate(action){
+  pending=action||null;choice.value=saved();gate.setAttribute('aria-hidden','false');choice.focus();
+ }
+ function closeGate(){
+  gate.setAttribute('aria-hidden','true');
+  const action=pending;pending=null;apply(choice.value);
+  if(action==='search-input'&&search){search.focus();}
+  if(action==='search-button'&&searchButton){searchButton.click();}
+  if(action==='assistant'&&typeof window.__pamOpenAssistantAfterLanguage==='function'){window.__pamOpenAssistantAfterLanguage();}
+ }
+ confirm.addEventListener('click',closeGate);
+ gate.addEventListener('click',e=>{if(e.target===gate)closeGate();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.getAttribute('aria-hidden')==='false'){gate.setAttribute('aria-hidden','true');pending=null;}});
+ if(search){
+  search.addEventListener('focus',function firstFocus(){search.removeEventListener('focus',firstFocus);openGate('search-input');});
+  search.addEventListener('click',function(){if(gate.getAttribute('aria-hidden')==='true')openGate('search-input');});
+ }
+ if(searchButton){
+  searchButton.addEventListener('click',function(e){
+   if(gate.getAttribute('aria-hidden')==='false')return;
+   if(!search?.dataset.preferredLanguage){e.preventDefault();openGate('search-button');}
+   else {openGate('search-button');}
+  },true);
+ }
+ const originalToggle=window.pamToggleAI;
+ window.__pamOpenAssistantAfterLanguage=function(){
+  if(typeof originalToggle==='function')originalToggle();
+  else if(assistantPanel)assistantPanel.style.display='block';
+ };
+ window.pamToggleAI=function(){
+  const isOpen=assistantPanel&&getComputedStyle(assistantPanel).display!=='none';
+  if(isOpen){if(typeof originalToggle==='function')originalToggle();else assistantPanel.style.display='none';return;}
+  openGate('assistant');
+ };
+ if(assistantButton)assistantButton.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.pamToggleAI();},true);
+ apply(saved());
+})();
+</script>
+<!-- END PAM SHARED LANGUAGE PREFERENCE GATE -->
+
 </body>
 </html>
