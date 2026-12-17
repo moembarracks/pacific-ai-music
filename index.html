@@ -293,6 +293,10 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 .pam-search-result strong{display:block;color:#6ee2ff;font-size:14px}
 .pam-search-result small{display:block;margin-top:3px;color:#a9bfd2;font-size:12px}
 #pam-global-search-status{margin:7px 2px 0;color:#a9bfd2;font-size:12px}
+#pam-page-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pam-page-shortcut{border:1px solid #32617d;border-radius:20px;padding:6px 11px;background:#0a1c30;color:#ccefff;font-size:11px;font-weight:700;cursor:pointer}
+.pam-page-shortcut:hover,.pam-page-shortcut:focus{background:#164665;border-color:#58dfff;outline:none}
+@media(max-width:600px){#pam-page-shortcuts{gap:6px}.pam-page-shortcut{padding:7px 10px;font-size:11px}}
 @media(max-width:600px){#pam-global-page-finder{padding:12px 15px}.pam-search-row{gap:6px}#pam-global-search-button{min-width:76px;padding:9px 12px}}
 </style>
 <section id="pam-global-page-finder" aria-label="Search Pacific AI Music pages">
@@ -301,6 +305,16 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <div class="pam-search-row">
    <input id="pam-global-search-input" type="search" placeholder="Search e.g. artist registration, licensing, royalties..." autocomplete="off" aria-controls="pam-global-search-results">
    <button id="pam-global-search-button" type="button">SEARCH</button>
+  </div>
+  <div id="pam-page-shortcuts" aria-label="Popular PAM destinations">
+   <button class="pam-page-shortcut" type="button" data-pam-query="Artist Registration">Artist Registration</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Music Submission">Submit Music</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Music Licensing">Licensing</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Creator Dashboard">Creator Dashboard</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Copyright Protection">Copyright Protection</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Deceased Artist">Deceased Artist</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Three-Step Verification">Verification</button>
+   <button class="pam-page-shortcut" type="button" data-pam-query="Creative Lab">Creative Lab</button>
   </div>
   <div id="pam-global-search-results" role="listbox" aria-label="Matching PAM pages"></div>
   <p id="pam-global-search-status" aria-live="polite">Type a topic to find the matching page or feature inside PAM.</p>
@@ -400,6 +414,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  button.addEventListener('click',runSearch);
  input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runSearch();}if(event.key==='Escape'){results.style.display='none';}});
  input.addEventListener('input',()=>{if(input.value.trim().length>=2)runSearch();else{results.style.display='none';status.textContent='Type a topic to find the matching page or feature inside PAM.';}});
+ document.getElementById('pam-page-shortcuts')?.addEventListener('click',event=>{const shortcut=event.target.closest('[data-pam-query]');if(!shortcut)return;input.value=shortcut.dataset.pamQuery||'';runSearch();input.focus();});
  document.addEventListener('keydown',event=>{
   if(event.key==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')){event.preventDefault();input.focus();}
  });
