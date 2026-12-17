@@ -332,6 +332,31 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
     entries.push({id:section.id,title:sectionTitle,section:sectionTitle,text:(section.innerText+' '+section.id).toLowerCase()});
    }
   });
+  // Index every application form as its own searchable destination.
+  const formNames={
+   'artistRegistrationForm':'Artist Registration & Licence Application',
+   'musicSubmissionForm':'Music Submission Application',
+   'pam-audio-form':'Audio Upload Application',
+   'pam-cpc-form':'Copyright Protection Registration Form',
+   'pam13-form':'Rights & Ownership Declaration Form',
+   'pam14-rights-form':'Copyright & Rights Review Application',
+   'pam14-legacy-form':'Deceased Artist / Estate Representative Application',
+   'pam14-culture-form':'Cultural Rights & Custodian Approval Form',
+   'pam14-complaint-form':'Copyright Complaint & Takedown Request Form',
+   'pam15-licence-form':'Music Licensing Request Application',
+   'pam22-registration-form':'Creator Registration Application',
+   'pam24-form':'Creator Identity & Three-Step Verification Form',
+   'pam25-rights-form':'Creator Rights & Ownership Confirmation Form',
+   'pam-dispute-form':'Creator Dispute Resolution Form'
+  };
+  document.querySelectorAll('main form[id]').forEach(form=>{
+   const id=form.id;
+   const title=formNames[id]||form.querySelector('h1,h2,h3,h4')?.textContent?.trim()||id.replace(/[-_]/g,' ');
+   const parent=form.closest('section,article');
+   const sectionTitle=parent?.querySelector('h1,h2,h3')?.textContent?.trim()||parent?.id?.replace(/[-_]/g,' ')||'PAM Applications';
+   const fields=Array.from(form.querySelectorAll('label,input,select,textarea')).map(el=>el.textContent||el.getAttribute('aria-label')||el.placeholder||el.name||'').join(' ');
+   entries.push({id,title,section:sectionTitle,text:(title+' '+id+' '+sectionTitle+' '+fields+' '+form.innerText).toLowerCase()});
+  });
   return entries;
  }
  let index=buildIndex();
