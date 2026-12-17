@@ -7590,6 +7590,93 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- PAM UPGRADE 28.0 END -->
 
+
+<!-- PAM UPGRADE 29.0 START: PLATFORM QUALITY & LAUNCH READINESS -->
+<section id="pam29" style="background:#071426;color:#fff;padding:38px 18px;font-family:Arial,sans-serif;">
+ <div style="max-width:1080px;margin:auto;">
+  <div style="border:1px solid #287b99;border-radius:20px;padding:clamp(22px,4vw,38px);background:radial-gradient(circle at 88% 8%,rgba(82,224,242,.16),transparent 30%),linear-gradient(125deg,#103653,#071426 72%);">
+   <div style="font-size:12px;letter-spacing:2px;color:#f5c542;font-weight:800;">PACIFIC AI MUSIC • QUALITY FIRST</div>
+   <h2 style="font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:12px 0;color:#fff;">Platform Quality &amp; Launch Readiness</h2>
+   <p style="color:#d0e5f2;line-height:1.75;max-width:760px;margin:0;">A careful pre-launch review centre for checking the visible platform structure, identifying common page issues and tracking the work that must be completed before PAM accepts real creator applications, payments or licensing transactions.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:20px 0;">
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:18px;"><div style="font-size:23px;">🔎</div><h3 style="color:#52e0f2;margin:8px 0;">Page diagnostics</h3><p style="color:#c8d9e7;line-height:1.6;margin:0;font-size:14px;">Check key sections, page metadata and duplicate HTML IDs in the page currently loaded.</p></div>
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:18px;"><div style="font-size:23px;">🛡️</div><h3 style="color:#52e0f2;margin:8px 0;">Creator protection</h3><p style="color:#c8d9e7;line-height:1.6;margin:0;font-size:14px;">Keep ownership, consent, identity verification and rights review as launch requirements.</p></div>
+   <div style="background:#102943;border:1px solid #24516d;border-radius:14px;padding:18px;"><div style="font-size:23px;">📱</div><h3 style="color:#52e0f2;margin:8px 0;">Device readiness</h3><p style="color:#c8d9e7;line-height:1.6;margin:0;font-size:14px;">Review mobile and desktop layouts, readable controls, navigation and accessibility.</p></div>
+  </div>
+  <div style="background:#0b2035;border:1px solid #287b99;border-radius:16px;padding:20px;">
+   <h3 style="margin:0 0 8px;color:#fff;">Run page checks</h3>
+   <p style="color:#a9c4d8;font-size:13px;line-height:1.6;margin:0 0 14px;">These checks inspect the page in this browser only. They are not a penetration test, legal audit, payment test or confirmation that a backend is operational.</p>
+   <button type="button" id="pam29Run" style="background:#52e0f2;color:#071426;border:0;border-radius:10px;padding:13px 19px;font-weight:800;cursor:pointer;width:100%;max-width:260px;">Run page checks</button>
+   <div id="pam29Status" role="status" aria-live="polite" style="color:#f5c542;font-weight:700;margin:14px 0 8px;">Not run yet — select “Run page checks”.</div>
+   <ul id="pam29Results" style="padding-left:20px;color:#d0e5f2;line-height:1.8;margin:0;"></ul>
+  </div>
+  <div style="margin-top:18px;background:#102943;border-left:3px solid #f5c542;border-radius:12px;padding:18px;">
+   <h3 style="margin:0 0 10px;color:#f5c542;">Human sign-off still required before public launch</h3>
+   <ul style="padding-left:20px;color:#d0e5f2;line-height:1.8;margin:0;">
+    <li>Connect and test secure server-side accounts, creator verification and database storage.</li>
+    <li>Complete independent security review, access-control testing and backup/restore testing.</li>
+    <li>Verify payment provider, payout reconciliation, refunds, licensing records and financial reporting.</li>
+    <li>Review privacy, terms, copyright procedures and consent wording with appropriate professionals.</li>
+    <li>Test real devices, browsers, assistive technology and all user journeys before launch.</li>
+   </ul>
+  </div>
+  <p style="font-size:12px;color:#91aabe;line-height:1.65;text-align:center;margin:18px 0 0;">STATUS: READINESS TOOL ONLY. A successful browser check does not certify PAM as secure or production-ready. No creator data, payments or files are transmitted by this panel.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('pam29');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const run=root.querySelector('#pam29Run');
+ const status=root.querySelector('#pam29Status');
+ const list=root.querySelector('#pam29Results');
+ if(!run||!status||!list)return;
+ function add(label,ok,detail){
+  const li=document.createElement('li');
+  li.textContent=(ok?'PASS — ':'CHECK — ')+label+(detail?' · '+detail:'');
+  li.style.color=ok?'#8ee6b5':'#ffd27a';
+  list.appendChild(li);
+ }
+ run.addEventListener('click',function(){
+  list.textContent='';
+  const required=[
+   ['Creator Discovery Hub','pam26'],
+   ['Copyright Dispute Resolution Centre','pam-copyright-disputes'],
+   ['Pacific Music Charts','pam28'],
+   ['Consolidated application form','pam-guided-application']
+  ];
+  let passed=0,total=0;
+  required.forEach(function(item){
+   total++;
+   const ok=!!document.getElementById(item[1]);
+   if(ok)passed++;
+   add(item[0],ok,ok?'section found':'section not found');
+  });
+  total++;
+  const viewport=document.querySelector('meta[name="viewport"]');
+  const viewportOK=!!viewport&&/width\s*=\s*device-width/i.test(viewport.content||'');
+  if(viewportOK)passed++;
+  add('Mobile viewport metadata',viewportOK,viewportOK?'device-width configured':'review viewport meta tag');
+  total++;
+  const titleOK=!!document.title&&document.title.trim().length>0;
+  if(titleOK)passed++;
+  add('Page title',titleOK,titleOK?'title is present':'add a descriptive page title');
+  const counts={};
+  document.querySelectorAll('[id]').forEach(function(el){counts[el.id]=(counts[el.id]||0)+1;});
+  const duplicates=Object.keys(counts).filter(function(id){return counts[id]>1;});
+  total++;
+  const uniqueOK=duplicates.length===0;
+  if(uniqueOK)passed++;
+  add('Unique HTML IDs',uniqueOK,uniqueOK?'no duplicate IDs found':'duplicate IDs: '+duplicates.slice(0,8).join(', ')+(duplicates.length>8?'…':''));
+  status.textContent=passed+' of '+total+' browser checks passed. Review every CHECK item; this is not a security certification.';
+  status.style.color=passed===total?'#8ee6b5':'#f5c542';
+ });
+})();
+</script>
+<!-- PAM UPGRADE 29.0 END -->
+
 <script id="pam-application-consolidation-v2">
 (function(){
  var legacy=['artist-registration','music-submission','pam-audio-upload','pam-copyright-centre','pam13-registration','pam14-rights','pam15-licensing-centre','pam-creator-registration','pam24-verification','pam25','pam-copyright-disputes'];
