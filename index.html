@@ -521,15 +521,37 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 
     <form id="artistRegistrationForm">
 
-      <label for="artistName">Full Name</label>
-      <input id="artistName" name="artistName"
-        type="text" placeholder="Enter your full name"
-        required style="width:100%;padding:12px;margin:8px 0 18px;">
+      <label for="artistSurname">Surname</label>
+      <input id="artistSurname" name="surname" type="text"
+        autocomplete="family-name" placeholder="Enter your surname"
+        required maxlength="100" style="width:100%;padding:12px;margin:8px 0 18px;">
+
+      <label for="artistGivenName">Given Name</label>
+      <input id="artistGivenName" name="givenName" type="text"
+        autocomplete="given-name" placeholder="Enter your given name"
+        required maxlength="100" style="width:100%;padding:12px;margin:8px 0 18px;">
 
       <label for="stageName">Artist / Stage Name</label>
-      <input id="stageName" name="stageName"
-        type="text" placeholder="Your artist name"
-        required style="width:100%;padding:12px;margin:8px 0 18px;">
+      <input id="stageName" name="stageName" type="text"
+        autocomplete="nickname" placeholder="Your public artist or stage name"
+        required maxlength="100" style="width:100%;padding:12px;margin:8px 0 18px;">
+
+      <label for="artistBased">Currently Based</label>
+      <input id="artistBased" name="currentlyBased" type="text"
+        autocomplete="address-level2" placeholder="City / Province / Country"
+        required maxlength="150" style="width:100%;padding:12px;margin:8px 0 18px;">
+
+      <label for="artistVerificationType">Identity Verification Type</label>
+      <select id="artistVerificationType" name="verificationType" required
+        style="width:100%;padding:12px;margin:8px 0 8px;">
+        <option value="">Select one verification document</option>
+        <option value="passport">Passport</option>
+        <option value="drivers-license">Driver's Licence</option>
+        <option value="nid">National Identity Card (NID)</option>
+      </select>
+      <p style="color:#a9c5d9;font-size:13px;margin:0 0 18px;line-height:1.6;">
+        Select the document type you can provide for identity checking. Do not enter an ID number or upload a photograph of your identity document on this preview page. PAM will request documents only through an approved secure verification process.
+      </p>
 
       <label for="artistEmail">Email Address</label>
       <input id="artistEmail" name="artistEmail"
@@ -564,10 +586,18 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
         central to the PAM platform.
       </p>
 
+      <div style="margin:18px 0;padding:16px;border:1px solid #b78c35;border-radius:12px;background:linear-gradient(135deg,#182b42,#302715);">
+        <h4 style="margin:0 0 8px;color:#f2c14e;">PAM Artist Licence / Registration Certificate</h4>
+        <p style="margin:0;color:#e2edf7;font-size:14px;line-height:1.65;">
+          After an application is submitted through the secure PAM system, PAM will review the artist's identity, application details and required rights declarations. If approved, PAM may issue a unique PAM Artist Registration and Verification Certificate (PAM Artist Licence). It is a PAM platform credential, not a government-issued licence, and it does not transfer ownership of the artist's music.
+        </p>
+        <p style="margin:10px 0 0;color:#ffd982;font-size:13px;line-height:1.6;">
+          Issuance is subject to successful verification and authorised PAM approval. It will not be issued automatically just because a form is filled in.
+        </p>
+      </div>
+
       <p style="color:#bdcde0;font-size:13px;">
-        Registration is currently a design preview.
-        Secure account creation and submission will
-        become available after backend development.
+        Registration is currently a design preview. Secure identity checks, application submission, approval records and certificate issuance require PAM's production backend and authorised review process.
       </p>
 
       <button type="button" disabled
