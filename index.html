@@ -8279,7 +8279,7 @@ Prototype notice: This form creates a local registration preview only. It does n
  gate.dataset.ready='1';
  const key='pamPreferredLanguage';
  const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'Français',es:'Español',pt:'Português',zh:'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',de:'Deutsch',it:'Italiano',nl:'Nederlands',ru:'Русский',th:'ไทย',tl:'Filipino',vi:'Tiếng Việt',sw:'Kiswahili'};
- let pending=null;
+ let pending=null, resumeSearchClick=false;
  function saved(){try{return localStorage.getItem(key)||'en';}catch(e){return 'en';}}
  function apply(code){
   try{localStorage.setItem(key,code);}catch(e){}
@@ -8300,7 +8300,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   gate.setAttribute('aria-hidden','true');
   const action=pending;pending=null;apply(choice.value);
   if(action==='search-input'&&search){search.focus();}
-  if(action==='search-button'&&searchButton){searchButton.click();}
+  if(action==='search-button'&&searchButton){resumeSearchClick=true;searchButton.click();}
   if(action==='assistant'&&typeof window.__pamOpenAssistantAfterLanguage==='function'){window.__pamOpenAssistantAfterLanguage();}
  }
  confirm.addEventListener('click',closeGate);
@@ -8312,9 +8312,9 @@ Prototype notice: This form creates a local registration preview only. It does n
  }
  if(searchButton){
   searchButton.addEventListener('click',function(e){
+   if(resumeSearchClick){resumeSearchClick=false;return;}
    if(gate.getAttribute('aria-hidden')==='false')return;
-   if(!search?.dataset.preferredLanguage){e.preventDefault();openGate('search-button');}
-   else {openGate('search-button');}
+   e.preventDefault();openGate('search-button');
   },true);
  }
  const originalToggle=window.pamToggleAI;
