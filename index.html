@@ -258,6 +258,66 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 </style>
 <!-- PAM PROFESSIONAL FORM IDENTITY SYSTEM 1.0 END -->
 
+
+<!-- PAM CREATOR DASHBOARD CLARITY & ACCESSIBILITY UPGRADE -->
+<style id="pam-creator-dashboard-clarity-upgrade">
+/* Stronger visual hierarchy, clearer controls and comfortable touch targets. */
+#pam-creator-dashboard{scroll-margin-top:18px}
+#pam-creator-dashboard .pam-visual-thumbnail{border:1px solid #55dff8;box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 0 3px rgba(65,207,245,.08)}
+#pam-creator-dashboard .pc-kicker{display:inline-block;margin:0 auto 8px;padding:7px 12px;border:1px solid #287b99;border-radius:30px;background:#09263d}
+#pam-creator-dashboard .pc-intro{font-size:clamp(14px,2vw,17px);max-width:760px}
+#pam-creator-dashboard .pc-notice{border:2px solid #d6a943;background:linear-gradient(110deg,#332b19,#142b40);color:#f4e6c5;padding:17px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#pam-creator-dashboard .pc-notice>span{font-size:22px;line-height:1.2}
+#pam-creator-dashboard .pc-notice strong{display:inline-block;color:#ffe08b;font-size:14px;letter-spacing:.2px;margin-bottom:3px}
+#pam-creator-dashboard .pc-toolbar{padding:15px;border:1px solid #315a77;border-radius:14px;background:#081b2e}
+#pam-creator-dashboard .pc-tabs{gap:9px}
+#pam-creator-dashboard .pc-tab{min-height:46px;padding:11px 16px;border-width:1.5px;font-size:14px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#pam-creator-dashboard .pc-tab[aria-pressed=true]{background:linear-gradient(110deg,#087da8,#15527b);border:2px solid #68e5ff;box-shadow:0 0 0 3px rgba(76,218,255,.13);color:#fff}
+#pam-creator-dashboard .pc-tab:focus-visible,#pam-creator-dashboard a:focus-visible,#pam-creator-dashboard input:focus-visible,#pam-creator-dashboard select:focus-visible{outline:3px solid #ffe08b;outline-offset:3px}
+#pam-creator-dashboard .pc-grid{gap:15px}
+#pam-creator-dashboard .pc-card{min-height:132px;padding:19px;border-width:1.5px;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+#pam-creator-dashboard .pc-card:nth-child(1){border-top:4px solid #4bdcf5}
+#pam-creator-dashboard .pc-card:nth-child(2){border-top:4px solid #b99aff}
+#pam-creator-dashboard .pc-card:nth-child(3){border-top:4px solid #f0c76c}
+#pam-creator-dashboard .pc-card:nth-child(4){border-top:4px solid #69dfad}
+#pam-creator-dashboard .pc-card small{font-size:13px;font-weight:700;color:#d2e9f7;line-height:1.45}
+#pam-creator-dashboard .pc-value{font-size:clamp(23px,3vw,29px);line-height:1.2}
+#pam-creator-dashboard .pc-caption{font-size:12px}
+#pam-creator-dashboard .pc-panel{border-width:1.5px;box-shadow:0 8px 22px rgba(0,0,0,.15)}
+#pam-creator-dashboard .pc-panel h3{font-size:19px;line-height:1.3;border-bottom:1px solid #31516a;padding-bottom:10px;margin-bottom:11px}
+#pam-creator-dashboard .pc-muted{font-size:14px}
+#pam-creator-dashboard .pc-empty{background:#081a2c;border:1px dashed #6b91aa;font-size:14px}
+#pam-creator-dashboard .pc-linklist a{min-height:48px;align-items:center;border-width:1.5px;font-size:14px;padding:13px 15px}
+#pam-creator-dashboard .pc-linklist a span{color:#75e5ff;font-size:18px;font-weight:800}
+#pam-creator-dashboard .pc-period{min-height:46px;font-size:14px;cursor:pointer}
+#pam-creator-dashboard .pc-calc input{min-height:48px;font-size:16px}
+#pam-creator-dashboard .pc-result{padding:16px;border-color:#426b88}
+#pam-creator-dashboard .pc-result strong{font-size:clamp(20px,3vw,25px)}
+#pam-creator-dashboard .pc-bottom{border-left-width:5px;font-size:14px}
+@media(max-width:760px){
+ #pam-creator-dashboard .pc-toolbar{align-items:stretch}
+ #pam-creator-dashboard .pc-tabs{display:grid;grid-template-columns:1fr;gap:8px}
+ #pam-creator-dashboard .pc-tab{width:100%;text-align:left;min-height:48px}
+ #pam-creator-dashboard .pc-toolbar>label{display:grid;gap:6px}
+ #pam-creator-dashboard .pc-period{width:100%}
+ #pam-creator-dashboard .pc-card{min-height:122px}
+}
+@media(max-width:430px){
+ #pam-creator-dashboard{padding-left:13px;padding-right:13px}
+ #pam-creator-dashboard .pc-grid{gap:9px}
+ #pam-creator-dashboard .pc-card{padding:13px;min-height:125px}
+ #pam-creator-dashboard .pc-card small{font-size:12px}
+ #pam-creator-dashboard .pc-caption{font-size:11px}
+ #pam-creator-dashboard .pc-panel{padding:15px}
+ #pam-creator-dashboard .pc-panel h3{font-size:17px}
+ #pam-creator-dashboard .pc-calc-result{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #pam-creator-dashboard .pc-tab{transition:none}
+}
+</style>
+<!-- END PAM CREATOR DASHBOARD CLARITY & ACCESSIBILITY UPGRADE -->
+
 </head>
 
 <body>
