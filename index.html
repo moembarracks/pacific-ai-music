@@ -6648,8 +6648,8 @@ card.hidden=!card.dataset.search.includes(q);
    <input id="pam-ai-creator" type="text" maxlength="100" autocomplete="name" style="box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #66839b;background:#071426;color:#fff;">
    <label for="pam-ai-song" style="display:block;margin:12px 0 6px;">Song title</label>
    <input id="pam-ai-song" type="text" maxlength="120" style="box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #66839b;background:#071426;color:#fff;">
-   <label for="pam-ai-tools" style="display:block;margin:12px 0 6px;">AI tools used (write “None” if none)</label>
-   <input id="pam-ai-tools" type="text" maxlength="250" placeholder="e.g. Suno, FL Studio" style="box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #66839b;background:#071426;color:#fff;">
+   <label for="pam-ai-declaration-tools" style="display:block;margin:12px 0 6px;">AI tools used (write “None” if none)</label>
+   <input id="pam-ai-declaration-tools" type="text" maxlength="250" placeholder="e.g. Suno, FL Studio" style="box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #66839b;background:#071426;color:#fff;">
    <div style="display:grid;gap:10px;margin:18px 0;">
     <label style="display:flex;gap:10px;align-items:flex-start;"><input class="pam-ai-declare" type="checkbox" style="margin-top:4px;"> I confirm my lyrics are original or properly authorised.</label>
     <label style="display:flex;gap:10px;align-items:flex-start;"><input class="pam-ai-declare" type="checkbox" style="margin-top:4px;"> I confirm my prompts and musical direction are my own work.</label>
@@ -6674,7 +6674,7 @@ card.hidden=!card.dataset.search.includes(q);
  button.addEventListener('click',function(){
   const creator=root.querySelector('#pam-ai-creator').value.trim();
   const song=root.querySelector('#pam-ai-song').value.trim();
-  const tools=root.querySelector('#pam-ai-tools').value.trim();
+  const tools=root.querySelector('#pam-ai-declaration-tools').value.trim();
   const checks=Array.from(root.querySelectorAll('.pam-ai-declare'));
   if(!creator||!song||!tools){status.textContent='Please enter the creator name, song title and AI tools used (or None).';return;}
   if(!checks.every(input=>input.checked)){status.textContent='Please read and tick every declaration before continuing. Your preview has not been prepared.';return;}
