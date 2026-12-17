@@ -7272,6 +7272,72 @@ Prototype notice: This form creates a local registration preview only. It does n
 })();
 </script>
 <!-- PAM WORLD LOCATION PICKER END -->
+
+<!-- PAM UPGRADE 28.0 START: PACIFIC MUSIC CHARTS -->
+<section id="pam28" style="background:#071426;color:#fff;padding:42px 18px;font-family:Arial,sans-serif;">
+ <div style="max-width:1100px;margin:auto;">
+  <div style="border:1px solid #8b7135;border-radius:20px;padding:clamp(24px,5vw,42px);background:radial-gradient(circle at 85% 10%,rgba(245,197,66,.2),transparent 30%),linear-gradient(120deg,#123957,#071426);text-align:center;">
+   <div style="font-size:12px;letter-spacing:3px;color:#f5c542;font-weight:bold;">PACIFIC AI MUSIC • CELEBRATING ORIGINALITY</div>
+   <div style="font-size:54px;margin:12px 0;">🏆🎶</div>
+   <h2 style="font-size:clamp(30px,5vw,44px);margin:0;color:#fff;">Pacific Music Charts</h2>
+   <p style="max-width:700px;margin:12px auto 0;color:#c8e0ee;line-height:1.7;">A future home for recognising outstanding songs, creators and listener engagement across PNG, the Pacific and the world.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:22px 0;">
+   <div style="background:#102943;border:1px solid #247e9a;border-radius:14px;padding:18px;"><div style="font-size:30px;">🎧</div><h3 style="color:#52e0f2;margin:7px 0;">Song of the Month</h3><p style="color:#bfd3e2;margin:0;line-height:1.6;">Celebrate original releases that connect with listeners.</p></div>
+   <div style="background:#102943;border:1px solid #247e9a;border-radius:14px;padding:18px;"><div style="font-size:30px;">🌟</div><h3 style="color:#52e0f2;margin:7px 0;">Creator of the Month</h3><p style="color:#bfd3e2;margin:0;line-height:1.6;">Recognise creators for creativity and meaningful participation.</p></div>
+   <div style="background:#102943;border:1px solid #247e9a;border-radius:14px;padding:18px;"><div style="font-size:30px;">🌱</div><h3 style="color:#52e0f2;margin:7px 0;">Rising Pacific Talent</h3><p style="color:#bfd3e2;margin:0;line-height:1.6;">Give emerging voices an opportunity to be discovered.</p></div>
+  </div>
+  <div style="background:#0d2238;border:1px solid #27627e;border-radius:16px;padding:20px;">
+   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+    <div><div style="font-size:12px;letter-spacing:2px;color:#f5c542;font-weight:bold;">CHART EXPLORER</div><h3 style="margin:5px 0;color:#fff;">Explore chart categories</h3></div>
+    <span style="font-size:11px;color:#ffdf91;border:1px solid #806a31;border-radius:20px;padding:7px 10px;">PRE-LAUNCH PREVIEW</span>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:15px;">
+    <label style="color:#a9c9dc;font-size:12px;">CHART CATEGORY
+     <select id="pam28Category" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border-radius:9px;background:#102d46;color:#fff;border:1px solid #287e9a;">
+      <option value="songs">Top Songs</option><option value="artists">Top Creators</option><option value="rising">Rising Talent</option><option value="listeners">Listener Recognition</option>
+     </select>
+    </label>
+    <label style="color:#a9c9dc;font-size:12px;">CHART PERIOD
+     <select id="pam28Period" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border-radius:9px;background:#102d46;color:#fff;border:1px solid #287e9a;">
+      <option value="month">Monthly</option><option value="all">All-time</option>
+     </select>
+    </label>
+   </div>
+   <div id="pam28Panel" aria-live="polite" style="margin-top:18px;background:#071a2c;border:1px dashed #39718b;border-radius:12px;padding:25px;text-align:center;">
+    <div style="font-size:42px;">📊</div><h4 id="pam28Heading" style="color:#52e0f2;font-size:20px;margin:8px 0;">Top Songs • Monthly</h4>
+    <p id="pam28Message" style="color:#c0d5e4;line-height:1.7;margin:0;">Official rankings will appear here after PAM launches its verified chart data system.</p>
+    <p style="font-size:12px;color:#f5c542;margin:12px 0 0;">No rankings or statistics are being claimed in this preview.</p>
+   </div>
+  </div>
+  <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+   <div style="padding:20px;background:#102943;border-radius:14px;border-left:3px solid #52e0f2;"><h3 style="color:#52e0f2;margin-top:0;">Fair chart principles</h3><ul style="padding-left:19px;color:#c8d9e7;line-height:1.8;margin-bottom:0;"><li>Use verified and legitimate engagement.</li><li>Detect suspicious or manipulated activity.</li><li>Apply consistent rules across countries.</li><li>Give creators a way to question errors.</li></ul></div>
+   <div style="padding:20px;background:#102943;border-radius:14px;border-left:3px solid #f5c542;"><h3 style="color:#f5c542;margin-top:0;">Creator respect</h3><ul style="padding-left:19px;color:#c8d9e7;line-height:1.8;margin-bottom:0;"><li>Respect creator ownership and credits.</li><li>Disclose AI assistance where required.</li><li>Do not favour creators by nationality.</li><li>Publish eligibility and ranking rules.</li></ul></div>
+  </div>
+  <p style="font-size:12px;color:#91aabe;line-height:1.65;text-align:center;margin:20px 0 0;">DEVELOPMENT PREVIEW: This is an interface concept only. No live plays, votes, rankings, awards or listener data are connected. Chart eligibility, weighting, fraud controls and award rules require formal approval before launch.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('pam28');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const category=root.querySelector('#pam28Category'),period=root.querySelector('#pam28Period');
+ const heading=root.querySelector('#pam28Heading'),message=root.querySelector('#pam28Message');
+ if(!category||!period||!heading||!message)return;
+ const names={songs:'Top Songs',artists:'Top Creators',rising:'Rising Talent',listeners:'Listener Recognition'};
+ function update(){
+  const label=names[category.value]+' • '+(period.value==='month'?'Monthly':'All-time');
+  heading.textContent=label;
+  message.textContent='The '+label.toLowerCase()+' will be displayed when PAM connects verified platform activity and publishes its approved chart rules.';
+ }
+ category.addEventListener('change',update);
+ period.addEventListener('change',update);
+ update();
+})();
+</script>
+<!-- PAM UPGRADE 28.0 END -->
+
 </body>
 </html>
 
