@@ -318,7 +318,8 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  function words(value){return String(value||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w&&!stopWords.has(w));}
  function buildIndex(){
   const entries=[];
-  document.querySelectorAll('main section[id],main article[id],main [data-search-page]').forEach(section=>{
+  document.querySelectorAll('section[id],article[id],[data-search-page]').forEach(section=>{
+   if(section.closest('#pam-global-page-finder'))return;
    const sectionTitle=section.querySelector('h1,h2,h3')?.textContent?.trim()||section.getAttribute('aria-label')||section.id.replace(/[-_]/g,' ');
    const headings=section.querySelectorAll('h2,h3,h4,h5');
    if(headings.length){
@@ -349,7 +350,8 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
    'pam25-rights-form':'Creator Rights & Ownership Confirmation Form',
    'pam-dispute-form':'Creator Dispute Resolution Form'
   };
-  document.querySelectorAll('main form[id]').forEach(form=>{
+  document.querySelectorAll('form[id]').forEach(form=>{
+   if(form.closest('#pam-global-page-finder'))return;
    const id=form.id;
    const title=formNames[id]||form.querySelector('h1,h2,h3,h4')?.textContent?.trim()||id.replace(/[-_]/g,' ');
    const parent=form.closest('section,article');
