@@ -2186,143 +2186,139 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 <!-- END PAM UPGRADE 8.1 -->
 
 <!-- PAM UPGRADE 9.0: LICENSING & PAYMENTS CENTRE -->
+<style>
+#licensing-payments{background:linear-gradient(145deg,#061426,#102943);color:#f4f8ff;padding:58px 0}
+#licensing-payments .lic-wrap{background:#0b1c30;border:1px solid #294966;border-radius:20px;padding:clamp(14px,3vw,26px)}
+#licensing-payments h2{color:#fff;font-size:clamp(29px,5vw,44px);margin:12px 0}
+#licensing-payments h3{color:#fff}
+#licensing-payments p{color:#b8cadd}
+#licensing-payments .lic-kicker{color:#55dfff;font-size:11px;font-weight:800;letter-spacing:2px}
+#licensing-payments .lic-hero{background:radial-gradient(circle at 90% 10%,#ffd44733,transparent 35%),linear-gradient(120deg,#173d5b,#126b82,#172b4d);padding:clamp(20px,4vw,34px);border-radius:16px;margin:18px 0}
+#licensing-payments .lic-hero h3{font-size:clamp(22px,4vw,32px);margin:10px 0}
+#licensing-payments .lic-nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+#licensing-payments .lic-nav a{color:#eaf8ff;background:#163a56;border:1px solid #315d78;border-radius:9px;padding:9px 12px;text-decoration:none;font-size:12px}
+#licensing-payments .lic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:16px 0}
+#licensing-payments .lic-card{background:#122941;border:1px solid #294966;border-radius:13px;padding:16px}
+#licensing-payments .lic-card p,#licensing-payments li{font-size:13px;color:#b8cadd}
+#licensing-payments .lic-tag{display:inline-block;background:#183d4c;color:#75e6cf;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}
+#licensing-payments .lic-form{background:#10243a;border:1px solid #31516e;border-radius:15px;padding:17px;margin:16px 0}
+#licensing-payments .lic-form label{display:block;color:#d8e8f5;font-size:12px;font-weight:700;margin:12px 0 6px}
+#licensing-payments input,#licensing-payments select,#licensing-payments textarea{width:100%;box-sizing:border-box;background:#071a2d;color:#fff;border:1px solid #42617e;border-radius:9px;padding:12px;font:inherit;font-size:14px}
+#licensing-payments .lic-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#licensing-payments .lic-button{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(100deg,#087da8,#176b8b);border:1px solid #49c8e8;color:white;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:14px}
+#licensing-payments .lic-button.secondary{background:#18334d;border-color:#42617e}
+#licensing-payments .lic-note{background:#102d46;border-left:4px solid #55dfff;border-radius:9px;padding:15px;color:#d5e8f7;font-size:13px;margin:18px 0}
+#licensing-payments .lic-preview{background:#071827;border:1px dashed #4a7895;border-radius:12px;padding:15px;margin-top:15px;white-space:pre-wrap;color:#d8e8f5;font-size:13px;min-height:40px}
+#licensing-payments .lic-split{display:grid;grid-template-columns:85fr 15fr;gap:4px;height:13px;border-radius:20px;overflow:hidden;background:#1d3d55;margin:14px 0}
+#licensing-payments .lic-split span:first-child{background:#28b9a0}
+#licensing-payments .lic-split span:last-child{background:#e1b94b}
+@media(max-width:600px){#licensing-payments .lic-two{grid-template-columns:1fr}}
+</style>
 <section class="section statement" id="licensing-payments">
 <div class="pam-visual-thumbnail" id="pam-visual-14"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22420%22%20viewBox%3D%220%200%20960%20420%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23122b55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23030b1c%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22r%22%3E%3Cstop%20stop-color%3D%22%23ffd447%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffd447%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22960%22%20height%3D%22420%22%20rx%3D%2228%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22740%22%20cy%3D%22160%22%20r%3D%22290%22%20fill%3D%22url(%23r)%22%2F%3E%3Cpath%20d%3D%22M0%20330%20Q180%20240%20360%20330%20T720%20330%20T1080%20330%20V450%20H0Z%22%20fill%3D%22%23ffd447%22%20opacity%3D%22.13%22%2F%3E%3Cpath%20d%3D%22M0%20365%20Q180%20300%20360%20365%20T720%20365%20T1080%20365%22%20fill%3D%22none%22%20stroke%3D%22%23ffd447%22%20stroke-width%3D%225%22%20opacity%3D%22.6%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffd447%22%20opacity%3D%22.55%22%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22205%22%20r%3D%22120%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%22205%22%20r%3D%22155%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M600%20205h320M760%2045v320%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2272%22%20y%3D%22105%22%20fill%3D%22%23ffd447%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20letter-spacing%3D%227%22%3EPACIFIC%20AI%20MUSIC%3C%2Ftext%3E%3Ctext%20x%3D%2272%22%20y%3D%22180%22%20fill%3D%22%23fff%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2252%22%20font-weight%3D%22700%22%3ERoyalty%20Reports%3C%2Ftext%3E%3Ctext%20x%3D%2272%22%20y%3D%22235%22%20fill%3D%22%23ccefff%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%3EBuilt%20in%20Papua%20New%20Guinea%20%E2%80%A2%20Open%20to%20the%20Pacific%3C%2Ftext%3E%3Ctext%20x%3D%22760%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-size%3D%22150%22%3E%F0%9F%93%88%3C%2Ftext%3E%3Crect%20x%3D%2272%22%20y%3D%22285%22%20width%3D%22250%22%20height%3D%227%22%20rx%3D%224%22%20fill%3D%22%23ffd447%22%2F%3E%3Ctext%20x%3D%2272%22%20y%3D%22350%22%20fill%3D%22%23fff%22%20opacity%3D%22.75%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%20letter-spacing%3D%224%22%3EMUSIC%20%E2%80%A2%20CULTURE%20%E2%80%A2%20INNOVATION%3C%2Ftext%3E%3Ccircle%20cx%3D%22900%22%20cy%3D%2254%22%20r%3D%2224%22%20fill%3D%22%23ffd447%22%2F%3E%3Ctext%20x%3D%22900%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20fill%3D%22%23061426%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2220%22%20font-weight%3D%22700%22%3E14%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Royalty Reports illustration" loading="lazy" decoding="async"></div>
-
-  <div class="container">
-    <span class="tag">PAM CREATOR ECONOMY</span>
-
-    <h2>Licensing & Payments Centre</h2>
-    <h3>Licensing & Payments Centre</h3>
-
-    <p>
-      Connect music creators, businesses, filmmakers and licensing
-      buyers through a transparent music rights marketplace.
-    </p>
-
-    <div class="card">
-      <h3>1. Licensing Marketplace</h3>
-      <p>Discover original music made available for licensing.</p>
-      <p>Browse by genre, artist, country and intended use.</p>
-      <button type="button" disabled>EXPLORE LICENSING — COMING SOON</button>
-    </div>
-
-    <div class="card">
-      <h3>2. Licensing Categories</h3>
-      <p>Potential licensing uses include:</p>
-      <ul>
-        <li>Film and documentaries</li>
-        <li>Advertising and commercial campaigns</li>
-        <li>Television and online videos</li>
-        <li>Games and digital media</li>
-        <li>Business and public events</li>
-        <li>Personal and independent projects</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>3. Creator Pricing</h3>
-      <p>Creators propose their own licensing prices and approve the final terms.</p>
-
-      <label>Proposed Licensing Price (PGK)</label>
-      <input type="number" min="0" step="0.01" placeholder="Enter proposed price">
-
-      <p>Final price and licensing conditions require creator approval.</p>
-    </div>
-
-    <div class="card">
-      <h3>4. Licensing Requests</h3>
-      <p>Buyers can request permission to use a creator's original work.</p>
-
-      <label>Song or Work Title</label>
-      <input type="text" placeholder="Enter work title">
-
-      <label>Intended Use</label>
-      <select>
-        <option value="">Select intended use</option>
-        <option>Film / Documentary</option>
-        <option>Advertising</option>
-        <option>Television / Online Video</option>
-        <option>Gaming</option>
-        <option>Business / Event</option>
-        <option>Other</option>
-      </select>
-
-      <label>Describe your licensing request</label>
-      <textarea rows="4" placeholder="Explain how you intend to use the work"></textarea>
-
-      <button type="button" disabled>SUBMIT REQUEST — COMING SOON</button>
-    </div>
-
-    <div class="card">
-      <h3>5. Rights & Permissions</h3>
-      <p>Every approved licence should clearly record:</p>
-      <ul>
-        <li>Permitted usage and purpose</li>
-        <li>Approved territory or countries</li>
-        <li>Licence duration and expiry</li>
-        <li>Platforms and distribution channels</li>
-        <li>Commercial or non-commercial use</li>
-        <li>Creator and rights-owner approval</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>6. Digital Licence Agreements</h3>
-      <p>Future digital agreements will record the approved terms, parties, payment and licence reference.</p>
-      <p>Agreement status: Coming Soon</p>
-    </div>
-
-    <div class="card">
-      <h3>7. Payment Interface</h3>
-      <p>Planned payment reporting currencies:</p>
-      <p>PGK — Papua New Guinea Kina</p>
-      <p>USD — United States Dollar</p>
-      <p>Payment processing requires approved payment providers and backend integration.</p>
-    </div>
-
-    <div class="card">
-      <h3>8. Transaction History</h3>
-      <p>Track licensing requests, approved purchases, payment references and transaction status.</p>
-      <p>Transaction records: Coming Soon</p>
-    </div>
-
-    <div class="card">
-      <h3>9. Royalty Statements</h3>
-      <p>Transparent reporting of eligible licensing revenue.</p>
-      <p>PAM Commission: 15%</p>
-      <p>Creator Rights-Owner Pool: 85%</p>
-      <p>Monthly minimum payout: K50</p>
-      <p>Actual statements require verified transactions and backend calculations.</p>
-    </div>
-
-    <div class="card">
-      <h3>10. Licensing Notifications</h3>
-      <p>Receive updates about new requests, creator approvals, agreements and payments.</p>
-      <p>Notifications: Coming Soon</p>
-    </div>
-
-    <div class="card">
-      <h3>Creator Rights Protection</h3>
-      <p>
-        PAM must not sell, license, transfer or grant permission to use
-        a creator's work without verified authority and the required
-        creator or rights-owner approval.
-      </p>
-      <p>Creators retain ownership unless a separate written agreement says otherwise.</p>
-    </div>
-
-    <p>
-      <strong>Development notice:</strong>
-      This is a front-end preview. Secure licensing transactions,
-      digital agreements, payment processing, royalty calculations
-      and creator payouts require backend development.
-    </p>
-
+<div class="container">
+<span class="lic-kicker">PAM CREATOR ECONOMY • RIGHTS FIRST</span>
+<h2>Licensing & Payments Centre</h2>
+<h3>Creator-approved music licensing with clear terms and transparent reporting.</h3>
+<p>Connect original music creators with filmmakers, businesses, broadcasters and other buyers — without taking ownership away from creators.</p>
+<div class="lic-wrap">
+  <div class="lic-hero">
+    <span class="lic-kicker">CREATOR RIGHTS PROTECTION</span>
+    <h3>Your music. Your rights. Your approval.</h3>
+    <p>No licence is valid through PAM unless authority is verified, the rights available for licensing are confirmed, and the required creator or rights-owner approval is recorded.</p>
+    <span class="lic-tag">Ownership stays with the creator unless separately agreed in writing</span>
   </div>
+  <nav class="lic-nav" aria-label="Licensing centre navigation">
+    <a href="#pam-licence-types">Licence types</a><a href="#pam-licence-request">Request a licence</a><a href="#pam-licence-protection">Rights checks</a><a href="#pam-licence-finance">Revenue model</a>
+  </nav>
+  <h3 class="market-heading" id="pam-licence-types">Licensing opportunities</h3>
+  <div class="lic-grid">
+    <article class="lic-card"><span class="lic-tag">AUDIOVISUAL</span><h3>Film & Documentary</h3><p>Music for films, documentaries, trailers and productions.</p></article>
+    <article class="lic-card"><span class="lic-tag">COMMERCIAL</span><h3>Advertising & Business</h3><p>Campaigns, branded content, business use and promotions.</p></article>
+    <article class="lic-card"><span class="lic-tag">DIGITAL</span><h3>Online Video & Games</h3><p>Digital platforms, games, apps and online media.</p></article>
+    <article class="lic-card"><span class="lic-tag">BROADCAST</span><h3>TV, Radio & Events</h3><p>Broadcast, public performance and event use, subject to the rights required.</p></article>
+  </div>
+  <h3 class="market-heading" id="pam-licence-request">Prepare a licensing request</h3>
+  <p>Complete this demonstration form to generate a request summary for review. It does not send an application or reserve any rights.</p>
+  <form class="lic-form" id="pam-licence-request-form">
+    <div class="lic-two">
+      <div><label for="pam-lic-work">Song or work title</label><input id="pam-lic-work" required maxlength="140" placeholder="Enter the exact work title"></div>
+      <div><label for="pam-lic-reference">Catalogue reference (if known)</label><input id="pam-lic-reference" maxlength="80" placeholder="Optional reference"></div>
+    </div>
+    <div class="lic-two">
+      <div><label for="pam-lic-buyer">Applicant / organisation</label><input id="pam-lic-buyer" required maxlength="140" placeholder="Your name or organisation"></div>
+      <div><label for="pam-lic-email">Contact email</label><input id="pam-lic-email" type="email" required maxlength="160" placeholder="name@example.com"></div>
+    </div>
+    <div class="lic-two">
+      <div><label for="pam-lic-use">Intended use</label><select id="pam-lic-use" required><option value="">Select use</option><option>Film / Documentary</option><option>Advertising / Commercial</option><option>TV / Radio / Broadcast</option><option>Online Video / Social Media</option><option>Game / App / Digital Product</option><option>Business / Public Event</option><option>Other — details below</option></select></div>
+      <div><label for="pam-lic-type">Licence arrangement requested</label><select id="pam-lic-type" required><option value="">Select arrangement</option><option>Non-exclusive</option><option>Exclusive — subject to rights-owner approval</option><option>Not sure — request guidance</option></select></div>
+    </div>
+    <div class="lic-two">
+      <div><label for="pam-lic-duration">Requested duration</label><select id="pam-lic-duration" required><option value="">Select duration</option><option>24 hours</option><option>7 days</option><option>30 days</option><option>3 months</option><option>6 months</option><option>12 months</option><option>Project / contract duration</option></select></div>
+      <div><label for="pam-lic-territory">Territory</label><input id="pam-lic-territory" required maxlength="180" placeholder="e.g. Papua New Guinea, worldwide"></div>
+    </div>
+    <label for="pam-lic-platforms">Platforms, channels or project details</label><input id="pam-lic-platforms" maxlength="220" placeholder="Where will the music be used or distributed?">
+    <label for="pam-lic-description">Describe the intended use and any important conditions</label><textarea id="pam-lic-description" rows="4" required maxlength="1600" placeholder="Explain the project, audience, commercial context and any special requirements."></textarea>
+    <div class="lic-note"><strong>Important:</strong> This is a buyer enquiry only. It is not permission to use the music. Do not publish, distribute or use the work until PAM has verified the rights and the authorised creator/rightsholder has approved the written licence terms.</div>
+    <button class="lic-button" type="submit">Generate request preview</button>
+    <button class="lic-button secondary" type="reset">Clear form</button>
+    <div id="pam-lic-request-preview" class="lic-preview" aria-live="polite">Your licensing request summary will appear here. Nothing is transmitted or stored.</div>
+  </form>
+  <h3 class="market-heading" id="pam-licence-protection">Required rights and permission checks</h3>
+  <div class="lic-grid">
+    <article class="lic-card"><h3>1. Verify authority</h3><p>Confirm creator identity, ownership declarations, contributor shares and authority to license.</p></article>
+    <article class="lic-card"><h3>2. Confirm rights scope</h3><p>Check composition, sound recording, samples, performances, artwork and any third-party rights involved.</p></article>
+    <article class="lic-card"><h3>3. Obtain approval</h3><p>Record the required creator and rights-owner approval before issuing a licence.</p></article>
+    <article class="lic-card"><h3>4. Record the agreement</h3><p>Document permitted use, territory, platforms, duration, exclusivity, fee, payment and expiry.</p></article>
+  </div>
+  <h3 class="market-heading" id="pam-licence-finance">Transparent creator revenue model</h3>
+  <div class="lic-card">
+    <div class="lic-split" role="img" aria-label="85 percent creator and rights-owner pool, 15 percent PAM commission"><span></span><span></span></div>
+    <div class="market-row"><span>Creator and rights-owner pool</span><strong>85%</strong></div>
+    <div class="market-row"><span>PAM platform commission</span><strong>15%</strong></div>
+    <div class="market-row"><span>Minimum payout threshold</span><strong>K50</strong></div>
+    <p>Reports should show PGK and USD where applicable, transaction references, deductions, payout status and the relevant licence. Any copyright-protection charge must be separately disclosed and accounted for under approved terms; it must not be silently deducted.</p>
+  </div>
+  <div class="lic-grid">
+    <article class="lic-card"><h3>Digital licence records</h3><p>Future agreements will include a unique reference, approved parties, rights scope, signed terms, payment status and expiry date.</p><span class="lic-tag">Backend required</span></article>
+    <article class="lic-card"><h3>Payments & statements</h3><p>PGK/USD reporting, verified transaction history, creator statements and payout records.</p><span class="lic-tag">Payment integration required</span></article>
+    <article class="lic-card"><h3>Renewals & expiry</h3><p>Track licence end dates, renewal requests, territory limits and permitted platform use.</p><span class="lic-tag">Planned workflow</span></article>
+  </div>
+  <div class="lic-note"><strong>Development transparency:</strong> This is a front-end preparation and preview interface. It does not send requests, verify ownership, issue legal licences, process payments, calculate actual royalties or pay creators. Those functions require secure backend services, identity and rights verification, audit logs, agreement workflows and approved payment integrations.</div>
+</div>
+</div>
 </section>
+<script>
+(function(){
+ const form=document.getElementById('pam-licence-request-form');
+ if(!form||form.dataset.ready==='yes')return;
+ form.dataset.ready='yes';
+ const output=document.getElementById('pam-lic-request-preview');
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const get=id=>document.getElementById(id).value.trim();
+  const lines=[
+   'PAM LICENSING REQUEST — PREVIEW ONLY',
+   'Work: '+get('pam-lic-work'),
+   'Catalogue reference: '+(get('pam-lic-reference')||'Not supplied'),
+   'Applicant: '+get('pam-lic-buyer'),
+   'Contact: '+get('pam-lic-email'),
+   'Intended use: '+get('pam-lic-use'),
+   'Requested arrangement: '+get('pam-lic-type'),
+   'Duration: '+get('pam-lic-duration'),
+   'Territory: '+get('pam-lic-territory'),
+   'Platforms / project: '+(get('pam-lic-platforms')||'Not supplied'),
+   'Project details: '+get('pam-lic-description'),
+   '',
+   'STATUS: Draft preview only. No request has been sent and no permission has been granted.'
+  ];
+  output.textContent=lines.join('\n');
+ });
+ form.addEventListener('reset',function(){setTimeout(()=>{output.textContent='Your licensing request summary will appear here. Nothing is transmitted or stored.';},0);});
+})();
+</script>
 <!-- END PAM UPGRADE 9.0 -->
-
 <!-- PAM UPGRADE 10.0: ADMINISTRATION & ALATHREEM AI -->
 
 <section class="section statement" id="pam-administration">
