@@ -7111,6 +7111,8 @@ card.hidden=!card.dataset.search.includes(q);
       if(h.closest('.pam-visual-thumbnail,.pam-subtopic-visual'))return;
       const label=(h.textContent||'').replace(/\s+/g,' ').trim();
       if(!label)return;
+      // Keep the small profile titles, but do not create name-labelled visual thumbnails for these two profiles.
+      if(/^simon anton$|^nigel anthon$/i.test(label))return;
       const [a,b,c]=palettes[i%palettes.length];
       const symbol=iconFor(label);
       const safe=label.replace(/[&<>"]/g,' ').slice(0,72);
