@@ -713,13 +713,13 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 </style>
 <form id="pam-guided-application" novalidate>
  <div style="text-align:center;margin-bottom:18px">
-  <div style="color:#f5c542;font-size:12px;font-weight:bold;letter-spacing:1.5px">ONE FORM · FOUR GUIDED PATHWAYS</div>
+  <div style="color:#f5c542;font-size:12px;font-weight:bold;letter-spacing:1.5px">ONE FORM · SEVEN APPLICATION TYPES</div>
   <h3 style="color:#67eaff;font-size:24px;margin:8px 0">Start your PAM application</h3>
-  <p style="color:#c8d9e7;line-height:1.6;margin:0">Tell us what you need. The form will show only the questions relevant to your application. Your shared contact details are entered once.</p>
+  <p style="color:#c8d9e7;line-height:1.6;margin:0">Choose one of seven application types. PAM will guide you through the relevant questions, collect your contact details once, and let you review your answers before any future secure submission.</p>
  </div>
  <div class="pam-guided-step" style="border-top:0;padding-top:0;margin-top:0">
   <h4 style="color:#f5c542;margin:0 0 8px">Step 1 · Choose your application</h4>
-  <label for="pam-guided-type">What do you want to do? *</label>
+  <label for="pam-guided-type">Select your application type *</label>
   <select id="pam-guided-type" required>
    <option value="">Choose an application pathway</option>
    <option value="creator">Creator registration & verification</option>
@@ -739,8 +739,8 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
    <div><label for="pam-guided-stage">Artist / stage / organisation name</label><input id="pam-guided-stage" maxlength="120"></div>
    <div><label for="pam-guided-email">Contact email *</label><input id="pam-guided-email" type="email" autocomplete="email" maxlength="150" required></div>
    <div><label for="pam-guided-phone">Contact phone (optional)</label><input id="pam-guided-phone" type="tel" maxlength="35"></div>
-   <div><label for="pam-guided-country">Country *</label><input id="pam-guided-country" maxlength="100" required placeholder="Country where you are based"></div>
-   <div><label for="pam-guided-location">Province / state / region and city *</label><input id="pam-guided-location" maxlength="180" required placeholder="Province, state, county, city or town"></div>
+   <div><label for="pam-guided-country">Country *</label><input id="pam-guided-country" maxlength="100" required placeholder="Enter your country"></div>
+   <div><label for="pam-guided-location">Current province / state / region and city *</label><input id="pam-guided-location" maxlength="180" required placeholder="Enter your province / state / region and city or town"></div>
   </div>
  </div>
  <div class="pam-guided-step pam-guided-conditional" data-path="creator" hidden>
@@ -837,10 +837,10 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <button type="reset" style="background:#263f56;color:#fff">Clear form</button>
  </div>
  <div id="pam-guided-preview" role="status" aria-live="polite"></div>
- <p style="color:#a9c5d9;font-size:12px;line-height:1.6;margin:15px 0 0">PRIVACY & STATUS: This is a front-end preview only. Information is not sent, stored or officially received by PAM. Do not enter identity numbers or upload private evidence. A secure backend, controlled document handling, privacy notice and receipt process must be implemented before live applications open.</p>
+ <p style="color:#a9c5d9;font-size:12px;line-height:1.6;margin:15px 0 0">PRIVACY & STATUS: This is a demonstration preview only. Nothing is sent, saved or officially received by PAM. Do not enter identity numbers or upload private evidence. A secure backend, controlled document handling, privacy notice and receipt process must be implemented before live applications open.</p>
 </form>
 <div id="pam-application-pathways" style="margin-top:18px">
- <p style="color:#9db6c9;text-align:center;font-size:12px">The older individual forms are retained in the source as a compatibility archive while this unified form is tested. They are not shown as separate application pages.</p>
+ <p style="color:#9db6c9;text-align:center;font-size:12px">For a simpler experience, all application types begin here. Older individual forms remain archived in the site source and are not presented as separate application pages.</p>
 </div>
 <div style="margin-top:22px;padding:17px 19px;border-radius:12px;background:#0a1d31;border-left:4px solid #f5c542;">
    <h3 style="color:#f5c542;margin:0 0 7px;font-size:16px;">Important — application readiness</h3>
@@ -7793,8 +7793,11 @@ Prototype notice: This form creates a local registration preview only. It does n
   var lines=['PACIFIC AI MUSIC — APPLICATION PREVIEW','Application type: '+labels[type.value],'Applicant: '+form.querySelector('#pam-guided-given').value+' '+form.querySelector('#pam-guided-surname').value,'Artist / organisation: '+form.querySelector('#pam-guided-stage').value,'Email: '+form.querySelector('#pam-guided-email').value,'Phone: '+form.querySelector('#pam-guided-phone').value,'Country: '+form.querySelector('#pam-guided-country').value,'Current base: '+form.querySelector('#pam-guided-location').value];
   var active=form.querySelectorAll('.pam-guided-conditional:not([hidden]) input:not([type=checkbox]),.pam-guided-conditional:not([hidden]) select,.pam-guided-conditional:not([hidden]) textarea');
   active.forEach(function(el){var label=form.querySelector('label[for="'+el.id+'"]');var value=el.value;if(value)lines.push((label?label.textContent:el.id)+': '+value);});
-  lines.push('Declarations: required declarations checked.');
-  lines.push('STATUS: Preview only — not submitted, transmitted or officially received by PAM.');
+  var checked=form.querySelectorAll('.pam-guided-conditional:not([hidden]) input[type=checkbox]:checked');
+  var declarationNames=[];
+  checked.forEach(function(box){var label=box.closest('label');if(label)declarationNames.push(label.innerText.trim());});
+  lines.push('Declarations confirmed: '+(declarationNames.length?declarationNames.join(' | '):'None')); 
+  lines.push('STATUS: PREVIEW ONLY — not submitted, transmitted, stored or officially received by PAM.');
   preview.textContent=lines.join('\n');preview.style.display='block';preview.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
  refresh();
