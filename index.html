@@ -8273,38 +8273,49 @@ Prototype notice: This form creates a local registration preview only. It does n
  const confirm=document.getElementById('pam-language-confirm');
  const search=document.getElementById('pam-global-search-input');
  const searchButton=document.getElementById('pam-global-search-button');
+ const panel=document.getElementById('alathreem-panel');
  const assistantButton=document.getElementById('alathreem-button');
- const assistantPanel=document.getElementById('alathreem-panel');
- if(!gate||!choice||!confirm||gate.dataset.ready==='1')return;
- gate.dataset.ready='1';
+ if(!gate||!choice||!confirm||gate.dataset.ready==='2')return;
+ gate.dataset.ready='2';
  const key='pamPreferredLanguage';
  const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'Français',es:'Español',pt:'Português',zh:'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',de:'Deutsch',it:'Italiano',nl:'Nederlands',ru:'Русский',th:'ไทย',tl:'Filipino',vi:'Tiếng Việt',sw:'Kiswahili'};
- let pending=null, resumeSearchClick=false;
+ let pending=null,resumeSearchClick=false;
  function saved(){try{return localStorage.getItem(key)||'en';}catch(e){return 'en';}}
  function apply(code){
   try{localStorage.setItem(key,code);}catch(e){}
-  document.documentElement.lang=code==='tpi'?'tpi':code;
+  document.documentElement.lang=code;
   document.documentElement.dataset.pamLanguage=code;
   if(search)search.dataset.preferredLanguage=code;
-  const alLang=document.getElementById('alathreem-language');
-  const translateLang=document.getElementById('pam-translation-language');
-  if(alLang&&Array.from(alLang.options).some(o=>o.value===code))alLang.value=code;
-  if(translateLang&&Array.from(translateLang.options).some(o=>o.value===code))translateLang.value=code;
+  ['alathreem-language','pam-translation-language'].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el&&Array.from(el.options).some(o=>o.value===code))el.value=code;
+  });
   const status=document.getElementById('pam-global-search-status');
-  if(status)status.textContent='Preferred language: '+(labels[code]||'English')+'. Search PAM using a topic or keyword.';
+  if(status)status.textContent='Language selected: '+(labels[code]||'English')+'. PAM Search can match multilingual keywords; translated page content requires the secure translation service, which is not connected yet.';
+  const aiStatus=document.getElementById('alathreem-global-status');
+  if(aiStatus)aiStatus.textContent='Preferred response language: '+(labels[code]||'English')+'. Live translation and multilingual AI replies require PAM’s secure AI service connection.';
  }
  function openGate(action){
-  pending=action||null;choice.value=saved();gate.setAttribute('aria-hidden','false');choice.focus();
+  pending=action||null;
+  choice.value=saved();
+  gate.setAttribute('aria-hidden','false');
+  choice.focus();
+ }
+ function showAssistant(){
+  if(panel){panel.style.display='block';}
+  const input=document.getElementById('alathreem-input');
+  if(input)input.focus();
  }
  function closeGate(){
   gate.setAttribute('aria-hidden','true');
-  const action=pending;pending=null;apply(choice.value);
-  if(action==='search-input'&&search){search.focus();}
+  const action=pending;pending=null;
+  apply(choice.value);
+  if(action==='search-input'&&search)search.focus();
   if(action==='search-button'&&searchButton){resumeSearchClick=true;searchButton.click();}
-  if(action==='assistant'&&typeof window.__pamOpenAssistantAfterLanguage==='function'){window.__pamOpenAssistantAfterLanguage();}
+  if(action==='assistant')showAssistant();
  }
  confirm.addEventListener('click',closeGate);
- gate.addEventListener('click',e=>{if(e.target===gate)closeGate();});
+ gate.addEventListener('click',e=>{if(e.target===gate){gate.setAttribute('aria-hidden','true');pending=null;}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.getAttribute('aria-hidden')==='false'){gate.setAttribute('aria-hidden','true');pending=null;}});
  if(search){
   search.addEventListener('focus',function firstFocus(){search.removeEventListener('focus',firstFocus);openGate('search-input');});
@@ -8317,17 +8328,13 @@ Prototype notice: This form creates a local registration preview only. It does n
    e.preventDefault();openGate('search-button');
   },true);
  }
- const originalToggle=window.pamToggleAI;
- window.__pamOpenAssistantAfterLanguage=function(){
-  if(typeof originalToggle==='function')originalToggle();
-  else if(assistantPanel)assistantPanel.style.display='block';
- };
+ // One reliable toggle used by the visible Alathreem button and its close control.
  window.pamToggleAI=function(){
-  const isOpen=assistantPanel&&getComputedStyle(assistantPanel).display!=='none';
-  if(isOpen){if(typeof originalToggle==='function')originalToggle();else assistantPanel.style.display='none';return;}
-  openGate('assistant');
+  const isOpen=panel&&getComputedStyle(panel).display!=='none';
+  if(isOpen){if(panel)panel.style.display='none';}
+  else{openGate('assistant');}
  };
- if(assistantButton)assistantButton.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.pamToggleAI();},true);
+ if(assistantButton)assistantButton.setAttribute('aria-haspopup','dialog');
  apply(saved());
 })();
 </script>
