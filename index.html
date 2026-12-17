@@ -2662,6 +2662,54 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  form.addEventListener('reset',()=>setTimeout(resetPreviews,0));
 })();
 </script>
+ <div id="pam-page-translation" aria-label="PAM language translation mode">
+  <button type="button" id="pam-translation-toggle" aria-expanded="false" aria-controls="pam-translation-tools">🌐 LANGUAGE TRANSLATION MODE</button>
+  <div id="pam-translation-tools" hidden>
+   <label for="pam-translation-language">Translate into</label>
+   <select id="pam-translation-language">
+    <option value="tpi">Tok Pisin</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">French</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="ru">Russian</option><option value="th">Thai</option><option value="tl">Filipino</option><option value="vi">Vietnamese</option><option value="sw">Swahili</option>
+   </select>
+   <label for="pam-translation-input">Text to translate</label>
+   <textarea id="pam-translation-input" maxlength="5000" placeholder="Enter or paste text here..."></textarea>
+   <button type="button" id="pam-translation-run">TRANSLATE</button>
+   <label for="pam-translation-output">Translation result</label>
+   <textarea id="pam-translation-output" readonly aria-live="polite" placeholder="Your translation will appear here."></textarea>
+   <p id="pam-translation-status" role="status">Translation mode is visible. Live translation activates when PAM's secure AI service is connected.</p>
+  </div>
+ </div>
+<style id="pam-page-translation-styles">
+#pam-page-translation{max-width:1050px;margin:10px auto 0;color:#eaf7ff}
+#pam-translation-toggle,#pam-translation-run{border:1px solid #42bce8;border-radius:9px;padding:11px 14px;background:#123e5d;color:#fff;font-weight:800;cursor:pointer}
+#pam-translation-tools{margin-top:10px;padding:13px;border:1px solid #32617d;border-radius:12px;background:#07182b;display:grid;gap:8px}
+#pam-translation-tools[hidden]{display:none}
+#pam-translation-tools label{font-size:12px;color:#a9dff2;font-weight:700}
+#pam-translation-tools select,#pam-translation-tools textarea{width:100%;box-sizing:border-box;border:1px solid #39708f;border-radius:8px;background:#102b46;color:#fff;padding:11px;font:inherit}
+#pam-translation-tools textarea{min-height:78px;resize:vertical}
+#pam-translation-status{margin:0;color:#b9ccdc;font-size:12px;line-height:1.5}
+</style>
+<script id="pam-page-translation-script">
+(function(){
+ const toggle=document.getElementById('pam-translation-toggle'),tools=document.getElementById('pam-translation-tools');
+ const run=document.getElementById('pam-translation-run'),source=document.getElementById('pam-translation-input'),output=document.getElementById('pam-translation-output');
+ const language=document.getElementById('pam-translation-language'),status=document.getElementById('pam-translation-status');
+ if(!toggle||!tools||!run||toggle.dataset.ready==='1')return;toggle.dataset.ready='1';
+ const names={tpi:'Tok Pisin',en:'English',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
+ toggle.addEventListener('click',()=>{const open=tools.hidden;tools.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)source.focus();});
+ run.addEventListener('click',async function(){
+  const text=source.value.trim();if(!text){status.textContent='Enter text to translate first.';return;}
+  const endpoint=String(window.PAM_ALATHREEM_API_URL||'').trim();
+  if(!endpoint){status.textContent='Live translation is not connected yet. PAM needs its secure AI service before translations can be generated.';return;}
+  this.disabled=true;status.textContent='Translating into '+names[language.value]+'…';
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'translate',text,target_language:language.value,target_language_name:names[language.value],preserve_meaning:true,product:'Pacific AI Music'})});
+   if(!response.ok)throw new Error('PAM translation service is unavailable. Please try again later.');
+   const data=await response.json();if(!data||typeof data.output!=='string'||!data.output.trim())throw new Error('The translation service returned no usable result.');
+   output.value=data.output.trim();status.textContent='Translation received. Review important legal, licensing, cultural and financial wording before use.';
+  }catch(error){status.textContent=error.message||'Translation failed. Please try again.';}
+  finally{this.disabled=false;}
+ });
+})();
+</script>
 </section>
 <!-- END PAM CREATOR SUBMISSION & MEDIA CENTRE -->
 
