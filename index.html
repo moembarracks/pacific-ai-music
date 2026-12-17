@@ -7862,6 +7862,109 @@ Prototype notice: This form creates a local registration preview only. It does n
  refresh();
 })();
 </script>
+
+<!-- PAM AI CREATIVE STUDIO 1.0 START -->
+<section id="pam-ai-creative-studio" style="padding:42px 18px;background:linear-gradient(145deg,#071426,#102b46);color:#f4f9ff;">
+ <div style="max-width:1050px;margin:auto;">
+  <div style="text-align:center;margin-bottom:26px;">
+   <div style="color:#55dcff;font-size:12px;font-weight:800;letter-spacing:2px;">PACIFIC AI MUSIC</div>
+   <h2 style="color:#fff;font-size:clamp(27px,5vw,42px);margin:9px 0;">PAM AI Creative Studio</h2>
+   <p style="color:#b9d1e4;line-height:1.7;max-width:720px;margin:0 auto;">Create original lyrics, plan music productions and prepare music-video storyboards. AI audio and video generation engines can be connected through secure services in the next integration stage.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px;">
+   <div style="background:#102943;border:1px solid #28516e;border-radius:14px;padding:16px;"><div style="font-size:25px;">✍️</div><strong>Original Lyrics Lab</strong><p style="color:#a9c4d8;font-size:13px;margin-bottom:0;">Build song concepts and draft original lyrics.</p></div>
+   <div style="background:#102943;border:1px solid #28516e;border-radius:14px;padding:16px;"><div style="font-size:25px;">🎵</div><strong>Audio Production</strong><p style="color:#a9c4d8;font-size:13px;margin-bottom:0;">Prepare prompts and upload audio for local preview.</p></div>
+   <div style="background:#102943;border:1px solid #28516e;border-radius:14px;padding:16px;"><div style="font-size:25px;">🎬</div><strong>Music Video Planner</strong><p style="color:#a9c4d8;font-size:13px;margin-bottom:0;">Turn a song idea or audio track into a scene-by-scene plan.</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;">
+   <div style="background:#0b1d33;border:1px solid #39708f;border-radius:16px;padding:20px;">
+    <h3 style="color:#55dcff;margin-top:0;">1. Original Lyrics Writer</h3>
+    <label for="pam-studio-theme">Song topic or message</label>
+    <input id="pam-studio-theme" type="text" maxlength="180" placeholder="e.g. Hope, unity and a better future">
+    <label for="pam-studio-genre">Music style</label>
+    <select id="pam-studio-genre"><option>PNG Island Reggae</option><option>Pacific Gospel</option><option>R&B</option><option>Afrobeat</option><option>Reggae</option><option>Hip-hop</option><option>Pop</option><option>Indonesian / Papuan</option><option>Acoustic</option><option>Other</option></select>
+    <label for="pam-studio-mood">Mood</label>
+    <select id="pam-studio-mood"><option>Hopeful and uplifting</option><option>Joyful and energetic</option><option>Emotional and reflective</option><option>Worshipful and peaceful</option><option>Romantic</option><option>Powerful and motivational</option></select>
+    <label for="pam-studio-notes">Important words or story (optional)</label>
+    <textarea id="pam-studio-notes" rows="3" maxlength="1200" placeholder="Add your own ideas, phrases or story..."></textarea>
+    <button type="button" id="pam-studio-write" style="margin-top:14px;background:linear-gradient(90deg,#27b9e8,#e8bd45);color:#071426;padding:13px 18px;border:0;border-radius:10px;font-weight:800;width:100%;">Prepare original lyric draft</button>
+    <p id="pam-studio-lyric-status" role="status" style="color:#f5c542;font-size:12px;line-height:1.5;">This first version creates an editable writing draft in your browser; it does not call an external AI model.</p>
+   </div>
+   <div style="background:#0b1d33;border:1px solid #39708f;border-radius:16px;padding:20px;">
+    <h3 style="color:#55dcff;margin-top:0;">2. Audio to Music Video Planner</h3>
+    <label for="pam-studio-audio">Choose an audio track (MP3, WAV, M4A)</label>
+    <input id="pam-studio-audio" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a,.aac,.ogg">
+    <audio id="pam-studio-audio-player" controls style="display:none;width:100%;margin-top:12px;"></audio>
+    <label for="pam-studio-video-concept">Describe your music video</label>
+    <textarea id="pam-studio-video-concept" rows="3" maxlength="1000" placeholder="e.g. A Pacific island story with ocean, village life and a live band..."></textarea>
+    <label for="pam-studio-video-format">Video format</label>
+    <select id="pam-studio-video-format"><option>16:9 YouTube music video</option><option>9:16 vertical short video</option><option>1:1 square social video</option></select>
+    <button type="button" id="pam-studio-storyboard" style="margin-top:14px;background:#123c5b;color:#fff;padding:13px 18px;border:1px solid #55dcff;border-radius:10px;font-weight:800;width:100%;">Create video storyboard</button>
+    <p id="pam-studio-video-status" role="status" style="color:#f5c542;font-size:12px;line-height:1.5;">Audio stays in this browser for preview only. No upload or finished video rendering occurs in this prototype.</p>
+   </div>
+  </div>
+  <div style="background:#102943;border:1px solid #28516e;border-radius:16px;padding:20px;margin-top:18px;">
+   <h3 style="color:#f5c542;margin-top:0;">Your editable creative output</h3>
+   <textarea id="pam-studio-output" rows="15" style="width:100%;box-sizing:border-box;background:#071426;color:#f4f9ff;border:1px solid #39708f;border-radius:10px;padding:14px;line-height:1.6;" placeholder="Your lyric draft or music-video storyboard will appear here. You can edit it before copying."></textarea>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+    <button type="button" id="pam-studio-copy" style="background:#174b69;color:#fff;padding:11px 16px;border:0;border-radius:9px;font-weight:700;">Copy text</button>
+    <button type="button" id="pam-studio-download" style="background:#174b69;color:#fff;padding:11px 16px;border:0;border-radius:9px;font-weight:700;">Download text</button>
+   </div>
+   <p id="pam-studio-output-status" role="status" style="color:#a9c4d8;font-size:12px;"></p>
+  </div>
+  <div style="margin-top:18px;padding:16px;border-left:3px solid #f5c542;background:#102943;border-radius:10px;color:#c5d9e8;font-size:13px;line-height:1.7;">
+   <strong style="color:#f5c542;">Production and rights notice</strong><br>
+   This is the first front-end build. Real lyrics-to-song generation, AI singing, audio-to-video rendering, lip-sync and MP4 export require approved external AI services and a secure server-side integration. Never put API keys in this public website. Creators must use original or authorised material, disclose AI tools, and confirm rights before publication.
+  </div>
+ </div>
+</section>
+<script id="pam-ai-creative-studio-script">
+(function(){
+ const root=document.getElementById('pam-ai-creative-studio');
+ if(!root||root.dataset.initialized==='1')return;
+ root.dataset.initialized='1';
+ const byId=id=>root.querySelector('#'+id);
+ const output=byId('pam-studio-output');
+ const status=byId('pam-studio-output-status');
+ byId('pam-studio-write').addEventListener('click',function(){
+  const topic=byId('pam-studio-theme').value.trim();
+  if(!topic){byId('pam-studio-lyric-status').textContent='Please enter a song topic first.';return;}
+  const genre=byId('pam-studio-genre').value;
+  const mood=byId('pam-studio-mood').value;
+  const notes=byId('pam-studio-notes').value.trim();
+  output.value='SONG CONCEPT: '+topic+'\nSTYLE: '+genre+'\nMOOD: '+mood+'\n\nVERSE 1\nWe raise our voices, we begin today,\nWith hope before us, we will find a way.\nThrough every journey, through the changing tide,\nOur dreams are living, standing side by side.\n\nCHORUS\n'+topic+' — let the whole world hear,\nA song of courage, a future drawing near.\nTogether we rise, together we stand,\nOne voice, one hope, across this land.\n\nVERSE 2\nFrom the roots beneath us to the open sky,\nWe keep on moving, reaching ever high.\nEvery heart has a story to share,\nA brighter tomorrow is waiting out there.\n\nBRIDGE\nNo dream is too far, no voice too small,\nWe lift each other, we answer the call.\n\nCREATOR NOTES\n'+(notes||'Add your own personal story, names and details here.')+'\n\nDRAFT ONLY — edit every line to make the song your own.';
+  byId('pam-studio-lyric-status').textContent='Editable sample lyric draft prepared. This is a local template, not AI-generated output.';
+  status.textContent='Lyric draft ready to edit or download.';
+ });
+ byId('pam-studio-audio').addEventListener('change',function(){
+  const file=this.files&&this.files[0],player=byId('pam-studio-audio-player');
+  if(!file){player.removeAttribute('src');player.style.display='none';return;}
+  if(file.size>30*1024*1024){this.value='';byId('pam-studio-video-status').textContent='Please choose an audio file under 30 MB for local preview.';return;}
+  if(player.dataset.objectUrl)URL.revokeObjectURL(player.dataset.objectUrl);
+  const url=URL.createObjectURL(file);player.dataset.objectUrl=url;player.src=url;player.style.display='block';
+  byId('pam-studio-video-status').textContent='Selected: '+file.name+'. Local preview only; the file has not been uploaded.';
+ });
+ byId('pam-studio-storyboard').addEventListener('click',function(){
+  const file=byId('pam-studio-audio').files[0],concept=byId('pam-studio-video-concept').value.trim();
+  if(!file&&!concept){byId('pam-studio-video-status').textContent='Choose an audio track or describe your video concept first.';return;}
+  const format=byId('pam-studio-video-format').value;
+  output.value='PAM MUSIC VIDEO STORYBOARD\nFORMAT: '+format+'\nAUDIO FILE: '+(file?file.name:'Not supplied')+'\nCONCEPT: '+(concept||'Build visuals around the uploaded track.')+'\n\nSCENE 1 — OPENING (0:00–0:15)\nEstablish the location and atmosphere. Introduce the artist and the main visual theme.\n\nSCENE 2 — FIRST VERSE\nShow the story beginning. Use varied wide, medium and close-up shots that match the song mood.\n\nSCENE 3 — CHORUS\nCreate the main performance sequence. Repeat a recognisable visual motif and show the strongest emotional moments.\n\nSCENE 4 — SECOND VERSE\nDevelop the story with new locations, supporting performers or community scenes.\n\nSCENE 5 — FINAL CHORUS\nReturn to the main performance with a larger visual build and clear lip-sync reference footage if an authorised performer is used.\n\nSCENE 6 — ENDING\nClose on the song message and artist identity. Add approved PAM and creator credits.\n\nPRODUCTION NOTES\nMatch cuts to the beat after the track is analysed by a real audio service. Obtain consent for every identifiable performer and location.\n\nSTORYBOARD ONLY — no video has been rendered.';
+  byId('pam-studio-video-status').textContent='Storyboard prepared. This prototype does not render or export a music video.';
+  status.textContent='Music-video storyboard ready to edit or download.';
+ });
+ byId('pam-studio-copy').addEventListener('click',async function(){
+  if(!output.value.trim()){status.textContent='There is no text to copy yet.';return;}
+  try{await navigator.clipboard.writeText(output.value);status.textContent='Text copied.';}catch(e){output.select();status.textContent='Select the text and use your device Copy command.';}
+ });
+ byId('pam-studio-download').addEventListener('click',function(){
+  if(!output.value.trim()){status.textContent='There is no text to download yet.';return;}
+  const blob=new Blob([output.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='PAM-Creative-Studio-Draft.txt';a.click();URL.revokeObjectURL(url);status.textContent='Text file prepared for download.';
+ });
+})();
+</script>
+<!-- PAM AI CREATIVE STUDIO 1.0 END -->
+
 </body>
 </html>
 
