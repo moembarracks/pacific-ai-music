@@ -8753,6 +8753,81 @@ Prototype notice: This form creates a local registration preview only. It does n
 #pam-creative-lab-lock h3{color:#f5c542;margin-top:0}
 #pam-creative-lab-lock p{color:#c5d9e8;line-height:1.6}
 </style>
+<section id="pam-owner-rights-centre" class="pam-section" aria-labelledby="pam-owner-rights-title">
+<style>
+#pam-owner-rights-centre{background:linear-gradient(145deg,#061426,#0a2038 62%,#102b49);color:#f4f8ff;padding:54px 18px}
+#pam-owner-rights-centre .pam-rights-wrap{max-width:1100px;margin:auto}
+#pam-owner-rights-centre h2,#pam-owner-rights-centre h3{color:#fff}
+#pam-owner-rights-centre .pam-rights-lead{max-width:820px;color:#c6d8e8;line-height:1.7}
+#pam-owner-rights-centre .pam-rights-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+#pam-owner-rights-centre .pam-rights-rule>div{background:#102943;border:1px solid #28516c;border-radius:13px;padding:15px}
+#pam-owner-rights-centre .pam-rights-rule strong{display:block;color:#7de8ff;margin-bottom:5px}
+#pam-owner-rights-centre .pam-rights-panel{background:#0c1e33;border:1px solid #31516c;border-radius:18px;padding:clamp(15px,3vw,25px);margin-top:22px}
+#pam-owner-rights-centre .pam-rights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#pam-owner-rights-centre label{display:block;color:#e9f4ff;font-weight:650;font-size:14px}
+#pam-owner-rights-centre input,#pam-owner-rights-centre select,#pam-owner-rights-centre textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #456783;border-radius:9px;background:#07192b;color:#fff;font:inherit}
+#pam-owner-rights-centre textarea{min-height:82px}
+#pam-owner-rights-centre .pam-rights-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+#pam-owner-rights-centre .pam-rights-checks label{display:flex;gap:9px;align-items:flex-start;background:#102943;padding:11px;border-radius:9px}
+#pam-owner-rights-centre .pam-rights-checks input{width:auto;margin:3px 0 0}
+#pam-owner-rights-centre button,#pam-owner-rights-centre .pam-rights-file-label{display:inline-flex;align-items:center;justify-content:center;margin:7px 7px 7px 0;padding:11px 15px;border:1px solid #3e8baa;border-radius:9px;background:#0c5271;color:white;font-weight:750;cursor:pointer}
+#pam-owner-rights-centre button.pam-rights-approve{background:#8a681d;border-color:#cba54b}
+#pam-owner-rights-centre .pam-rights-file-label input{display:none}
+#pam-owner-rights-centre .pam-rights-work{background:#0b1c30;border:1px solid #31516c;border-radius:13px;padding:15px;margin:12px 0}
+#pam-owner-rights-centre .pam-rights-work-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#pam-owner-rights-centre .pam-rights-work-head strong{display:block;color:#fff;font-size:17px}
+#pam-owner-rights-centre .pam-rights-work-head span,#pam-owner-rights-centre .pam-rights-permissions{color:#b8ccde;font-size:13px}
+#pam-owner-rights-centre .pam-rights-state{color:#7de8ff!important}
+#pam-owner-rights-centre .pam-rights-empty{color:#c6d8e8}
+#pam-owner-rights-centre .pam-rights-status{min-height:24px;color:#8deaff;font-weight:700}
+#pam-owner-rights-centre .pam-rights-note{border-left:3px solid #d4ad54;padding:10px 14px;background:#172a3b;color:#e7d7ad;border-radius:5px;line-height:1.6}
+@media(max-width:650px){#pam-owner-rights-centre .pam-rights-grid{grid-template-columns:1fr}}
+</style>
+<div class="pam-rights-wrap">
+  <p class="eyebrow">CREATOR OWNERSHIP · RELEASE CONTROL · CYBER SAFETY</p>
+  <h2 id="pam-owner-rights-title">Your Work. Your Permission. Your Release.</h2>
+  <p class="pam-rights-lead">This secure workspace is being built so creators control whether their music, images, videos and other works are streamed, downloaded, shared or released. Every work starts private. A rights review must happen before the owner gives final release approval.</p>
+  <div class="pam-rights-rule">
+    <div><strong>Private by default</strong><span>No public release while a work is a draft or under review.</span></div>
+    <div><strong>Owner approval</strong><span>The owner approves the exact work version and its permissions.</span></div>
+    <div><strong>Separate permissions</strong><span>Streaming, downloads, sharing and embedding are separate choices.</span></div>
+    <div><strong>Payment checks</strong><span>Paid access requires a server-verified entitlement before a protected link is issued.</span></div>
+  </div>
+  <div class="pam-rights-note"><strong>Important:</strong> This first connected workspace is a controlled beta. Payment-provider verification and buyer checkout are not connected yet. Paid downloads cannot be purchased or unlocked through this screen. Do not upload sensitive identity documents.</div>
+  <div id="pam-rights-workspace" class="pam-rights-panel">
+    <h3>Create a private work draft</h3>
+    <p class="pam-rights-lead">Choose what you may eventually permit. All permissions remain off unless you select them. Creating a draft does not publish it.</p>
+    <form id="pam-rights-create-form">
+      <div class="pam-rights-grid">
+        <label>Work title<input id="pam-rights-title" maxlength="180" required placeholder="Song, video, image or artwork title"></label>
+        <label>Work type<select id="pam-rights-type" required><option value="music">Music</option><option value="audio">Audio</option><option value="video">Video</option><option value="image">Image / photograph</option><option value="thumbnail">Thumbnail / poster</option><option value="karaoke">Karaoke</option><option value="article">Article</option><option value="document">Document</option><option value="artwork">Digital artwork</option><option value="other">Other</option></select></label>
+      </div>
+      <label>Description<textarea id="pam-rights-description" maxlength="5000" placeholder="Optional details, contributors or credits"></textarea></label>
+      <div class="pam-rights-grid">
+        <label>Access arrangement<select id="pam-rights-access"><option value="private">Private draft only</option><option value="preview">Free preview / streaming preview</option><option value="free">Free access (owner approved)</option><option value="pay_per_view">Pay per view</option><option value="subscription">Subscription access</option><option value="business_licence">Business licence</option></select></label>
+        <label>Currency<select id="pam-rights-currency"><option value="PGK">PGK — Kina</option><option value="USD">USD — US Dollar</option></select></label>
+        <label>Price (Kina / dollars)<input id="pam-rights-price" type="number" min="0" step="0.01" placeholder="Leave blank for private or free"></label>
+      </div>
+      <div class="pam-rights-checks">
+        <label><input type="checkbox" id="pam-rights-stream"> Allow streaming / playback</label>
+        <label><input type="checkbox" id="pam-rights-download"> Allow downloads under the approved access terms</label>
+        <label><input type="checkbox" id="pam-rights-share"> Allow external sharing links</label>
+        <label><input type="checkbox" id="pam-rights-embed"> Allow embedding on other sites</label>
+        <label><input type="checkbox" id="pam-rights-free"> I expressly authorise free access</label>
+        <label><input type="checkbox" id="pam-rights-ai"> This work uses AI-assisted or AI-generated material</label>
+      </div>
+      <label>AI tools used (if applicable)<input id="pam-rights-ai-tools" maxlength="300" placeholder="For example, Suno, FL Studio or other tools"></label>
+      <div class="pam-rights-checks">
+        <label><input type="checkbox" id="pam-rights-owner-declaration" required> I confirm I own this work or have authority to submit it, and I have permission for all included material.</label>
+      </div>
+      <button type="submit">Create private draft</button>
+    </form>
+    <p id="pam-rights-status" class="pam-rights-status" role="status" aria-live="polite">Sign in to your PAM account to begin. Your work will remain private.</p>
+    <div class="pam-rights-work-head"><h3>My protected works</h3><button type="button" id="pam-rights-refresh">Refresh list</button></div>
+    <div id="pam-rights-work-list"><p class="pam-rights-empty">Sign in to see your protected works.</p></div>
+  </div>
+</div>
+</section>
 <section id="pam-member-auth" aria-labelledby="pam-member-auth-title">
  <div class="pam-auth-wrap">
   <div class="pam-auth-card">
@@ -8934,5 +9009,5 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 })();
 </script>
 <!-- END PAM ALATHREEM TALKING HOST 1.0 -->
-</body>
+<script type="module" src="./pam-content-rights.js"></script>\n</body>
 </html>
