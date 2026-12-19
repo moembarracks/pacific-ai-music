@@ -106,3 +106,58 @@ A release is not marked complete until its record includes:
 ## Explicit non-claims
 
 At this baseline, source inspection does **not** establish that PAM has a live public creator application, live public community feed, public AI image/avatar/video generation, production media publishing, complete music streaming catalogue, live licensing transactions, or real payment/payout settlement. These are delivery targets, not claims of current operation.
+
+
+## Consolidated project re-check — 20 December 2026
+
+This is a fresh repository/database inspection, not a claim that the public site has passed browser QA.
+
+### Current repository source snapshot
+
+| File | Current blob SHA | Inspection |
+|---|---|---|
+| `index.html` | `9795333a7e1a8b142be462e195774d5118e4906b` | Re-fetched successfully; 608,905 characters |
+| `app.js` | `a0d8772a400ce7ef88d22a7c800c60db791b5432` | Re-fetched successfully; 66,741 characters |
+
+The previous architecture, full-platform upgrade, professional delivery, and Alathreem accountability specifications remain in the repository. The current HTML blob differs from the earlier baseline recorded above; therefore all future edits must use the newly fetched SHA, not an older baseline.
+
+### Historical capability groups carried forward
+
+The project history includes the original music marketplace and creator model; creator applications and profiles; music/media submission and preview; creator analytics/dashboard; licensing and payments interfaces; copyright and rights review; community/member experiences; AI music and Creative Lab interfaces; AI avatar/video concepts; administration/founder dashboard; Alathreem; notification demonstrations; and the more recent finance/accountability/customer-service specifications.
+
+The earlier source audit identified 48 static sections, 18 forms, 581 IDs, 75 internal anchors and no duplicate IDs at that audit point. Those counts are historical audit evidence, not a fresh full DOM/runtime test of the current build. The community destination is dynamically created by `app.js`.
+
+### Current Supabase state re-checked
+
+Project: `sycgvjajtpbolhtvuinl`.
+
+- Active Edge Functions: `pam-founder-dashboard` (version 2, JWT verification enabled) and `pam-founder-activation` (version 1, JWT verification enabled).
+- Migration history currently lists four migrations: `pam_upgrade_28_1_security_hardening`, `pam_28_4_profile_provisioning`, `pam_founder_audit_log_foundation`, and `pam_creator_application_secure_foundation`.
+- The five `private.pam_finance_*` tables exist and have RLS enabled, but their schema is not represented in the listed migration history. They were created/iterated directly in the hosted database. Formal migration tracking is still a release blocker.
+- Finance tables have no direct `anon` or `authenticated` privileges; this is intentionally server-only. The five tables currently contain zero operational rows.
+- Existing sales, subscriptions and payout tables are still operational source records, not a reconciled general ledger.
+- No new accounting report/export engine, support-ticket backend, or production messaging provider was found in the committed specification; these remain implementation work.
+
+### Latest Supabase advisor observations
+
+- Leaked-password protection remains disabled and must be enabled before public launch.
+- Seven RLS-enabled/no-policy findings were returned for intentionally server-only tables: creator-application reviews, five finance tables, and founder audit log. Do not add broad client policies merely to silence these findings.
+- Performance findings include three unindexed foreign keys (application reviewer, marketplace buyer, subscription plan) and four RLS init-plan warnings on existing member-owned tables. Review and remediate deliberately; do not remove indexes solely because they are currently unused on a low-traffic project.
+- Health advisor returned no findings.
+
+### Release truth
+
+The live Pages URL could not be independently opened by the web verification service in this check. No browser/mobile runtime test or successful Pages deployment is claimed by this audit. Repository commits and database object existence are not proof that the public website is fully deployed or that every user journey works.
+
+### Next controlled delivery order
+
+1. Create the complete current-source feature/handler inventory and verify the actual visitor journey on mobile and desktop.
+2. Produce one coherent, public-facing PAM home/Creative Showcase experience using approved content only; preserve all existing section IDs and private areas.
+3. Complete formal Supabase migration tracking for the finance foundation and review security advisor findings.
+4. Implement server-authorised creator application review and finance posting workflows.
+5. Build PDF, DOCX and XLSX reporting from verified records.
+6. Build customer-service cases, staff queues, consent-aware notifications and messaging.
+7. Connect Alathreem to narrowly scoped, audited services with human approval for sensitive actions.
+8. Complete browser, RLS, accessibility, backup/recovery and deployment verification before calling PAM publicly ready.
+
+**Operating rule:** preserve all earlier work; replace disconnected demonstrations one workflow at a time; never label a prototype or unverified deployment as live.
