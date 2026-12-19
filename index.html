@@ -8469,7 +8469,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
    const allowed=result.data===true;
    setCreativeLabAccess(allowed);
    $('pam-member-auth-access').textContent=allowed?'Creative Lab access: approved.':'Creative Lab access: not currently active. An account alone does not activate a subscription.';
-   $('pam-founder-dashboard-link').style.display=user.app_metadata?.pam_role==='founder'?'inline-block':'none';
+   $('pam-founder-dashboard-link').style.display=currentUser?.app_metadata?.pam_role==='founder'?'inline-block':'none';
    message('You are securely signed in to PAM.');
   }catch(error){
    if(check!==accessCheck)return;
