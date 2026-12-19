@@ -7505,6 +7505,93 @@ Prototype notice: This form creates a local registration preview only. It does n
  print.addEventListener('click',()=>{if(!source||!resultReady)return;const data=canvas.toDataURL('image/png'),win=window.open('','_blank');if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}win.document.write('<!doctype html><html><head><title>PAM print</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="'+data+'" alt="PAM prepared image"><script>window.onload=function(){window.print();};<\\/script></body></html>');win.document.close();say('Print dialog opened. Choose the printer and paper settings on your device.');});
 })();
 </script>
+
+  <!-- PAM THUMBNAIL & KARAOKE CREATION SUITE 1.0 -->
+  <div class="pcl-panel" id="pam-thumbnail-karaoke-suite" style="border-color:#e5b84c">
+   <div class="pcl-kicker">PAM CREATIVE EXPERIENCE · MEMBER WORKSPACE</div>
+   <h3 class="pcl-gold">Thumbnail & Karaoke Creation Suite</h3>
+   <p class="pcl-note">A first browser-based member workspace for preparing music thumbnails and karaoke sessions. Your selected files stay on this device in this prototype.</p>
+   <div class="pcl-cols">
+    <div>
+     <h4 style="color:#fff;margin:4px 0 10px">1 · Thumbnail Creator</h4>
+     <label for="pam-thumb-photo">Upload your original photo</label>
+     <input id="pam-thumb-photo" type="file" accept="image/*">
+     <label for="pam-thumb-title">Thumbnail headline</label>
+     <input id="pam-thumb-title" maxlength="70" placeholder="e.g. WHO IS YOUR GOD?">
+     <label for="pam-thumb-artist">Artist / channel name</label>
+     <input id="pam-thumb-artist" maxlength="50" placeholder="e.g. Izzy Kentis">
+     <label for="pam-thumb-style">Design background style</label>
+     <select id="pam-thumb-style"><option value="pacific">Pacific sunset</option><option value="stage">Concert stage</option><option value="neon">Cyan neon</option><option value="gold">Gold cinematic</option></select>
+     <div class="pcl-actions"><button class="pcl-btn gold" id="pam-thumb-build" type="button">Create thumbnail</button><button class="pcl-btn" id="pam-thumb-download" type="button" disabled>Download 1280 × 720 PNG</button></div>
+     <div class="pcl-status" id="pam-thumb-status" role="status" aria-live="polite">Upload a photo or create a text-led thumbnail. This first version uses built-in design backgrounds; connected AI image generation is a later release.</div>
+    </div>
+    <div>
+     <strong style="color:#fff">Thumbnail preview · 16:9</strong>
+     <canvas id="pam-thumb-canvas" width="1280" height="720" style="display:block;width:100%;height:auto;margin-top:10px;border-radius:12px;background:#071426"></canvas>
+    </div>
+   </div>
+   <div class="pcl-divider" style="height:1px;background:#29445e;margin:22px 0"></div>
+   <h4 style="color:#fff;margin:4px 0 10px">2 · PAM Karaoke Studio</h4>
+   <p class="pcl-note">Load an audio track, choose a real background from your own environment, or select a designed scene style. Add timestamped LRC lyrics for synchronised playback.</p>
+   <div class="pcl-cols">
+    <div>
+     <label for="pam-karaoke-audio">Your song audio file</label>
+     <input id="pam-karaoke-audio" type="file" accept="audio/*">
+     <label for="pam-karaoke-bg">Original environment photo or video background</label>
+     <input id="pam-karaoke-bg" type="file" accept="image/*,video/*">
+     <label for="pam-karaoke-scene">Designed artificial scene style</label>
+     <select id="pam-karaoke-scene"><option value="none">Use original uploaded background</option><option value="island">Tropical island dusk</option><option value="concert">Concert lights</option><option value="night">Pacific city night</option><option value="stars">Ocean of stars</option></select>
+     <label for="pam-karaoke-lyrics">Paste timestamped lyrics (LRC format)</label>
+     <textarea id="pam-karaoke-lyrics" rows="7" placeholder="[00:12.00] First line of the song&#10;[00:17.50] Second line of the song"></textarea>
+     <div class="pcl-actions"><button class="pcl-btn gold" id="pam-karaoke-load" type="button">Load karaoke session</button><button class="pcl-btn secondary" id="pam-karaoke-fullscreen" type="button">Full screen</button></div>
+     <audio id="pam-karaoke-player" controls style="width:100%;margin-top:12px"></audio>
+     <div class="pcl-status" id="pam-karaoke-status" role="status" aria-live="polite">Choose your own song and background. Use music you own or are authorised to perform.</div>
+    </div>
+    <div id="pam-karaoke-stage" style="position:relative;min-height:290px;overflow:hidden;border:1px solid #36536d;border-radius:14px;background:linear-gradient(135deg,#09243c,#087c91 55%,#e5a84c);display:grid;place-items:center;padding:22px;text-align:center">
+     <img id="pam-karaoke-image" alt="Your original karaoke background" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+     <video id="pam-karaoke-video" muted loop playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+     <div id="pam-karaoke-shade" style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.12))"></div>
+     <div style="position:relative;z-index:2;text-shadow:0 2px 8px #000">
+      <div style="font-size:12px;letter-spacing:3px;color:#ffe16b">PACIFIC AI MUSIC KARAOKE</div>
+      <div id="pam-karaoke-current" style="font-size:clamp(22px,4vw,34px);font-weight:900;color:#fff;margin-top:24px">Your lyrics will appear here</div>
+      <div id="pam-karaoke-next" style="font-size:17px;color:#d7f5ff;margin-top:18px;opacity:.8">Choose a song to begin</div>
+     </div>
+    </div>
+   </div>
+   <div class="pcl-alert" style="margin-top:14px"><strong>Release status:</strong> Thumbnail layout, PNG export and local karaoke playback with LRC lyric timing are browser-based first releases. The scene styles are design presets, not AI-generated images. True AI thumbnail/background generation, cloud project saving, member-account enforcement, multi-track vocal removal and automatic lyric transcription require secure backend/provider integration and testing. No files are uploaded by these tools.</div>
+  </div>
+  <script id="pam-thumbnail-karaoke-script">
+  (function(){
+   const $=id=>document.getElementById(id);
+   const tc=$('pam-thumb-canvas'),tx=tc.getContext('2d');let thumbImg=null,thumbUrl=null,audioUrl=null,bgUrl=null,lines=[];
+   function drawThumb(){
+    const styles={pacific:['#07365a','#e4a34d'],stage:['#090d25','#8b2bd1'],neon:['#041b36','#00c8e8'],gold:['#111827','#b88727']};
+    const g=tx.createLinearGradient(0,0,1280,720),s=styles[$('pam-thumb-style').value]||styles.pacific;g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);tx.fillStyle=g;tx.fillRect(0,0,1280,720);
+    tx.fillStyle='rgba(0,0,0,.2)';tx.fillRect(0,0,1280,720);
+    if(thumbImg){const scale=Math.max(640/thumbImg.width,720/thumbImg.height),w=thumbImg.width*scale,h=thumbImg.height*scale;tx.save();tx.globalAlpha=.92;tx.drawImage(thumbImg,1280-w-25,(720-h)/2,w,h);tx.restore();}
+    tx.fillStyle='#ffe16b';tx.font='bold 28px Arial';tx.fillText('PACIFIC AI MUSIC',64,82);
+    tx.fillStyle='#fff';tx.font='900 76px Arial';let title=$('pam-thumb-title').value.trim()||'YOUR MUSIC';let words=title.toUpperCase().split(' '),row='',y=330;for(const word of words){const test=row?row+' '+word:word;if(tx.measureText(test).width>680&&row){tx.fillText(row,64,y);row=word;y+=90;}else row=test;}if(row)tx.fillText(row,64,y);
+    tx.fillStyle='#d9f5ff';tx.font='bold 34px Arial';tx.fillText(($('pam-thumb-artist').value.trim()||'YOUR ARTIST NAME').toUpperCase(),68,620);
+    tx.fillStyle='#ffe16b';tx.fillRect(68,650,260,7);
+    $('pam-thumb-download').disabled=false;
+   }
+   $('pam-thumb-photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('pam-thumb-status').textContent='Please select an image file.';return;}if(thumbUrl)URL.revokeObjectURL(thumbUrl);thumbUrl=URL.createObjectURL(f);thumbImg=new Image();thumbImg.onload=drawThumb;thumbImg.src=thumbUrl;});
+   ['pam-thumb-title','pam-thumb-artist','pam-thumb-style'].forEach(id=>$(id).addEventListener('input',drawThumb));
+   $('pam-thumb-build').addEventListener('click',()=>{drawThumb();$('pam-thumb-status').textContent='Thumbnail created. Review it and download the PNG. AI image generation is not connected in this release.';});
+   $('pam-thumb-download').addEventListener('click',()=>{tc.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='pam-music-thumbnail-1280x720.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);},'image/png');});
+   drawThumb();
+   const player=$('pam-karaoke-player'),stage=$('pam-karaoke-stage'),img=$('pam-karaoke-image'),vid=$('pam-karaoke-video');
+   $('pam-karaoke-audio').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);player.src=audioUrl;$('pam-karaoke-status').textContent='Song loaded locally. Add timestamped lyrics and press Load karaoke session.';});
+   $('pam-karaoke-bg').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=URL.createObjectURL(f);img.style.display='none';vid.style.display='none';if(f.type.startsWith('video/')){vid.src=bgUrl;vid.style.display='block';vid.play().catch(()=>{});}else if(f.type.startsWith('image/')){img.src=bgUrl;img.style.display='block';}else{$('pam-karaoke-status').textContent='Please select an image or video background.';}});
+   $('pam-karaoke-scene').addEventListener('change',e=>{const v=e.target.value;img.style.display='none';vid.style.display='none';const presets={none:'linear-gradient(135deg,#09243c,#087c91 55%,#e5a84c)',island:'linear-gradient(160deg,#102e57,#087f8c 50%,#e9a45b)',concert:'radial-gradient(circle at 50% 15%,#f8d36a,#742bb5 30%,#080d24 75%)',night:'linear-gradient(145deg,#071426,#172c59 55%,#00a6bd)',stars:'radial-gradient(circle at 25% 25%,#fff 1px,transparent 2px),linear-gradient(145deg,#071426,#073d61)'};stage.style.background=presets[v]||presets.none;if(v!=='none')$('pam-karaoke-status').textContent='Design scene selected. These are built-in visual presets; connected AI scene generation is planned, not active yet.';});
+   function parseLrc(raw){return raw.split(/\r?\n/).map(line=>{const m=line.match(/^\[(\d{2}):(\d{2})(?:[.:](\d{1,3}))?\](.*)$/);if(!m)return null;const frac=(m[3]||'0').padEnd(3,'0').slice(0,3);return{time:Number(m[1])*60+Number(m[2])+Number(frac)/1000,text:m[4].trim()};}).filter(x=>x&&x.text).sort((a,b)=>a.time-b.time);}
+   $('pam-karaoke-load').addEventListener('click',()=>{lines=parseLrc($('pam-karaoke-lyrics').value);if(!player.src){$('pam-karaoke-status').textContent='Please choose an audio file first.';return;}if(!lines.length){$('pam-karaoke-status').textContent='No timestamped LRC lines found. Example: [00:12.00] First lyric line';return;}$('pam-karaoke-status').textContent=lines.length+' timestamped lyric lines loaded. Press Play to begin karaoke.';});
+   player.addEventListener('timeupdate',()=>{if(!lines.length)return;let i=-1;for(let n=0;n<lines.length;n++){if(lines[n].time<=player.currentTime)i=n;else break;}$('pam-karaoke-current').textContent=i>=0?lines[i].text:'Get ready…';$('pam-karaoke-next').textContent=i>=0&&lines[i+1]?lines[i+1].text:'♪';});
+   $('pam-karaoke-fullscreen').addEventListener('click',()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});else $('pam-karaoke-status').textContent='Full-screen mode is not supported by this browser.';});
+  })();
+  </script>
+  <!-- END PAM THUMBNAIL & KARAOKE CREATION SUITE 1.0 -->
+
 <!-- PAM CREATIVE LAB — FOUNDER EDITION END -->
 
 
