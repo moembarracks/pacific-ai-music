@@ -318,23 +318,41 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
 </style>
 <!-- END PAM CREATOR DASHBOARD CLARITY & ACCESSIBILITY UPGRADE -->
 
+
+<style id="pam-site-navigation-v1">
+/* PAM unified navigation: first stage of the professional website architecture. */
+.pam-skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;border-radius:8px;background:#f2c45b;color:#071426;font-weight:800}
+.pam-skip-link:focus{top:12px}
+.pam-site-header{position:relative;gap:18px;align-items:center;padding:16px clamp(16px,4vw,56px);background:rgba(5,18,34,.97)}
+.pam-site-header .logo{flex:0 0 auto;white-space:nowrap}
+.pam-main-nav{display:flex;flex:1;justify-content:center;align-items:center;gap:clamp(8px,1.35vw,19px);flex-wrap:wrap}
+.pam-main-nav a{display:inline-flex;align-items:center;min-height:40px;padding:7px 9px;border:1px solid transparent;border-radius:9px;color:#d8e9f7;font-size:13px;font-weight:700;line-height:1.25;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.pam-main-nav a:hover,.pam-main-nav a:focus-visible{background:#103653;border-color:#2a7898;color:#72e6ff;outline:none}
+.pam-account-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:9px;background:linear-gradient(100deg,#d9aa3c,#f3d47b);color:#071426;font-size:12px;font-weight:800;white-space:nowrap}
+.pam-account-link:hover,.pam-account-link:focus-visible{filter:brightness(1.08);outline:2px solid #fff;outline-offset:2px}
+#pam-home{scroll-margin-top:18px}
+@media(max-width:1050px){.pam-site-header{flex-wrap:wrap;justify-content:center}.pam-main-nav{order:3;flex-basis:100%;gap:5px 9px}.pam-account-link{margin-left:auto}}
+@media(max-width:600px){.pam-site-header{padding:14px 12px;gap:10px}.pam-site-header .logo{font-size:20px}.pam-main-nav{order:3;justify-content:center;gap:5px;width:100%}.pam-main-nav a{min-height:38px;padding:7px 8px;font-size:12px}.pam-account-link{min-height:38px;padding:8px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pam-main-nav a{transition:none}}
+</style>
 </head>
 
-<body>
+<body id="pam-home">
+<main id="pam-main-content" tabindex="-1">
 
-<header class="header">
-  <a class="logo" href="#">PACIFIC <span>AI MUSIC</span></a>
- 
-<nav>
-  <a href="#about">About</a>
-  <a href="#artists">Artists</a>
-  <a href="#licensing">Licensing</a>
-  <a href="#pam-guided-application">Register</a>
-  <a href="#artist-dashboard">Dashboard</a>
-  <a href="#pam-guided-application">Submit Music</a>
-  <a href="#pam-creative-lab">Creative Lab</a>
-  <a href="#contact">Contact</a>
-</nav>
+<a class="pam-skip-link" href="#pam-main-content">Skip to main content</a>
+<header class="header pam-site-header">
+  <a class="logo" href="#pam-home" aria-label="Pacific AI Music home">PACIFIC <span>AI MUSIC</span></a>
+  <nav class="pam-main-nav" aria-label="Main navigation">
+    <a href="#pam-home">Home</a>
+    <a href="#music-marketplace">Music &amp; Entertainment</a>
+    <a href="#pam-application-centre">Creator Centre</a>
+    <a href="#pam-creator-dashboard">Artist Dashboard</a>
+    <a href="#licensing-payments">Licensing &amp; Business</a>
+    <a href="#pam-community-suite">Community</a>
+    <a href="#pam-administration">Administration</a>
+  </nav>
+  <a class="pam-account-link" href="#pam-member-auth">Member Sign In</a>
 </header>
 
 <!-- PAM GLOBAL PAGE FINDER 1.0 START -->
@@ -8527,5 +8545,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 </script>
 <!-- PAM MEMBER AUTH 28.5 END -->
 
+</main>
 </body>
 </html>
