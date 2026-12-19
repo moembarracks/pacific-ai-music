@@ -206,3 +206,8 @@ Supabase security checks still report:
 - The private application-review table has RLS enabled with no direct policies, by design for server-only access.
 
 Do not add public policies to either audit table just to silence the linter. The next implementation phase is to create a tightly authorised server-side application-review workflow, connect the chosen website form to authenticated submission, and then test real submissions using a dedicated test account.
+
+
+### Runtime-style policy test
+
+A transaction was executed under the PostgreSQL authenticated role with a test JWT subject matching an existing PAM profile. The application insert passed the RLS policy and received the database-default status submitted. The transaction was then rolled back, so no test application was retained. This verifies the authenticated insert path at the database-policy level; a browser-to-Supabase end-to-end test is still outstanding.
