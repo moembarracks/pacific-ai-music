@@ -158,6 +158,12 @@ if (root) {
     if (["pay_per_view","subscription","business_licence"].includes(accessMode) && (priceMinor === null || !Number.isSafeInteger(priceMinor) || priceMinor <= 0)) {
       setStatus("Enter a valid price for this paid access type.", true); return;
     }
+    if (!document.getElementById("pam-rights-owner-declaration").checked) {
+      setStatus("Confirm that you own this work or have authority to submit it.", true); return;
+    }
+    if (document.getElementById("pam-rights-ai").checked && !document.getElementById("pam-rights-ai-tools").value.trim()) {
+      setStatus("Name the AI tool used, or untick the AI-assisted declaration.", true); return;
+    }
     if (accessMode === "free" && !allowFree) {
       setStatus("To offer free access, explicitly tick the owner-authorised free access option.", true); return;
     }
@@ -173,15 +179,17 @@ if (root) {
         title, work_type: workType,
         description: document.getElementById("pam-rights-description").value
       });
-      await call("update_draft", {
+      const draftSettings = {
         work_id: created.work.id, access_mode: accessMode, currency,
-        price_minor: priceMinor, allow_stream: allowStream,
+        allow_stream: allowStream,
         allow_download: allowDownload, allow_external_share: allowShare,
         allow_embed: allowEmbed, allow_free_access: allowFree,
         rights_declaration: { owner_affirms_authority: document.getElementById("pam-rights-owner-declaration").checked },
         ai_disclosure: { uses_ai_tools: document.getElementById("pam-rights-ai").checked,
           tools: document.getElementById("pam-rights-ai-tools").value.trim() }
-      });
+      };
+      if (priceMinor !== null) draftSettings.price_minor = priceMinor;
+      await call("update_draft", draftSettings);
       form.reset();
       document.getElementById("pam-rights-currency").value = "PGK";
       setStatus("Private draft created. Upload the original file when ready; nothing has been released.");
