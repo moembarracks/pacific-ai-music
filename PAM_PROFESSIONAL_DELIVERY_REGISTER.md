@@ -39,6 +39,12 @@ The existing programme and architecture registers remain authoritative for the b
 | Alathreem assistant | Product concept and interface references exist in the wider build | No verified full-service AI assistant backend established | Define safe scope, connect approved services server-side, protect private data, provide source-aware answers and human escalation |
 | Payments and payouts | Revenue model, pricing and payout interfaces/calculators exist | Real financial settlement is not ready; company/bank/provider arrangements remain outstanding | Keep payment collection and payouts disabled until company registration, business bank account, provider onboarding, compliance and reconciliation are complete |
 
+## New operational specification — Alathreem, finance and customer service
+
+The detailed target design is committed in [PAM_ASSISTANT_ACCOUNTABILITY_CUSTOMER_SERVICE_SPEC.md](PAM_ASSISTANT_ACCOUNTABILITY_CUSTOMER_SERVICE_SPEC.md). It defines role-based financial reporting, double-entry accounting and immutable history, PDF/Word/Excel exports, customer and creator statements, a ticket-based customer service centre, in-app/email notifications, optional consent-based SMS/WhatsApp, and Alathreem's approval boundaries.
+
+This is a specification only. Existing sales/subscription/payout tables and local notification demonstrations do not constitute a complete accounting ledger, official export engine, production support desk or messaging service. No financial or messaging backend was deployed by this specification commit.
+
 ## Priority delivery sequence
 
 ### Gate 1 — Make the visitor journey coherent
