@@ -2986,6 +2986,16 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   border-radius:8px;
   padding:10px;
 }
+
+/* PAM ALATHREEM TALKING HOST 1.0 */
+#alathreem-voicebar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#09243d;border-bottom:1px solid #17628b}
+#alathreem-avatar-orb{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8af2ff,#087ee8 55%,#071426);border:2px solid #8beaff;box-shadow:0 0 16px #18cfff66;color:#06172a;font-size:22px;font-weight:900;overflow:hidden}
+#alathreem-avatar-orb img{width:100%;height:100%;object-fit:cover}
+#alathreem-voice-state{font-size:11px;color:#a9d8ed;line-height:1.4;flex:1}
+#alathreem-voice-toggle,#alathreem-voice-stop{border:1px solid #45c9ed;border-radius:8px;padding:8px 9px;background:#0b5e91;color:#fff;font-weight:700;font-size:11px}
+#alathreem-avatar-orb.is-speaking{animation:pamAlathreemPulse .65s ease-in-out infinite alternate}
+@keyframes pamAlathreemPulse{from{transform:scale(1);box-shadow:0 0 8px #18cfff55}to{transform:scale(1.08);box-shadow:0 0 24px #18cfffdd}}
+@media(prefers-reduced-motion:reduce){#alathreem-avatar-orb.is-speaking{animation:none}}
 </style>
 
 <button id="alathreem-button" onclick="pamToggleAI()">
@@ -3000,6 +3010,12 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
     <div style="font-size:11px;font-weight:normal">
       Your Pacific AI Music Assistant
     </div>
+  </div>
+  <div id="alathreem-voicebar">
+    <div id="alathreem-avatar-orb" aria-label="Alathreem AI avatar">IK</div>
+    <div id="alathreem-voice-state" role="status" aria-live="polite">Alathreem voice is ready. Tap Speak to hear replies.</div>
+    <button type="button" id="alathreem-voice-toggle">Speak</button>
+    <button type="button" id="alathreem-voice-stop">Stop</button>
   </div>
 
   <div id="alathreem-messages">
@@ -8697,5 +8713,26 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 <!-- PAM MEMBER AUTH 28.5 END -->
 
 
+
+<!-- PAM ALATHREEM TALKING HOST 1.0 -->
+<script>
+(function(){
+ function init(){
+  const messages=document.getElementById('alathreem-messages'),toggle=document.getElementById('alathreem-voice-toggle'),stop=document.getElementById('alathreem-voice-stop'),state=document.getElementById('alathreem-voice-state'),orb=document.getElementById('alathreem-avatar-orb');
+  if(!messages||!toggle||!stop||!state||!orb||orb.dataset.ready==='1')return;
+  orb.dataset.ready='1';let voiceEnabled=false,lastSpoken='';
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){state.textContent='Voice playback is not supported in this browser. Text assistance remains available.';toggle.disabled=true;return;}
+  const preview=document.getElementById('pam-avatar-photo-preview');
+  function syncPortrait(){if(preview&&preview.src&&preview.style.display!=='none'&&preview.src.startsWith('data:image/')){orb.innerHTML='';const img=document.createElement('img');img.src=preview.src;img.alt='Izzy Kentis avatar portrait';orb.appendChild(img);}}
+  syncPortrait();if(preview)new MutationObserver(syncPortrait).observe(preview,{attributes:true,attributeFilter:['src','style']});
+  function speak(text){if(!voiceEnabled||!text)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-PG';u.rate=.96;u.pitch=.92;u.onstart=()=>{orb.classList.add('is-speaking');state.textContent='Alathreem is speaking. Tap Stop at any time.';};u.onend=()=>{orb.classList.remove('is-speaking');state.textContent='Alathreem is ready for your next question.';};u.onerror=()=>{orb.classList.remove('is-speaking');state.textContent='Voice playback stopped. You can still read the reply.';};window.speechSynthesis.speak(u);}
+  toggle.addEventListener('click',()=>{voiceEnabled=!voiceEnabled;toggle.textContent=voiceEnabled?'Voice On':'Speak';if(voiceEnabled){state.textContent='Voice enabled. New Alathreem replies will be spoken.';const first=messages.querySelector('.alathreem-msg:not(.alathreem-user)');if(first)speak(first.innerText||first.textContent);}else{window.speechSynthesis.cancel();orb.classList.remove('is-speaking');state.textContent='Voice is off. Replies will remain in text.';}});
+  stop.addEventListener('click',()=>{window.speechSynthesis.cancel();orb.classList.remove('is-speaking');state.textContent='Speech stopped.';});
+  new MutationObserver(records=>{if(!voiceEnabled)return;for(const rec of records){for(const node of rec.addedNodes){if(node.nodeType===1&&node.classList.contains('alathreem-msg')&&!node.classList.contains('alathreem-user')){const t=(node.innerText||node.textContent||'').replace(/^🤖\\s*Alathreem:\\s*/,'').trim();if(t&&t!==lastSpoken){lastSpoken=t;speak(t);}}}}}).observe(messages,{childList:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- END PAM ALATHREEM TALKING HOST 1.0 -->
 </body>
 </html>
