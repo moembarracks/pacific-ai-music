@@ -567,3 +567,92 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("pagehide", stopSpeech);
   console.info("PAM Avatar Studio 2.0 on-device speech preview ready.");
 });
+
+
+/* PAM AVATAR STUDIO 3.0 — LOCAL AVATAR PRESENTATION PREVIEW
+   Combines the selected portrait, avatar name and script in one presentation panel.
+   Voice playback remains the browser's on-device speech preview; this is not lip-sync.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  const root = document.getElementById("pam-ai-avatar-studio");
+  if (!root || root.dataset.presentationPreviewReady === "1") return;
+
+  const photoInput = root.querySelector("#pam-avatar-photo");
+  const photoPreview = root.querySelector("#pam-avatar-photo-preview");
+  const nameInput = root.querySelector("#pam-avatar-name");
+  const scriptInput = root.querySelector("#pam-avatar-script");
+  if (!photoInput || !photoPreview || !nameInput || !scriptInput) return;
+
+  root.dataset.presentationPreviewReady = "1";
+
+  const panel = document.createElement("section");
+  panel.id = "pam-avatar-presentation-preview";
+  panel.setAttribute("aria-label", "Avatar presentation preview");
+  panel.style.cssText = "margin-top:18px;padding:18px;background:linear-gradient(135deg,#0b2036,#123b58);border:1px solid #55dcff;border-radius:16px;";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "5 · Avatar presentation preview";
+  heading.style.cssText = "margin:0 0 8px;color:#65dcff;font-size:18px;";
+
+  const intro = document.createElement("p");
+  intro.textContent = "See your selected avatar, presenter name and script together before recording or sending the project to a video service.";
+  intro.style.cssText = "margin:0 0 14px;color:#c5d9e8;font-size:13px;line-height:1.6;";
+
+  const stage = document.createElement("div");
+  stage.style.cssText = "display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:16px;align-items:center;padding:14px;background:#071426;border:1px solid #315b78;border-radius:12px;";
+
+  const image = document.createElement("img");
+  image.alt = "Avatar presentation portrait";
+  image.style.cssText = "display:none;width:100%;max-height:210px;object-fit:contain;border-radius:10px;background:#102943;";
+
+  const placeholder = document.createElement("div");
+  placeholder.textContent = "Your avatar image will appear here";
+  placeholder.style.cssText = "min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;border:1px dashed #4b83a2;border-radius:10px;color:#9fc2d8;font-size:12px;";
+
+  const details = document.createElement("div");
+  details.style.cssText = "min-width:0;";
+
+  const presenter = document.createElement("h4");
+  presenter.style.cssText = "margin:0 0 9px;color:#f5c542;font-size:18px;overflow-wrap:anywhere;";
+
+  const scriptLabel = document.createElement("div");
+  scriptLabel.textContent = "PRESENTATION SCRIPT";
+  scriptLabel.style.cssText = "margin-bottom:6px;color:#65dcff;font-size:10px;font-weight:900;letter-spacing:1px;";
+
+  const transcript = document.createElement("p");
+  transcript.style.cssText = "margin:0;color:#f4f9ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7;";
+
+  details.append(presenter, scriptLabel, transcript);
+  stage.append(image, placeholder, details);
+
+  const note = document.createElement("p");
+  note.textContent = "Preview only: the browser can speak the script using the voice controls above. Real mouth movement, lip-sync, rendered video and MP4 export are not connected yet.";
+  note.style.cssText = "margin:12px 0 0;color:#a9c4d8;font-size:12px;line-height:1.6;";
+
+  const update = function () {
+    presenter.textContent = nameInput.value.trim() || "Your avatar presenter";
+    transcript.textContent = scriptInput.value.trim() || "Your presentation script will appear here as you write.";
+    const selectedImage = photoPreview.getAttribute("src");
+    if (photoPreview.style.display !== "none" && selectedImage) {
+      image.src = selectedImage;
+      image.style.display = "block";
+      placeholder.style.display = "none";
+    } else {
+      image.removeAttribute("src");
+      image.style.display = "none";
+      placeholder.style.display = "flex";
+    }
+  };
+
+  panel.append(heading, intro, stage, note);
+  const audioSection = root.querySelector("#pam-avatar-audio");
+  const audioCard = audioSection && audioSection.closest("div[style]");
+  (audioCard || root).insertAdjacentElement("afterend", panel);
+
+  [nameInput, scriptInput].forEach(el => el.addEventListener("input", update));
+  photoInput.addEventListener("change", function () {
+    window.requestAnimationFrame(update);
+  });
+  update();
+  console.info("PAM Avatar Studio 3.0 local presentation preview ready.");
+});
