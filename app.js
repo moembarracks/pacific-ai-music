@@ -779,3 +779,96 @@ document.addEventListener("DOMContentLoaded", function () {
   render("alerts");
   console.info("PAM Five Feature Suite 1.0 ready — local interactive test release.");
 });
+
+
+
+/* PAM CREATOR LAUNCHPAD 1.0 — LOCAL TEST RELEASE */
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.getElementById("pam-creator-launchpad")) return;
+  const style=document.createElement("style");
+  style.textContent=`
+    #pam-creator-launchpad{padding:52px 7%;background:linear-gradient(135deg,#091a2d,#102c45 55%,#081629);color:#f5f9ff;border-top:1px solid #28516e}
+    #pam-creator-launchpad *{box-sizing:border-box}
+    #pam-creator-launchpad .pcl-wrap{max-width:1180px;margin:auto}
+    #pam-creator-launchpad .pcl-kicker{text-align:center;color:#eac46e;font-size:11px;font-weight:900;letter-spacing:2px}
+    #pam-creator-launchpad h2{text-align:center;color:white;font-size:clamp(26px,4vw,38px);margin:8px 0}
+    #pam-creator-launchpad .pcl-intro{text-align:center;color:#b7ccdf;max-width:760px;margin:0 auto 22px;line-height:1.6}
+    #pam-creator-launchpad .pcl-alert{padding:12px 14px;border:1px solid #92743c;border-radius:10px;background:#302817;color:#ffe7b0;font-size:12px;line-height:1.6;margin:18px 0}
+    #pam-creator-launchpad .pcl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    #pam-creator-launchpad .pcl-card{padding:16px;border:1px solid #315875;border-radius:13px;background:#0a2036}
+    #pam-creator-launchpad h3{color:#66dcff;margin:0 0 8px;font-size:19px}
+    #pam-creator-launchpad p{line-height:1.6}
+    #pam-creator-launchpad .pcl-muted{color:#afc6d9;font-size:13px}
+    #pam-creator-launchpad label{display:block;color:#e1effb;font-weight:700;font-size:13px;margin-top:10px}
+    #pam-creator-launchpad input,#pam-creator-launchpad textarea,#pam-creator-launchpad select{width:100%;padding:11px;margin:5px 0 8px;border:1px solid #456b87;border-radius:8px;background:#06192b;color:white;font:inherit;min-height:42px}
+    #pam-creator-launchpad textarea{min-height:100px;resize:vertical}
+    #pam-creator-launchpad button{padding:10px 14px;border:1px solid #4a9bb9;border-radius:9px;background:#087da8;color:white;font-weight:800;cursor:pointer;min-height:40px}
+    #pam-creator-launchpad button.secondary{background:#173650;border-color:#456982}
+    #pam-creator-launchpad button.danger{background:#48232c;border-color:#925263}
+    #pam-creator-launchpad .pcl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:20px 0}
+    #pam-creator-launchpad .pcl-tabs button{background:#102d47;border-color:#385d78;font-size:12px}
+    #pam-creator-launchpad .pcl-tabs button[aria-selected=true]{background:#087da8;border:2px solid #67dcff}
+    #pam-creator-launchpad .pcl-panel{padding:clamp(15px,3vw,24px);border:1px solid #315875;border-radius:16px;background:#0b2035}
+    #pam-creator-launchpad .pcl-status{min-height:22px;color:#f2d17c;font-size:12px;margin-top:9px}
+    #pam-creator-launchpad .pcl-check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #25445c;color:#d9e8f5;font-size:13px}
+    #pam-creator-launchpad .pcl-check input{width:auto;min-height:0;margin:3px 0}
+    #pam-creator-launchpad .pcl-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#06182a;border:1px solid #345c78;border-radius:10px;padding:14px;color:#dcecf8;line-height:1.6}
+    @media(max-width:700px){#pam-creator-launchpad{padding:40px 15px}#pam-creator-launchpad .pcl-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  `;
+  document.head.appendChild(style);
+  const section=document.createElement("section");
+  section.id="pam-creator-launchpad";
+  section.innerHTML=`
+    <div class="pcl-wrap">
+      <div class="pcl-kicker">PACIFIC AI MUSIC · CREATOR WORKSPACE</div>
+      <h2>PAM Creator Launchpad</h2>
+      <p class="pcl-intro">Prepare your next release, introduce your music professionally, connect with potential collaborators and check your rights-readiness before submission.</p>
+      <div class="pcl-alert"><strong>LOCAL TEST RELEASE:</strong> These tools save drafts in this browser on this device only. They do not upload music, publish announcements, contact artists, submit releases or provide legal clearance. Do not enter passwords, payment details or identity-document numbers.</div>
+      <div class="pcl-tabs" role="tablist" aria-label="Creator Launchpad tools">
+        <button role="tab" aria-selected="true" data-panel="release">📅 Release Planner</button>
+        <button role="tab" aria-selected="false" data-panel="kit">🎤 Artist Media Kit</button>
+        <button role="tab" aria-selected="false" data-panel="collab">🤝 Collaboration Board</button>
+        <button role="tab" aria-selected="false" data-panel="rights">🛡 Rights Checklist</button>
+      </div>
+      <div class="pcl-panel" id="pcl-panel" role="tabpanel" aria-live="polite"></div>
+    </div>`;
+  const first=document.getElementById("pam-community-suite");
+  if(first&&first.parentNode)first.insertAdjacentElement("afterend",section);else document.body.appendChild(section);
+  const storageKey="pamCreatorLaunchpadV1";
+  const load=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){return {}}};
+  let data=load();
+  const panel=section.querySelector("#pcl-panel");
+  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){return false}};
+  const say=t=>{const el=panel.querySelector(".pcl-status");if(el)el.textContent=t};
+  function show(which){
+    section.querySelectorAll("[data-panel]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.panel===which)));
+    if(which==="release"){
+      const items=Array.isArray(data.releases)?data.releases:[];
+      panel.innerHTML=`<h3>Release Planner</h3><p class="pcl-muted">Map out an upcoming single, EP or album. Dates and progress are planning notes, not a distribution booking.</p><label for="pcl-title">Release title</label><input id="pcl-title" maxlength="100" placeholder="Enter your song or project title"><label for="pcl-type">Release type</label><select id="pcl-type"><option>Single</option><option>EP</option><option>Album</option><option>Music video</option></select><label for="pcl-date">Target release date</label><input id="pcl-date" type="date"><label for="pcl-stage">Planning stage</label><select id="pcl-stage"><option>Writing / production</option><option>Recording complete</option><option>Mixing and mastering</option><option>Artwork and promotion</option><option>Ready for rights review</option></select><button id="pcl-save-release">Save release plan</button><div class="pcl-status" role="status"></div><div class="pcl-grid" style="margin-top:15px">${items.length?items.map((r,i)=>`<article class="pcl-card"><strong>${safe(r.title)}</strong><p class="pcl-muted">${safe(r.type)} · ${safe(r.date||"Date not set")}</p><span class="pcl-muted">Stage: ${safe(r.stage)}</span><p><button class="danger" data-remove-release="${i}">Remove plan</button></p></article>`).join(""):'<div class="pcl-card pcl-muted">No release plans saved yet.</div>'}</div>`;
+      panel.querySelector("#pcl-save-release").onclick=()=>{const title=panel.querySelector("#pcl-title").value.trim();if(!title){say("Enter a release title first.");return}data.releases=(data.releases||[]).concat({title,type:panel.querySelector("#pcl-type").value,date:panel.querySelector("#pcl-date").value,stage:panel.querySelector("#pcl-stage").value}).slice(-30);persist();show("release");say("Release plan saved locally on this device.")};
+      panel.querySelectorAll("[data-remove-release]").forEach(b=>b.onclick=()=>{data.releases.splice(Number(b.dataset.removeRelease),1);persist();show("release")});
+    }else if(which==="kit"){
+      const k=data.kit||{};
+      panel.innerHTML=`<h3>Artist Media Kit Builder</h3><p class="pcl-muted">Create a simple professional artist introduction to copy into your own promotional materials.</p><label for="pcl-artist">Artist / stage name</label><input id="pcl-artist" maxlength="80" value="${safe(k.artist||"")}" placeholder="Artist name"><label for="pcl-genre">Music style / genre</label><input id="pcl-genre" maxlength="100" value="${safe(k.genre||"")}" placeholder="e.g. PNG island reggae, gospel, R&B"><label for="pcl-bio">Short artist biography</label><textarea id="pcl-bio" maxlength="900" placeholder="Introduce your music and creative journey">${safe(k.bio||"")}</textarea><label for="pcl-links">Public music / social links</label><textarea id="pcl-links" maxlength="600" placeholder="Add links to public profiles or releases">${safe(k.links||"")}</textarea><div class="pcl-grid"><button id="pcl-preview-kit">Generate preview</button><button class="secondary" id="pcl-save-kit">Save draft</button></div><div class="pcl-status" role="status"></div><h4 style="color:#fff">Media kit preview</h4><div class="pcl-preview" id="pcl-kit-preview">Your artist introduction will appear here.</div>`;
+      const build=()=>{const v={artist:panel.querySelector("#pcl-artist").value.trim(),genre:panel.querySelector("#pcl-genre").value.trim(),bio:panel.querySelector("#pcl-bio").value.trim(),links:panel.querySelector("#pcl-links").value.trim()};panel.querySelector("#pcl-kit-preview").textContent=[v.artist||"Artist name",v.genre?"Genre: "+v.genre:"",v.bio,v.links?"Public links: "+v.links:""].filter(Boolean).join("\\n\\n");return v};
+      panel.querySelector("#pcl-preview-kit").onclick=()=>{build();say("Preview generated. Check the wording before using it.")};
+      panel.querySelector("#pcl-save-kit").onclick=()=>{data.kit=build();persist();say("Media kit draft saved locally.")};
+    }else if(which==="collab"){
+      const posts=Array.isArray(data.collabs)?data.collabs:[];
+      panel.innerHTML=`<h3>Collaboration Board</h3><p class="pcl-muted">Draft a collaboration notice describing the creative help you are looking for. This is a private local noticeboard preview, not a public matching service.</p><label for="pcl-role">What are you looking for?</label><select id="pcl-role"><option>Vocalist / singer</option><option>Songwriter / lyricist</option><option>Producer / beat maker</option><option>Instrumentalist</option><option>Music video creator</option><option>Mixing / mastering support</option><option>Other creative collaboration</option></select><label for="pcl-description">Project description</label><textarea id="pcl-description" maxlength="500" placeholder="Describe the project, style and contribution you need"></textarea><label for="pcl-contact">Public contact method (optional)</label><input id="pcl-contact" maxlength="120" placeholder="A public email or social profile"><button id="pcl-add-collab">Save collaboration draft</button><div class="pcl-status" role="status"></div><h4 style="color:white;margin-top:20px">Your saved drafts</h4><div class="pcl-grid">${posts.length?posts.map((p,i)=>`<article class="pcl-card"><span class="pcl-muted">${safe(p.role)}</span><p>${safe(p.description)}</p><p class="pcl-muted">${safe(p.contact||"No contact added")}</p><button class="danger" data-del-collab="${i}">Delete draft</button></article>`).join(""):'<div class="pcl-card pcl-muted">No collaboration drafts yet.</div>'}</div>`;
+      panel.querySelector("#pcl-add-collab").onclick=()=>{const description=panel.querySelector("#pcl-description").value.trim();if(!description){say("Describe the collaboration first.");return}data.collabs=(data.collabs||[]).concat({role:panel.querySelector("#pcl-role").value,description,contact:panel.querySelector("#pcl-contact").value.trim()}).slice(-30);persist();show("collab");say("Collaboration draft saved locally. It has not been published.")};
+      panel.querySelectorAll("[data-del-collab]").forEach(b=>b.onclick=()=>{data.collabs.splice(Number(b.dataset.delCollab),1);persist();show("collab")});
+    }else if(which==="rights"){
+      const checks=["I created the original lyrics, composition or recording, or have written permission for the parts I did not create.","I have identified every co-writer, performer, producer and other relevant rights contributor.","Any samples, beats, loops or third-party material have a licence that covers my intended use.","I have checked that artwork, photographs and video footage are mine or properly licensed.","I can provide truthful information about AI tools used in creating this work.","I have reviewed the proposed title, credits and ownership information for accuracy."];
+      const chosen=Array.isArray(data.rights)?data.rights:[];
+      panel.innerHTML=`<h3>Creator Rights Readiness Checklist</h3><p class="pcl-muted">Use this checklist to prepare an original-work submission. It is an organisational aid only, not legal advice, a copyright registration or PAM approval.</p><div class="pcl-card"><div style="display:flex;justify-content:space-between;gap:10px"><strong>Preparation progress</strong><strong id="pcl-progress">${chosen.length}/${checks.length}</strong></div><div style="height:9px;background:#203d55;border-radius:10px;margin-top:10px;overflow:hidden"><div id="pcl-progress-bar" style="height:100%;width:${chosen.length/checks.length*100}%;background:#43c7e9"></div></div></div><div style="margin-top:12px">${checks.map((c,i)=>`<label class="pcl-check"><input type="checkbox" data-right-check="${i}" ${chosen.includes(i)?"checked":""}><span>${safe(c)}</span></label>`).join("")}</div><div class="pcl-status" role="status"></div><div class="pcl-alert">Only tick a statement when it is accurate and you can support it. If you are unsure about ownership or permission, pause and seek clarification before submitting the work.</div><button class="secondary" id="pcl-reset-rights">Reset checklist</button>`;
+      const update=()=>{const count=panel.querySelectorAll("[data-right-check]:checked").length;panel.querySelector("#pcl-progress").textContent=count+"/"+checks.length;panel.querySelector("#pcl-progress-bar").style.width=(count/checks.length*100)+"%"};
+      panel.querySelectorAll("[data-right-check]").forEach(b=>b.addEventListener("change",()=>{data.rights=Array.from(panel.querySelectorAll("[data-right-check]:checked")).map(x=>Number(x.dataset.rightCheck));persist();update()}));
+      panel.querySelector("#pcl-reset-rights").onclick=()=>{data.rights=[];persist();show("rights");say("Checklist reset.")};
+    }
+  }
+  section.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.panel)));
+  show("release");
+  console.info("PAM Creator Launchpad 1.0 ready — local interactive test release.");
+});
