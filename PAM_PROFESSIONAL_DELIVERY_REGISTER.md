@@ -237,3 +237,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Files remain local to the browser in this first release; no upload or cloud project storage is implemented.
 - Important limitations: built-in scene presets are not AI-generated backgrounds; true AI image/background generation, automatic lyric transcription, vocal separation, account-entitlement verification at the tool action layer, cloud project saving and cross-device sync remain future integration work. Use only music and visual material the member owns or is authorised to use.
 - Static validation after the change: no duplicate HTML IDs. Commit: `bd94fc86cece09fcb54d5a19798abe8f447f1433`. Live GitHub Pages deployment and mobile/browser runtime testing are not yet independently verified.
+
+
+## International Showcase & Partnerships Centre — first public-facing release
+
+- Added the public section `#pam-international-partnerships` to the website, with navigation and Service Directory entry.
+- Introduces partnership pathways for corporate sponsors, responsible investors/impact capital, NGOs and development organisations, technology partners, education/cultural institutions, and media/distribution.
+- Includes links to existing music, Creative Lab, thumbnail/karaoke and avatar areas.
+- Provides separate email enquiry routes for general partnerships, investor expressions of interest, and NGO/development partnerships using the published PAM contact address.
+- Includes principles for creator rights, written agreements, safeguarding, measurable verified impact and separation of sponsorship/grant/investment funds from creator royalties.
+- Includes a clear legal-status notice: this is an invitation to discuss interest, not an offer of shares/securities or guaranteed returns; company formation, legal structuring and due diligence must be completed before any investment transaction. No unconfirmed organisation is represented as a PAM partner or endorser.
+- Static HTML validation: no duplicate IDs. Commit: `cdb1dee2e510a31a773a3292f1325c5843e3d63c`. Live Pages deployment, mobile rendering and email-client behaviour are not independently verified.
