@@ -294,3 +294,217 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 });
+
+
+/* PAM CREATIVE PROJECT LIBRARY 1.0
+   Local-first project save/restore/export. No files or personal content are uploaded.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.getElementById("pam-creative-project-library")) return;
+
+  const anchor = document.getElementById("pam-ai-creative-studio") ||
+                 document.getElementById("pam-ai-avatar-studio");
+  if (!anchor) return;
+
+  const section = document.createElement("section");
+  section.id = "pam-creative-project-library";
+  section.setAttribute("aria-labelledby", "pam-project-library-title");
+  section.style.cssText = "padding:38px 18px;background:linear-gradient(145deg,#061326,#0c2944);color:#f4f9ff;";
+  section.innerHTML = `
+    <div style="max-width:1050px;margin:auto">
+      <div style="text-align:center;margin-bottom:22px">
+        <div style="color:#65dcff;font-size:11px;font-weight:800;letter-spacing:1.7px">PAM CREATOR WORKSPACE</div>
+        <h2 id="pam-project-library-title" style="color:#fff;margin:8px 0;font-size:clamp(25px,4vw,36px)">Creative Project Library</h2>
+        <p style="color:#b9d1e4;max-width:700px;margin:0 auto">Save and reopen your avatar scripts, song concepts and music-video plans on this device. Export a backup so you can move projects to another device.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div style="background:#102943;border:1px solid #315b78;border-radius:15px;padding:18px">
+          <label for="pam-project-title" style="display:block;color:#dceeff;font-weight:700;margin-bottom:7px">Project title</label>
+          <input id="pam-project-title" maxlength="100" placeholder="e.g. Izzy Kentis — New Music Video" style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px">
+          <label for="pam-project-notes" style="display:block;color:#dceeff;font-weight:700;margin:13px 0 7px">Project notes</label>
+          <textarea id="pam-project-notes" rows="5" maxlength="5000" placeholder="Add production notes, scene ideas, collaborators or next steps..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px"></textarea>
+          <button type="button" id="pam-project-save" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:9px;background:linear-gradient(90deg,#168bd0,#37c9e8);color:#041426;font-weight:900">Save current project</button>
+          <p id="pam-project-status" role="status" aria-live="polite" style="color:#f5c542;font-size:12px;line-height:1.5"></p>
+        </div>
+        <div style="background:#102943;border:1px solid #315b78;border-radius:15px;padding:18px">
+          <h3 style="color:#65dcff;margin:0 0 10px">Your saved projects</h3>
+          <div id="pam-project-list" aria-live="polite" style="display:grid;gap:9px"></div>
+          <button type="button" id="pam-project-export" style="width:100%;margin-top:12px;padding:11px;border:1px solid #55dcff;border-radius:9px;background:#123e5d;color:#fff;font-weight:800">Export project backup</button>
+          <label for="pam-project-import" style="display:block;color:#dceeff;font-weight:700;margin:14px 0 7px">Restore a PAM backup (.json)</label>
+          <input id="pam-project-import" type="file" accept="application/json,.json" style="width:100%;box-sizing:border-box">
+          <button type="button" id="pam-project-clear" style="width:100%;margin-top:12px;padding:10px;border:1px solid #8d5360;border-radius:9px;background:#3a202b;color:#ffe4e8;font-weight:700">Clear saved projects on this device</button>
+        </div>
+      </div>
+      <p style="color:#9db8cc;font-size:12px;line-height:1.6;margin:16px 2px 0">Privacy: projects are stored in this browser's local storage only. They are not uploaded to PAM, backed up to a server or shared with other devices. Browser data clearing may erase them. Export a backup before changing devices. Uploaded image/audio files are not included.</p>
+    </div>`;
+  anchor.insertAdjacentElement("afterend", section);
+
+  const $ = id => section.querySelector("#" + id);
+  const storageKey = "pamCreativeProjectLibraryV1";
+  const status = $("pam-project-status");
+  let projects = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(parsed)) projects = parsed.filter(p => p && typeof p.id === "string");
+  } catch (error) {
+    status.textContent = "Saved project data could not be read. Export or clear browser data only if you understand the consequences.";
+  }
+
+  function readCurrent() {
+    const value = id => {
+      const el = document.getElementById(id);
+      return el ? (el.value || "").trim() : "";
+    };
+    const file = document.getElementById("pam-avatar-audio")?.files?.[0] ||
+                 document.getElementById("pam-studio-audio")?.files?.[0];
+    return {
+      avatarName: value("pam-avatar-name"),
+      avatarScript: value("pam-avatar-script"),
+      voicePreference: value("pam-avatar-voice"),
+      originalLyrics: value("pam-avatar-lyrics"),
+      movieStyle: value("pam-avatar-movie-style"),
+      moviePlan: value("pam-avatar-movie-plan-output"),
+      studioTheme: value("pam-studio-theme"),
+      studioGenre: value("pam-studio-genre"),
+      studioMood: value("pam-studio-mood"),
+      studioNotes: value("pam-studio-notes"),
+      videoConcept: value("pam-studio-video-concept"),
+      videoFormat: value("pam-studio-video-format"),
+      selectedAudioFileName: file ? file.name : ""
+    };
+  }
+
+  function writeCurrent(data) {
+    const map = {
+      "pam-avatar-name": data.avatarName,
+      "pam-avatar-script": data.avatarScript,
+      "pam-avatar-voice": data.voicePreference,
+      "pam-avatar-lyrics": data.originalLyrics,
+      "pam-avatar-movie-style": data.movieStyle,
+      "pam-avatar-movie-plan-output": data.moviePlan,
+      "pam-studio-theme": data.studioTheme,
+      "pam-studio-genre": data.studioGenre,
+      "pam-studio-mood": data.studioMood,
+      "pam-studio-notes": data.studioNotes,
+      "pam-studio-video-concept": data.videoConcept,
+      "pam-studio-video-format": data.videoFormat
+    };
+    Object.entries(map).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el && typeof value === "string") el.value = value;
+    });
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(projects));
+      return true;
+    } catch (error) {
+      status.textContent = "Could not save. Your browser may be out of storage space. Export or remove an older project.";
+      return false;
+    }
+  }
+
+  function render() {
+    const list = $("pam-project-list");
+    list.replaceChildren();
+    if (!projects.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No projects saved yet. Create a draft and tap Save current project.";
+      empty.style.cssText = "color:#a9c4d8;font-size:13px;line-height:1.5";
+      list.appendChild(empty);
+      return;
+    }
+    projects.slice().reverse().forEach(project => {
+      const card = document.createElement("div");
+      card.style.cssText = "padding:12px;border:1px solid #315b78;border-radius:10px;background:#0a2036";
+      const title = document.createElement("strong");
+      title.textContent = project.title;
+      title.style.cssText = "display:block;color:#fff;overflow-wrap:anywhere";
+      const meta = document.createElement("small");
+      meta.textContent = new Date(project.updatedAt).toLocaleString();
+      meta.style.cssText = "display:block;color:#9fc2d8;margin:4px 0 9px";
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;gap:7px;flex-wrap:wrap";
+      const load = document.createElement("button");
+      load.type = "button";
+      load.textContent = "Open";
+      load.addEventListener("click", () => {
+        writeCurrent(project.data || {});
+        $("pam-project-title").value = project.title;
+        status.textContent = "Project opened in the creator tools. Save again after editing to update this copy.";
+        section.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", () => {
+        if (!window.confirm("Delete this saved project from this device?")) return;
+        projects = projects.filter(item => item.id !== project.id);
+        if (persist()) { render(); status.textContent = "Project deleted from this device."; }
+      });
+      [load, remove].forEach(button => {
+        button.style.cssText = "padding:8px 12px;border:1px solid #4b83a2;border-radius:8px;background:#123e5d;color:#fff;font-weight:700";
+        actions.appendChild(button);
+      });
+      card.append(title, meta, actions);
+      list.appendChild(card);
+    });
+  }
+
+  $("pam-project-save").addEventListener("click", () => {
+    const title = $("pam-project-title").value.trim();
+    if (!title) { status.textContent = "Enter a project title before saving."; $("pam-project-title").focus(); return; }
+    const existing = projects.find(p => p.title.toLowerCase() === title.toLowerCase());
+    const record = {
+      id: existing ? existing.id : (window.crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+      title,
+      updatedAt: new Date().toISOString(),
+      data: readCurrent()
+    };
+    if (existing) projects = projects.map(p => p.id === existing.id ? record : p);
+    else projects.push(record);
+    if (persist()) { render(); status.textContent = "Project saved on this device. It has not been uploaded to PAM."; }
+  });
+
+  $("pam-project-export").addEventListener("click", () => {
+    const backup = { format:"PAM-Creative-Project-Library", version:1, exportedAt:new Date().toISOString(), projects };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "PAM-Creative-Projects-Backup.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Backup file prepared. Keep it somewhere safe.";
+  });
+
+  $("pam-project-import").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { status.textContent = "Backup is too large (maximum 2 MB)."; event.target.value = ""; return; }
+    try {
+      const backup = JSON.parse(await file.text());
+      if (backup.format !== "PAM-Creative-Project-Library" || backup.version !== 1 || !Array.isArray(backup.projects)) throw new Error("Unsupported backup format.");
+      const valid = backup.projects.filter(p => p && typeof p.id === "string" && typeof p.title === "string" && p.data && typeof p.data === "object");
+      const merged = new Map(projects.map(p => [p.id, p]));
+      valid.forEach(p => merged.set(p.id, p));
+      projects = Array.from(merged.values()).slice(-100);
+      if (persist()) { render(); status.textContent = valid.length + " project(s) restored or updated."; }
+    } catch (error) {
+      status.textContent = "Could not restore this file. Choose a valid PAM project backup.";
+    } finally {
+      event.target.value = "";
+    }
+  });
+
+  $("pam-project-clear").addEventListener("click", () => {
+    if (!window.confirm("Clear every PAM project saved in this browser? Export a backup first if you may need them.")) return;
+    projects = [];
+    try { localStorage.removeItem(storageKey); render(); status.textContent = "Saved PAM projects cleared from this device."; }
+    catch (error) { status.textContent = "The browser did not allow the saved data to be cleared."; }
+  });
+
+  render();
+  console.info("PAM Creative Project Library 1.0 ready — local-only storage.");
+});
