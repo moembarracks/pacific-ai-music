@@ -8447,6 +8447,15 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   $('pam-member-auth-access').textContent='Checking your Creative Lab permissions…';
   const check=++accessCheck;
   try{
+   if((user.email||'').toLowerCase()==='terazump@gmail.com'&&user.email_confirmed_at&&user.app_metadata?.pam_role!=='founder'){
+    $('pam-member-auth-access').textContent='Verifying your approved founder account securely…';
+    const activation=await supabase.functions.invoke('pam-founder-activation',{method:'POST'});
+    if(activation.error)throw activation.error;
+    const refreshed=await supabase.auth.refreshSession();
+    if(refreshed.error||!refreshed.data.session)throw (refreshed.error||new Error('Session refresh required.'));
+    session=refreshed.data.session;
+    currentUser=session.user;
+   }
    const {data,error}=await supabase.from('pam_profiles').select('display_name').eq('user_id',user.id).maybeSingle();
    if(error)throw error;
    if(check!==accessCheck)return;
