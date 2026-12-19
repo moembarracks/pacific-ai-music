@@ -1,0 +1,5 @@
+[functions.create-creator-consent]
+verify_jwt = true
+
+[functions.submit-production-request]
+verify_jwt = true
