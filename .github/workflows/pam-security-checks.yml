@@ -12,6 +12,21 @@ permissions:
   security-events: write
 
 jobs:
+  workspace-quality:
+    name: Validate PAM workspace prototype
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check workspace JavaScript syntax
+        run: node --check pam-integrated-platform.js
+      - name: Run workspace guardrail tests
+        run: node scripts/test-pam-workspace.mjs
+
   secret-scan:
     name: Scan repository for exposed secrets
     runs-on: ubuntu-latest
