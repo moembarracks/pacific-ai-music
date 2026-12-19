@@ -281,3 +281,5 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Drafts remain private. A release requires a verified original asset, rights review and immutable owner approval for the exact version and permission snapshot.
 - **Status: FRONTEND CONNECTED TO DEPLOYED BACKEND; LIVE AUTHENTICATED BROWSER FLOW NOT YET TESTED.** Payment provider checkout/webhooks and buyer entitlement issuance are not connected. The workspace explicitly warns that paid access cannot yet be purchased/unlocked. Signed URL issue, upload finalisation, and real device/browser behaviour still need end-to-end testing.
 - Direct test route: `https://moembarracks.github.io/pacific-ai-music/#pam-owner-rights-centre`.
+
+- GitHub Actions **PAM Security Checks** workflow run #74 for the rights-centre homepage commit completed successfully. This is an automated repository check, not a substitute for authenticated browser, upload, payment or release testing.
