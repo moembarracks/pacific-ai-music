@@ -8400,6 +8400,7 @@ Prototype notice: This form creates a local registration preview only. It does n
     <strong id="pam-member-auth-name">Signed in</strong>
     <p id="pam-member-auth-email" style="margin:5px 0;color:#c5d9e8"></p>
     <p id="pam-member-auth-access" style="margin:5px 0;color:#c5d9e8"></p>
+    <p><a id="pam-founder-dashboard-link" href="founder.html" style="display:none;color:#7de8ff;font-weight:800;text-decoration:underline">Open Founder Dashboard →</a></p>
     <div class="pam-auth-actions"><button id="pam-signout" type="button">Sign out</button></div>
    </div>
    <p style="font-size:11px;color:#91adc2;margin-bottom:0">Security notice: PAM will never ask you to share your password or verification code. Founder permissions are assigned only through a trusted administrative process; they cannot be selected during registration.</p>
@@ -8437,6 +8438,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   if(!user){
    account.style.display='none';
    signup.style.display='block';login.style.display='block';
+   $('pam-founder-dashboard-link').style.display='none';
    setCreativeLabAccess(false);
    return;
   }
@@ -8467,6 +8469,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
    const allowed=result.data===true;
    setCreativeLabAccess(allowed);
    $('pam-member-auth-access').textContent=allowed?'Creative Lab access: approved.':'Creative Lab access: not currently active. An account alone does not activate a subscription.';
+   $('pam-founder-dashboard-link').style.display=user.app_metadata?.pam_role==='founder'?'inline-block':'none';
    message('You are securely signed in to PAM.');
   }catch(error){
    if(check!==accessCheck)return;
