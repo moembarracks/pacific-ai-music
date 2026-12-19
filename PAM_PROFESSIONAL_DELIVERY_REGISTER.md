@@ -217,3 +217,13 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - **Status: SPECIFICATION APPROVED; NOT IMPLEMENTED.** No AI restoration provider, secure upload pipeline, generation backend, print-ready export engine or social publishing integration has been connected yet.
 - Delivery order: design the member experience; secure authenticated storage and job records; evaluate provider quality/cost/privacy; connect restoration and graphics; implement truthful print/export; conduct invited beta testing.
 
+
+## Restore, Design & Print Studio — first member workspace release
+
+- Added a dedicated **Restore, Design & Print Studio** panel inside the protected PAM Creative Lab.
+- The existing Creative Lab member sign-in and founder/subscription access gate surrounds this tool; it is not exposed as a guest upload feature.
+- First release supports local JPG/PNG/WebP image selection (20 MB limit), original/result preview, browser-based brightness, contrast, saturation and warmth adjustments, simple text overlay, PNG download and browser print dialog.
+- Image processing stays in the visitor's browser in this first release; no image is uploaded to PAM or sent to an external provider.
+- **Status: FRONT-END LOCAL IMAGE EDITOR ADDED; NOT AI RESTORATION.** It does not yet remove scratches, reconstruct missing details, perform true AI colourisation, OCR articles, or produce server-saved project history. Output remains limited to source image pixel dimensions.
+- Full AI restoration, article scan cleanup/OCR, professional poster/graphic templates, avatar generation, private cloud project storage, print-ready PDF/page sizing and social-platform integrations remain planned and require provider, privacy, security and cost review.
+- Direct social publishing is not enabled. Members can download their work and share it themselves.
