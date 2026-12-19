@@ -656,3 +656,126 @@ document.addEventListener("DOMContentLoaded", function () {
   update();
   console.info("PAM Avatar Studio 3.0 local presentation preview ready.");
 });
+
+
+
+/* PAM FIVE FEATURE SUITE 1.0 — LOCAL INTERACTIVE TEST RELEASE */
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.getElementById("pam-community-suite")) return;
+
+  const style = document.createElement("style");
+  style.id = "pam-community-suite-styles";
+  style.textContent = `
+    #pam-community-suite{padding:58px 7%;background:radial-gradient(ellipse at 12% 0%,#123b5d,transparent 38%),linear-gradient(145deg,#061326,#0b2038 58%,#071426);color:#f4f8ff;border-top:1px solid #24516d}
+    #pam-community-suite *{box-sizing:border-box}
+    #pam-community-suite .pfs-wrap{max-width:1180px;margin:auto}
+    #pam-community-suite .pfs-kicker{color:#f0c76c;font-size:11px;font-weight:900;letter-spacing:2px;text-align:center}
+    #pam-community-suite h2{font-size:clamp(27px,4vw,39px);text-align:center;margin:8px 0;color:#fff}
+    #pam-community-suite .pfs-intro{max-width:760px;margin:0 auto 22px;text-align:center;color:#bdd1e2}
+    #pam-community-suite .pfs-notice{padding:12px 15px;margin:18px auto 24px;border:1px solid #9b7838;border-radius:11px;background:#302817;color:#ffe7ad;font-size:12px;line-height:1.6}
+    #pam-community-suite .pfs-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:20px 0}
+    #pam-community-suite button,#pam-community-suite input,#pam-community-suite textarea,#pam-community-suite select{font:inherit}
+    #pam-community-suite button{cursor:pointer}
+    #pam-community-suite .pfs-tab{min-height:48px;padding:10px 8px;border:1px solid #38627f;border-radius:10px;background:#102b45;color:#dceeff;font-weight:800;font-size:12px}
+    #pam-community-suite .pfs-tab[aria-selected=true]{border:2px solid #55dcff;background:linear-gradient(110deg,#087da8,#15527b);color:#fff}
+    #pam-community-suite .pfs-panel{padding:clamp(15px,3vw,24px);border:1px solid #2d5875;border-radius:17px;background:linear-gradient(145deg,#102943,#091b30);box-shadow:0 14px 38px #0004}
+    #pam-community-suite .pfs-panel h3{margin:0 0 8px;color:#65dcff;font-size:21px}
+    #pam-community-suite .pfs-muted{color:#a9c5d9;font-size:13px;line-height:1.6}
+    #pam-community-suite .pfs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+    #pam-community-suite .pfs-card{padding:15px;border:1px solid #315a77;border-radius:12px;background:#0a2036;min-width:0}
+    #pam-community-suite .pfs-card strong{color:#fff}
+    #pam-community-suite .pfs-chip{display:inline-block;padding:4px 8px;border-radius:20px;background:#183d58;color:#9ceaff;font-size:10px;font-weight:800}
+    #pam-community-suite .pfs-action{min-height:42px;padding:10px 14px;border:1px solid #4d9bb8;border-radius:9px;background:#087eaa;color:#fff;font-weight:800}
+    #pam-community-suite .pfs-secondary{background:#173651;border-color:#456983}
+    #pam-community-suite .pfs-danger{background:#43232d;border-color:#925264;color:#ffe4e8}
+    #pam-community-suite input,#pam-community-suite textarea,#pam-community-suite select{width:100%;min-height:44px;padding:11px 12px;border:1px solid #426b88;border-radius:9px;background:#071a2d;color:#f7fbff;margin:5px 0 11px}
+    #pam-community-suite textarea{min-height:90px;resize:vertical}
+    #pam-community-suite label{display:block;color:#dceeff;font-size:13px;font-weight:700}
+    #pam-community-suite .pfs-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    #pam-community-suite .pfs-row input{flex:1;min-width:180px}
+    #pam-community-suite .pfs-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #24445d}
+    #pam-community-suite .pfs-item:last-child{border-bottom:0}
+    #pam-community-suite .pfs-status{min-height:22px;color:#f3cf75;font-size:12px;margin-top:10px}
+    #pam-community-suite .pfs-empty{padding:18px;border:1px dashed #456983;border-radius:10px;color:#a9c5d9;text-align:center;font-size:13px}
+    #pam-community-suite .pfs-hidden{display:none!important}
+    @media(max-width:760px){#pam-community-suite{padding:42px 15px}#pam-community-suite .pfs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#pam-community-suite .pfs-tab:last-child{grid-column:1/-1}}
+    @media(prefers-reduced-motion:reduce){#pam-community-suite *{scroll-behavior:auto!important;transition:none!important}}
+  `;
+  document.head.appendChild(style);
+
+  const section=document.createElement("section");
+  section.id="pam-community-suite";
+  section.innerHTML=`
+    <div class="pfs-wrap">
+      <div class="pfs-kicker">PACIFIC AI MUSIC · NEW EXPERIENCE</div>
+      <h2>Discover. Connect. Create.</h2>
+      <p class="pfs-intro">Explore five new PAM experiences designed for artists and listeners across the Pacific.</p>
+      <div class="pfs-notice"><strong>TEST RELEASE — IMPORTANT:</strong> These features are interactive website prototypes. Test entries are saved only in this browser on this device. They are not published to other members, sent to PAM servers, or proof of artist verification. Do not enter passwords, payment details or sensitive personal information.</div>
+      <div class="pfs-tabs" role="tablist" aria-label="PAM feature areas">
+        <button class="pfs-tab" role="tab" aria-selected="true" data-tab="alerts">🔔 Notifications</button>
+        <button class="pfs-tab" role="tab" aria-selected="false" data-tab="discover">🌏 Discover Music</button>
+        <button class="pfs-tab" role="tab" aria-selected="false" data-tab="community">💬 Fan Community</button>
+        <button class="pfs-tab" role="tab" aria-selected="false" data-tab="playlists">🎵 Playlists</button>
+        <button class="pfs-tab" role="tab" aria-selected="false" data-tab="identity">✓ Artist Identity</button>
+      </div>
+      <div class="pfs-panel" id="pfs-content" role="tabpanel" aria-live="polite"></div>
+    </div>`;
+  const anchor=document.querySelector(".header")||document.body.firstElementChild;
+  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement("afterend",section);else document.body.prepend(section);
+  const nav=document.querySelector(".header nav");
+  if(nav&&!nav.querySelector('a[href="#pam-community-suite"]')){
+    const link=document.createElement("a");link.href="#pam-community-suite";link.textContent="PAM Features";nav.appendChild(link);
+  }
+
+  const key="pamFiveFeatureSuiteV1";
+  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}};
+  const save=data=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){return false}};
+  let state=read();
+  const content=section.querySelector("#pfs-content");
+  const status=(message)=>{const el=content.querySelector(".pfs-status");if(el)el.textContent=message};
+  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'" :"&#39;"}[ch]));
+  const examples=[
+    {name:"Pacific Island Reggae",genre:"Reggae",region:"Pacific",detail:"Explore island rhythms and original releases."},
+    {name:"PNG Gospel Voices",genre:"Gospel",region:"Papua New Guinea",detail:"Discover uplifting original gospel music."},
+    {name:"Afro-Pacific Fusion",genre:"Afro / Fusion",region:"Global Pacific",detail:"A meeting point for contemporary sounds."},
+    {name:"Island R&B Sessions",genre:"R&B",region:"Pacific",detail:"Smooth melodies and modern island production."}
+  ];
+  const notifications=()=>Array.isArray(state.notifications)?state.notifications:[
+    {id:"welcome",title:"Welcome to the PAM feature test",detail:"Your new notification centre is ready to explore.",read:false},
+    {id:"creator",title:"Creator tools spotlight",detail:"Visit Creator Studio to explore the existing creator workspace.",read:false},
+    {id:"rights",title:"Creator ownership matters",detail:"PAM continues to put original work and rights protection first.",read:true}
+  ];
+
+  function render(tab){
+    section.querySelectorAll(".pfs-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+    if(tab==="alerts"){
+      const items=notifications();
+      content.innerHTML=`<h3>Notification Centre</h3><p class="pfs-muted">A single place to review PAM activity updates and announcements.</p><div class="pfs-row"><span class="pfs-chip">${items.filter(n=>!n.read).length} unread</span><button class="pfs-action pfs-secondary" id="pfs-read-all">Mark all as read</button><button class="pfs-action" id="pfs-add-alert">Add test alert</button></div><div class="pfs-card" style="margin-top:14px">${items.length?items.map(n=>`<div class="pfs-item"><div><strong>${esc(n.title)}</strong><div class="pfs-muted">${esc(n.detail)}</div><span class="pfs-chip">${n.read?"Read":"Unread"}</span></div><button class="pfs-action pfs-secondary" data-read="${esc(n.id)}">${n.read?"Seen":"Mark read"}</button></div>`).join(""):'<div class="pfs-empty">You are all caught up.</div>'}</div><div class="pfs-status" role="status"></div>`;
+      content.querySelector("#pfs-read-all").onclick=()=>{state.notifications=items.map(n=>({...n,read:true}));save(state);render("alerts")};
+      content.querySelector("#pfs-add-alert").onclick=()=>{state.notifications=[{id:"test-"+Date.now(),title:"Your PAM test alert",detail:"This sample alert was created on this device.",read:false},...items];save(state);render("alerts");status("Test notification added to this browser.")};
+      content.querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>{state.notifications=items.map(n=>n.id===b.dataset.read?{...n,read:true}:n);save(state);render("alerts")});
+    }else if(tab==="discover"){
+      content.innerHTML=`<h3>Music Discovery</h3><p class="pfs-muted">Explore genre and regional discovery collections. The cards below are sample collections, not live catalogue listings.</p><label for="pfs-search">Search sample collections</label><input id="pfs-search" placeholder="Try gospel, reggae, Pacific..."><div class="pfs-grid" id="pfs-discovery-grid"></div><div class="pfs-status" role="status"></div>`;
+      const draw=()=>{const q=content.querySelector("#pfs-search").value.toLowerCase();const found=examples.filter(x=>(x.name+" "+x.genre+" "+x.region).toLowerCase().includes(q));content.querySelector("#pfs-discovery-grid").innerHTML=found.length?found.map((x,i)=>`<article class="pfs-card"><span class="pfs-chip">${esc(x.region)}</span><h4 style="color:#65dcff;margin:10px 0 5px">${esc(x.name)}</h4><strong>${esc(x.genre)}</strong><p class="pfs-muted">${esc(x.detail)}</p><button class="pfs-action" data-collection="${i}">Save collection</button></article>`).join(""):'<div class="pfs-empty">No matching sample collections. Try another search.</div>';content.querySelectorAll("[data-collection]").forEach(b=>b.onclick=()=>{const item=examples[Number(b.dataset.collection)];state.savedCollections=Array.isArray(state.savedCollections)?state.savedCollections:[];if(!state.savedCollections.includes(item.name))state.savedCollections.push(item.name);save(state);status(item.name+" saved in this browser.")})};
+      content.querySelector("#pfs-search").addEventListener("input",draw);draw();
+    }else if(tab==="community"){
+      const posts=Array.isArray(state.posts)?state.posts:[];
+      content.innerHTML=`<h3>Fan Community</h3><p class="pfs-muted">A local community-board prototype. Your test posts remain private to this browser and are not visible to other PAM visitors.</p><label for="pfs-post-name">Display name (optional)</label><input id="pfs-post-name" maxlength="50" placeholder="Your artist or fan name"><label for="pfs-post-text">Your community update</label><textarea id="pfs-post-text" maxlength="500" placeholder="Share a music update, encouragement or question..."></textarea><button class="pfs-action" id="pfs-post-submit">Publish local test post</button><div class="pfs-status" role="status"></div><h4 style="color:#fff;margin:22px 0 8px">Your test feed</h4><div>${posts.length?posts.slice().reverse().map(p=>`<article class="pfs-card" style="margin:9px 0"><strong>${esc(p.name||"PAM community member")}</strong><span class="pfs-muted"> · ${esc(new Date(p.createdAt).toLocaleString())}</span><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.text)}</p><span class="pfs-chip">Local test post</span></article>`).join(""):'<div class="pfs-empty">No test posts yet. Write the first community update above.</div>'}</div><button class="pfs-action pfs-danger" id="pfs-clear-posts">Clear my local test posts</button>`;
+      content.querySelector("#pfs-post-submit").onclick=()=>{const textValue=content.querySelector("#pfs-post-text").value.trim();if(!textValue){status("Write a short update before publishing.");return}state.posts=posts.concat({name:content.querySelector("#pfs-post-name").value.trim(),text:textValue,createdAt:new Date().toISOString()}).slice(-50);save(state);render("community");status("Your post is saved locally on this device only.")};
+      content.querySelector("#pfs-clear-posts").onclick=()=>{state.posts=[];save(state);render("community")};
+    }else if(tab==="playlists"){
+      const lists=Array.isArray(state.playlists)?state.playlists:[];
+      content.innerHTML=`<h3>Personal Playlists</h3><p class="pfs-muted">Create a playlist and add song titles to organise your listening ideas. This test does not stream or upload audio.</p><label for="pfs-list-name">Playlist name</label><input id="pfs-list-name" maxlength="70" placeholder="e.g. Pacific Gospel Favourites"><button class="pfs-action" id="pfs-create-list">Create playlist</button><div class="pfs-status" role="status"></div><div style="margin-top:16px">${lists.length?lists.map((l,i)=>`<article class="pfs-card" style="margin:10px 0"><div class="pfs-row" style="justify-content:space-between"><strong>${esc(l.name)}</strong><span class="pfs-chip">${l.songs.length} tracks</span></div><div class="pfs-row" style="margin-top:10px"><input data-song-input="${i}" placeholder="Song title to add" aria-label="Song title"><button class="pfs-action" data-song-add="${i}">Add song</button></div><ul style="color:#c5d9e8;padding-left:20px">${l.songs.map(s=>"<li>"+esc(s)+"</li>").join("")||"<li>No songs added yet.</li>"}</ul><button class="pfs-action pfs-danger" data-list-delete="${i}">Delete playlist</button></article>`).join(""):'<div class="pfs-empty">You have not created a playlist yet.</div>'}</div>`;
+      content.querySelector("#pfs-create-list").onclick=()=>{const name=content.querySelector("#pfs-list-name").value.trim();if(!name){status("Enter a playlist name first.");return}state.playlists=lists.concat({name,songs:[]}).slice(-30);save(state);render("playlists");status("Playlist created on this device.")};
+      content.querySelectorAll("[data-song-add]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.songAdd),input=content.querySelector('[data-song-input="'+i+'"]'),song=input.value.trim();if(!song){status("Enter a song title first.");return}state.playlists[i].songs.push(song);save(state);render("playlists");status("Song title added to your local playlist.")});
+      content.querySelectorAll("[data-list-delete]").forEach(b=>b.onclick=()=>{state.playlists.splice(Number(b.dataset.listDelete),1);save(state);render("playlists")});
+    }else if(tab==="identity"){
+      const draft=state.identityDraft||{};
+      content.innerHTML=`<h3>Verified Artist Identity</h3><p class="pfs-muted">Prepare an artist identity review request. This form is a local draft only: it does not verify an artist, upload identity documents or submit a request to PAM.</p><form id="pfs-identity-form"><label for="pfs-artist-name">Artist / stage name</label><input id="pfs-artist-name" maxlength="80" required value="${esc(draft.name||"")}" placeholder="Your public artist name"><label for="pfs-artist-email">Contact email</label><input id="pfs-artist-email" type="email" maxlength="120" required value="${esc(draft.email||"")}" placeholder="Your contact email"><label for="pfs-artist-links">Official music or social links (optional)</label><textarea id="pfs-artist-links" maxlength="700" placeholder="Paste public profile links only">${esc(draft.links||"")}</textarea><label><input id="pfs-artist-confirm" type="checkbox" required style="width:auto;min-height:0;margin-right:8px">I confirm that I control or am authorised to represent this artist profile.</label><button class="pfs-action" type="submit">Save identity review draft</button></form><div class="pfs-status" role="status"></div><div class="pfs-notice" style="margin-bottom:0">No verification badge is awarded by this prototype. PAM must independently check artist identity, profile control and supporting evidence through a secure review process before granting verified status. Never enter ID numbers or upload identity documents in this test form.</div>`;
+      content.querySelector("#pfs-identity-form").onsubmit=e=>{e.preventDefault();state.identityDraft={name:content.querySelector("#pfs-artist-name").value.trim(),email:content.querySelector("#pfs-artist-email").value.trim(),links:content.querySelector("#pfs-artist-links").value.trim(),savedAt:new Date().toISOString()};save(state);status("Identity review draft saved locally. No verification request has been submitted.")};
+    }
+  }
+  section.querySelectorAll(".pfs-tab").forEach(b=>b.addEventListener("click",()=>render(b.dataset.tab)));
+  render("alerts");
+  console.info("PAM Five Feature Suite 1.0 ready — local interactive test release.");
+});
