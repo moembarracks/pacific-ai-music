@@ -195,3 +195,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Updated `index.html` blob SHA: `59559041b72fc7eb6b0a5c0da9064125f7bdcd66`.
 - Implementation commit: `512da406ba0e1f6dd302edfeab366d6d9c594888`.
 - This is a source-code update. GitHub Pages deployment and visual review on Android/mobile and desktop still require runtime confirmation.
+
+## Alathreem voice-enabled host — 20 December 2026
+
+- Added a voice control strip to the existing floating Alathreem assistant.
+- Browser-native speech synthesis can read the welcome message and newly generated Alathreem text replies after the visitor explicitly enables Speak.
+- Added a Stop control, live status text, and a reduced-motion-aware speaking indicator.
+- The existing AI Avatar Studio image preview can supply the visible portrait locally when an image has been selected in that browser. This does not publish or persist the founder's portrait for other visitors.
+- **Status: FRONT-END VOICE PREVIEW ONLY.** This is not provider-backed real-time avatar animation or lip-sync. The assistant's current response logic remains a prototype, and no external avatar provider, voice clone, server AI, or visitor voice recording has been connected.
+- **Remaining release gates:** add the founder-approved Izzy Kentis portrait as a controlled public asset; select and approve a real-time avatar provider and budget; configure provider credentials only in a secure server-side secret store; implement consent, privacy, rate limits, fallback text and moderation; then test on mobile and desktop.
+- No paid provider account, API credits, or subscription was purchased.
+
