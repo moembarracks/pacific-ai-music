@@ -185,3 +185,13 @@ The first controlled public-experience implementation has been committed to `ind
 - Commit: `1bdfedd04c56044243565372ce9a4d91dc5f63d0`.
 
 This confirms the GitHub source update and static checks only. GitHub Pages deployment, mobile/desktop rendering and live link behaviour have not yet been independently verified. Continue with runtime QA before describing this homepage as publicly live.
+
+
+## 20 December 2026 — Plain-language page explanations
+
+- Added a visible, plain-language explanation immediately below the main heading on 47 identified visitor-facing and operational page sections in `index.html`.
+- Explanations state each page's purpose, who it is for, what visitors can expect, and important boundaries where a screen is a preview, planned workflow, local demonstration, or not yet connected to a live backend.
+- Added a responsive shared style for these explanations. Existing section IDs, navigation targets, forms, catalogue content, and feature handlers were preserved.
+- Updated `index.html` blob SHA: `59559041b72fc7eb6b0a5c0da9064125f7bdcd66`.
+- Implementation commit: `512da406ba0e1f6dd302edfeab366d6d9c594888`.
+- This is a source-code update. GitHub Pages deployment and visual review on Android/mobile and desktop still require runtime confirmation.
