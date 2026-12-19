@@ -259,3 +259,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Specifies auditable owner approvals, short-lived protected links, server-side entitlement checks, account/security controls, privacy, rights complaints, takedowns, AI/third-party material safeguards and applicable-law review.
 - **Status: POLICY / ENGINEERING SPECIFICATION ADDED; TECHNICAL ENFORCEMENT NOT YET IMPLEMENTED OR END-TO-END VERIFIED.** Do not claim that copying or screen recording can be made impossible. Secure backend enforcement, storage controls, payment-provider verification, audit logging and adversarial testing remain required before protected releases are enabled.
 - Legal framework must be reviewed by qualified Papua New Guinea counsel before public commercial launch; this specification is not legal advice.
+
+
+## Owner-Controlled Content Rights & Release Enforcement — backend foundation
+
+- Added Supabase tables for creator works, protected asset metadata, immutable owner release approvals, paid/free access entitlements, append-only rights events and protected-access logs.
+- All six tables have RLS enabled. Verified with SQL that `anon` and `authenticated` have no SELECT grant; the server-side `service_role` has the required access. No client-facing policies were added.
+- Created the private Storage bucket `pam-protected-media` (public=false, 500 MB per-file cap, allow-listed media/document MIME types). No Storage object policies exist, so browser clients cannot directly read or upload objects.
+- Deployed JWT-protected Edge Function `pam-content-rights` (version 2). Server-side actions cover draft creation/updates, owner upload authorisation and finalisation, creator submission, privileged rights-review transitions, exact-version owner release approval, and short-lived signed access URLs.
+- Access URL checks are server-side: published status, separate stream/download/share permissions, owner approval and a matching paid entitlement or explicitly owner-approved free/preview access. Signed URLs expire after 60 seconds. Paid entitlements cannot be created by browser clients; payment-provider verification/webhook integration remains outstanding.
+- **Status: BACKEND FOUNDATION DEPLOYED; END-TO-END TESTING AND FRONTEND INTEGRATION OUTSTANDING.** No creator-facing upload/release controls have yet been connected to this service. Do not claim full production enforcement until signed-in creator, reviewer, buyer, payment, expiry/refund, and unauthorised-access tests pass.
+- Security advisor still reports informational RLS-enabled/no-policy notices for server-only tables; this is intentional because client grants are absent. The separate leaked-password protection warning remains open and should be enabled before public launch.
