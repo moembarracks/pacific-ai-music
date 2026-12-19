@@ -39,6 +39,14 @@ The existing programme and architecture registers remain authoritative for the b
 | Alathreem assistant | Product concept and interface references exist in the wider build | No verified full-service AI assistant backend established | Define safe scope, connect approved services server-side, protect private data, provide source-aware answers and human escalation |
 | Payments and payouts | Revenue model, pricing and payout interfaces/calculators exist | Real financial settlement is not ready; company/bank/provider arrangements remain outstanding | Keep payment collection and payouts disabled until company registration, business bank account, provider onboarding, compliance and reconciliation are complete |
 
+## Finance foundation — first database phase completed
+
+The engineering status and verification record is committed in [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md). Five restricted tables now exist in the non-public `private` schema for accounting periods, chart of accounts, journal headers, journal lines and append-only journal events. They enforce single-currency PGK/USD journals, integer minor units, balanced posting, open-period checks and immutability after posting. RLS is enabled and browser roles have no access.
+
+A transaction test confirmed balanced posting succeeds, unbalanced posting is rejected, posted journal lines cannot be edited, and all test fixtures were rolled back. No chart of accounts has been seeded, no sales imported, no reports issued and no real payments or payouts enabled. The 85/15 commercial rule is not automated; the unresolved 2% charge is not configured.
+
+**Release-control limitation:** the schema was iterated directly on the hosted database and is not yet represented in the formal Supabase migration history. A canonical CLI-generated migration and reconciliation are required before production rollout.
+
 ## New operational specification — Alathreem, finance and customer service
 
 The detailed target design is committed in [PAM_ASSISTANT_ACCOUNTABILITY_CUSTOMER_SERVICE_SPEC.md](PAM_ASSISTANT_ACCOUNTABILITY_CUSTOMER_SERVICE_SPEC.md). It defines role-based financial reporting, double-entry accounting and immutable history, PDF/Word/Excel exports, customer and creator statements, a ticket-based customer service centre, in-app/email notifications, optional consent-based SMS/WhatsApp, and Alathreem's approval boundaries.
