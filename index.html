@@ -8347,5 +8347,173 @@ Prototype notice: This form creates a local registration preview only. It does n
 </script>
 <!-- END PAM SHARED LANGUAGE PREFERENCE GATE -->
 
+
+<!-- PAM MEMBER AUTH 28.5 START -->
+<style id="pam-member-auth-styles">
+#pam-member-auth{padding:38px 18px;background:linear-gradient(145deg,#071426,#102b46);color:#f4f9ff;border-bottom:1px solid #28516e}
+#pam-member-auth .pam-auth-wrap{max-width:920px;margin:auto}
+#pam-member-auth .pam-auth-card{background:#0b2036;border:1px solid #39708f;border-radius:16px;padding:22px;box-shadow:0 14px 35px #0003}
+#pam-member-auth h2{margin:0 0 7px;color:#fff;font-size:clamp(24px,4vw,32px)}
+#pam-member-auth p{color:#b9d1e2;line-height:1.6}
+#pam-member-auth .pam-auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#pam-member-auth label{display:block;margin:12px 0 6px;color:#dceeff;font-weight:700;font-size:13px}
+#pam-member-auth input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #39708f;border-radius:9px;background:#071426;color:#fff;font:inherit}
+#pam-member-auth button{padding:12px 16px;border:1px solid #55dcff;border-radius:9px;background:#174b69;color:#fff;font-weight:800;cursor:pointer}
+#pam-member-auth button:disabled{opacity:.55;cursor:wait}
+#pam-member-auth .pam-auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+#pam-member-auth-status{min-height:24px;color:#f5c542;font-size:13px;line-height:1.5}
+#pam-member-auth-account{display:none;padding:13px;margin-top:14px;background:#102943;border:1px solid #28516e;border-radius:10px}
+#pam-member-auth-account strong{color:#7de8ff}
+#pam-creative-lab{display:none}
+#pam-creative-lab-lock{padding:32px 18px;background:#0b2036;color:#f4f9ff;border:1px solid #39708f;border-radius:14px;max-width:1050px;margin:28px auto;text-align:center}
+#pam-creative-lab-lock h3{color:#f5c542;margin-top:0}
+#pam-creative-lab-lock p{color:#c5d9e8;line-height:1.6}
+</style>
+<section id="pam-member-auth" aria-labelledby="pam-member-auth-title">
+ <div class="pam-auth-wrap">
+  <div class="pam-auth-card">
+   <div style="color:#7de8ff;font-size:11px;font-weight:800;letter-spacing:1.5px">PACIFIC AI MUSIC · SECURE MEMBER ACCESS</div>
+   <h2 id="pam-member-auth-title">Your PAM account</h2>
+   <p>Create a member account or sign in to access protected PAM features. Use an email address you control. Email confirmation may be required before your first sign-in.</p>
+   <div class="pam-auth-grid">
+    <form id="pam-signup-form">
+     <h3 style="color:#f5c542;margin:5px 0">Create account</h3>
+     <label for="pam-signup-name">Display name</label>
+     <input id="pam-signup-name" name="display_name" type="text" maxlength="80" autocomplete="name" required>
+     <label for="pam-signup-email">Email address</label>
+     <input id="pam-signup-email" name="email" type="email" autocomplete="email" required>
+     <label for="pam-signup-password">Password (at least 8 characters)</label>
+     <input id="pam-signup-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+     <div class="pam-auth-actions"><button type="submit">Create my PAM account</button></div>
+    </form>
+    <form id="pam-login-form">
+     <h3 style="color:#f5c542;margin:5px 0">Member sign in</h3>
+     <label for="pam-login-email">Email address</label>
+     <input id="pam-login-email" name="email" type="email" autocomplete="email" required>
+     <label for="pam-login-password">Password</label>
+     <input id="pam-login-password" name="password" type="password" autocomplete="current-password" required>
+     <div class="pam-auth-actions"><button type="submit">Sign in</button><button id="pam-reset-password" type="button">Reset password</button></div>
+    </form>
+   </div>
+   <p id="pam-member-auth-status" role="status" aria-live="polite">Connecting securely to PAM account services…</p>
+   <div id="pam-member-auth-account">
+    <strong id="pam-member-auth-name">Signed in</strong>
+    <p id="pam-member-auth-email" style="margin:5px 0;color:#c5d9e8"></p>
+    <p id="pam-member-auth-access" style="margin:5px 0;color:#c5d9e8"></p>
+    <div class="pam-auth-actions"><button id="pam-signout" type="button">Sign out</button></div>
+   </div>
+   <p style="font-size:11px;color:#91adc2;margin-bottom:0">Security notice: PAM will never ask you to share your password or verification code. Founder permissions are assigned only through a trusted administrative process; they cannot be selected during registration.</p>
+  </div>
+ </div>
+</section>
+<div id="pam-creative-lab-lock" role="status">
+ <h3>Creative Lab access is protected</h3>
+ <p>Sign in to your PAM account. Access is then checked securely against your founder permission or an active PAM subscription. Creating an account alone does not grant paid or founder access.</p>
+ <a href="#pam-member-auth" style="color:#7de8ff;text-decoration:underline;font-weight:800">Go to PAM account sign-in</a>
+</div>
+<script type="module" id="pam-member-auth-script">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+(function(){
+ const SUPABASE_URL='https://sycgvjajtpbolhtvuinl.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh';
+ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+ });
+ const $=id=>document.getElementById(id);
+ const signup=$('pam-signup-form'),login=$('pam-login-form'),status=$('pam-member-auth-status');
+ const account=$('pam-member-auth-account'),creativeLab=$('pam-creative-lab'),lock=$('pam-creative-lab-lock');
+ const signupButton=signup.querySelector('button[type="submit"]'),loginButton=login.querySelector('button[type="submit"]');
+ let currentUser=null,accessCheck=0;
+ function message(text){status.textContent=text;}
+ function busy(value){signupButton.disabled=value;loginButton.disabled=value;}
+ function setCreativeLabAccess(allowed){
+  if(creativeLab)creativeLab.style.display=allowed?'block':'none';
+  if(lock)lock.style.display=allowed?'none':'block';
+ }
+ async function refreshSession(session){
+  const user=session&&session.user?session.user:null;
+  currentUser=user;
+  if(!user){
+   account.style.display='none';
+   signup.style.display='block';login.style.display='block';
+   setCreativeLabAccess(false);
+   return;
+  }
+  signup.style.display='none';login.style.display='none';
+  account.style.display='block';
+  $('pam-member-auth-name').textContent='PAM member account';
+  $('pam-member-auth-email').textContent=user.email||'Signed-in member';
+  $('pam-member-auth-access').textContent='Checking your Creative Lab permissions…';
+  const check=++accessCheck;
+  try{
+   const {data,error}=await supabase.from('pam_profiles').select('display_name').eq('user_id',user.id).maybeSingle();
+   if(error)throw error;
+   if(check!==accessCheck)return;
+   const displayName=data&&data.display_name?data.display_name:'PAM member';
+   $('pam-member-auth-name').textContent='Welcome, '+displayName;
+   const result=await supabase.rpc('pam_has_creative_lab_access');
+   if(result.error)throw result.error;
+   if(check!==accessCheck)return;
+   const allowed=result.data===true;
+   setCreativeLabAccess(allowed);
+   $('pam-member-auth-access').textContent=allowed?'Creative Lab access: approved.':'Creative Lab access: not currently active. An account alone does not activate a subscription.';
+   message('You are securely signed in to PAM.');
+  }catch(error){
+   if(check!==accessCheck)return;
+   setCreativeLabAccess(false);
+   $('pam-member-auth-access').textContent='Access check unavailable. Protected features remain locked.';
+   message('Signed in, but PAM could not verify feature access. Please try again later.');
+  }
+ }
+ signup.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!signup.reportValidity())return;
+  busy(true);message('Creating your secure PAM account…');
+  const displayName=$('pam-signup-name').value.trim();
+  const email=$('pam-signup-email').value.trim();
+  const password=$('pam-signup-password').value;
+  try{
+   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:window.location.origin}});
+   if(error)throw error;
+   if(data.session){await refreshSession(data.session);message('Your PAM account has been created and you are signed in.');}
+   else message('Registration received. Check your email and confirm your address before signing in.');
+   signup.reset();
+  }catch(error){message(error.message||'PAM registration could not be completed.');}
+  finally{busy(false);}
+ });
+ login.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!login.reportValidity())return;
+  busy(true);message('Signing in securely…');
+  try{
+   const {data,error}=await supabase.auth.signInWithPassword({email:$('pam-login-email').value.trim(),password:$('pam-login-password').value});
+   if(error)throw error;
+   await refreshSession(data.session);
+  }catch(error){message(error.message||'Sign-in failed. Check your details and try again.');}
+  finally{busy(false);}
+ });
+ $('pam-reset-password').addEventListener('click',async()=>{
+  const email=$('pam-login-email').value.trim();
+  if(!email){message('Enter your account email in the sign-in form first.');return;}
+  message('Requesting a password reset email…');
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+  message(error?error.message:'If this email belongs to a PAM account, a password reset link will be sent.');
+ });
+ $('pam-signout').addEventListener('click',async()=>{
+  message('Signing out…');
+  const {error}=await supabase.auth.signOut();
+  if(error){message('Could not sign out. Please try again.');return;}
+  accessCheck++;await refreshSession(null);message('You have signed out.');
+ });
+ supabase.auth.onAuthStateChange((_event,session)=>{refreshSession(session);});
+ supabase.auth.getSession().then(({data,error})=>{
+  if(error){message('PAM account service could not restore your session.');setCreativeLabAccess(false);return;}
+  refreshSession(data.session);
+ }).catch(()=>{message('PAM account service is temporarily unavailable.');setCreativeLabAccess(false);});
+})();
+</script>
+<!-- PAM MEMBER AUTH 28.5 END -->
+
 </body>
 </html>
