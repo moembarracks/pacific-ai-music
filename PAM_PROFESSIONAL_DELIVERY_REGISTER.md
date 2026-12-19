@@ -248,3 +248,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Includes principles for creator rights, written agreements, safeguarding, measurable verified impact and separation of sponsorship/grant/investment funds from creator royalties.
 - Includes a clear legal-status notice: this is an invitation to discuss interest, not an offer of shares/securities or guaranteed returns; company formation, legal structuring and due diligence must be completed before any investment transaction. No unconfirmed organisation is represented as a PAM partner or endorser.
 - Static HTML validation: no duplicate IDs. Commit: `cdb1dee2e510a31a773a3292f1325c5843e3d63c`. Live Pages deployment, mobile rendering and email-client behaviour are not independently verified.
+
+
+## Content Rights, Cyber Safety & Release Approval Policy — specification added
+
+- Added `PAM_CONTENT_RIGHTS_CYBER_SAFETY_AND_RELEASE_POLICY.md`.
+- Establishes owner-first permissions: no public release, external sharing, or download by default; owner approval is required for the exact work/version and release settings.
+- Separates streaming/preview, download, sharing, embedding and licensing permissions. Paid downloads require confirmed payment and a valid owner-approved licence; free access must also be explicitly approved by the owner.
+- Defines private draft, review, owner approval, scheduled, published, disputed/suspended and withdrawn states.
+- Specifies auditable owner approvals, short-lived protected links, server-side entitlement checks, account/security controls, privacy, rights complaints, takedowns, AI/third-party material safeguards and applicable-law review.
+- **Status: POLICY / ENGINEERING SPECIFICATION ADDED; TECHNICAL ENFORCEMENT NOT YET IMPLEMENTED OR END-TO-END VERIFIED.** Do not claim that copying or screen recording can be made impossible. Secure backend enforcement, storage controls, payment-provider verification, audit logging and adversarial testing remain required before protected releases are enabled.
+- Legal framework must be reviewed by qualified Papua New Guinea counsel before public commercial launch; this specification is not legal advice.
