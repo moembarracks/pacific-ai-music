@@ -872,3 +872,98 @@ document.addEventListener("DOMContentLoaded", function () {
   show("release");
   console.info("PAM Creator Launchpad 1.0 ready — local interactive test release.");
 });
+
+
+/* PAM PACIFIC CREATOR DISCOVERY HUB 1.0 — ARTIST/AUDIENCE PREVIEW */
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.getElementById("pam-pacific-discovery-hub")) return;
+  const style=document.createElement("style");
+  style.textContent=`
+    #pam-pacific-discovery-hub{padding:54px 6%;background:radial-gradient(ellipse at 12% 0%,#124365 0,transparent 38%),linear-gradient(145deg,#071426,#0b2038 58%,#10152e);color:#f5f9ff;border-top:1px solid #286080}
+    #pam-pacific-discovery-hub *{box-sizing:border-box}
+    #pam-pacific-discovery-hub .ppdh-wrap{max-width:1180px;margin:auto}
+    #pam-pacific-discovery-hub .ppdh-kicker{text-align:center;color:#f1c96e;font-size:11px;font-weight:900;letter-spacing:2px}
+    #pam-pacific-discovery-hub h2{text-align:center;color:#fff;font-size:clamp(28px,4vw,40px);margin:8px 0}
+    #pam-pacific-discovery-hub .ppdh-intro{max-width:760px;margin:0 auto 24px;text-align:center;color:#bdd0e2;line-height:1.7}
+    #pam-pacific-discovery-hub .ppdh-notice{padding:12px 15px;margin:18px 0;border:1px solid #a47e38;border-radius:11px;background:#302817;color:#ffe7b0;font-size:12px;line-height:1.6}
+    #pam-pacific-discovery-hub .ppdh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+    #pam-pacific-discovery-hub .ppdh-card{padding:18px;border:1px solid #315b79;border-radius:15px;background:linear-gradient(145deg,#102c47,#091b30);min-width:0}
+    #pam-pacific-discovery-hub .ppdh-card h3{margin:0 0 7px;color:#67dcff;font-size:18px}
+    #pam-pacific-discovery-hub .ppdh-card p{margin:0;color:#b9ccdd;font-size:13px;line-height:1.6}
+    #pam-pacific-discovery-hub .ppdh-symbol{font-size:27px;margin-bottom:10px}
+    #pam-pacific-discovery-hub .ppdh-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+    #pam-pacific-discovery-hub button{min-height:42px;padding:10px 14px;border:1px solid #3c9cbb;border-radius:9px;background:#087da8;color:#fff;font-weight:800;cursor:pointer}
+    #pam-pacific-discovery-hub button.secondary{background:#173650;border-color:#456982}
+    #pam-pacific-discovery-hub button[aria-pressed=true]{background:#d9ad4d;color:#071426;border-color:#ffe09a}
+    #pam-pacific-discovery-hub label{display:block;margin:12px 0 6px;color:#e0effa;font-size:13px;font-weight:700}
+    #pam-pacific-discovery-hub input,#pam-pacific-discovery-hub textarea,#pam-pacific-discovery-hub select{width:100%;min-height:44px;padding:11px 12px;border:1px solid #456b87;border-radius:9px;background:#06192b;color:#fff;font:inherit}
+    #pam-pacific-discovery-hub textarea{min-height:95px;resize:vertical}
+    #pam-pacific-discovery-hub .ppdh-form{max-width:760px;margin:24px auto 0;padding:clamp(16px,3vw,25px);border:1px solid #315b79;border-radius:17px;background:#0a2036}
+    #pam-pacific-discovery-hub .ppdh-status{min-height:24px;margin-top:10px;color:#f2d17c;font-size:12px}
+    #pam-pacific-discovery-hub .ppdh-empty{padding:18px;border:1px dashed #426782;border-radius:12px;color:#adc4d7;text-align:center}
+    @media(max-width:600px){#pam-pacific-discovery-hub{padding:40px 15px}}
+  `;
+  document.head.appendChild(style);
+  const section=document.createElement("section");
+  section.id="pam-pacific-discovery-hub";
+  section.innerHTML=`
+    <div class="ppdh-wrap">
+      <div class="ppdh-kicker">PACIFIC AI MUSIC · CREATOR + FAN CONNECTION</div>
+      <h2>Pacific Creator Discovery Hub</h2>
+      <p class="ppdh-intro">A place to discover the sounds of Papua New Guinea and the wider Pacific, introduce original music, and help audiences find new creative voices across genres and cultures.</p>
+      <div class="ppdh-notice"><strong>PREVIEW RELEASE:</strong> Explore the genre pathways and prepare an artist spotlight draft. Drafts are stored only in this browser on this device. They are not public profiles, published releases, account submissions or live audience listings. PAM will publish profiles only through an authenticated, owner-approved service.</div>
+      <h3 style="color:#fff;text-align:center;margin:25px 0 14px">Explore the sound of the Pacific</h3>
+      <div class="ppdh-grid" id="ppdh-genres">
+        <article class="ppdh-card" data-genre="Island Reggae"><div class="ppdh-symbol">🌴</div><h3>Island Reggae</h3><p>Island rhythms, uplifting melodies and contemporary Pacific reggae.</p></article>
+        <article class="ppdh-card" data-genre="Gospel & Worship"><div class="ppdh-symbol">🎶</div><h3>Gospel & Worship</h3><p>Faith, harmony, worship and inspirational original music.</p></article>
+        <article class="ppdh-card" data-genre="R&B & Soul"><div class="ppdh-symbol">🎙️</div><h3>R&B & Soul</h3><p>Expressive vocals, rich harmonies and modern soul influences.</p></article>
+        <article class="ppdh-card" data-genre="Hip-hop & Rap"><div class="ppdh-symbol">🎧</div><h3>Hip-hop & Rap</h3><p>Stories, poetry, rhythm and voices from Pacific communities.</p></article>
+        <article class="ppdh-card" data-genre="Traditional & Fusion"><div class="ppdh-symbol">🥁</div><h3>Traditional & Fusion</h3><p>Local musical heritage meeting new creative arrangements.</p></article>
+        <article class="ppdh-card" data-genre="AI-assisted Original"><div class="ppdh-symbol">✨</div><h3>AI-assisted Original</h3><p>Original creator-led music with honest disclosure of AI tools used.</p></article>
+      </div>
+      <div class="ppdh-form">
+        <h3 style="color:#fff;margin-top:0">Create an artist spotlight draft</h3>
+        <p style="color:#b9ccdd;font-size:13px">Introduce yourself to future listeners. Use public contact links only; never enter passwords or payment details.</p>
+        <label for="ppdh-name">Artist or group name</label><input id="ppdh-name" maxlength="80" placeholder="Your stage name or group">
+        <label for="ppdh-origin">Country / community (optional)</label><input id="ppdh-origin" maxlength="100" placeholder="e.g. Papua New Guinea">
+        <label for="ppdh-genre">Main music style</label><select id="ppdh-genre"><option value="">Choose a style</option><option>Island Reggae</option><option>Gospel & Worship</option><option>R&B & Soul</option><option>Hip-hop & Rap</option><option>Traditional & Fusion</option><option>AI-assisted Original</option><option>Other / mixed styles</option></select>
+        <label for="ppdh-bio">Short artist introduction</label><textarea id="ppdh-bio" maxlength="700" placeholder="Tell audiences what makes your music and story unique"></textarea>
+        <label for="ppdh-link">Public music or social link (optional)</label><input id="ppdh-link" maxlength="300" placeholder="https://...">
+        <div class="ppdh-actions"><button id="ppdh-save">Save spotlight draft</button><button class="secondary" id="ppdh-export">Export my drafts</button></div>
+        <div class="ppdh-status" id="ppdh-status" role="status" aria-live="polite"></div>
+      </div>
+      <div style="margin-top:28px"><h3 style="color:#fff">Spotlight drafts on this device</h3><div id="ppdh-saved" class="ppdh-grid"><div class="ppdh-empty">No artist spotlight drafts saved yet.</div></div></div>
+    </div>`;
+  const launchpad=document.getElementById("pam-creator-launchpad");
+  if(launchpad&&launchpad.parentNode)launchpad.insertAdjacentElement("afterend",section);
+  else document.body.appendChild(section);
+  const key="pamPacificDiscoveryDraftsV1";
+  const status=section.querySelector("#ppdh-status");
+  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const load=()=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};
+  let drafts=load();
+  function render(){
+    const target=section.querySelector("#ppdh-saved");
+    target.innerHTML=drafts.length?drafts.map((d,i)=>'<article class="ppdh-card"><h3>'+safe(d.name)+'</h3><p>'+safe(d.genre)+(d.origin?' · '+safe(d.origin):'')+'</p><p style="margin-top:8px">'+safe(d.bio)+'</p>'+(d.link?'<p style="margin-top:8px;overflow-wrap:anywhere">'+safe(d.link)+'</p>':'')+'<p style="margin-top:12px"><button class="secondary" data-delete="'+i+'">Delete draft</button></p></article>').join(""):'<div class="ppdh-empty">No artist spotlight drafts saved yet.</div>';
+    target.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{drafts.splice(Number(b.dataset.delete),1);persist();render();status.textContent="Draft deleted from this device.";}));
+  }
+  function persist(){try{localStorage.setItem(key,JSON.stringify(drafts));return true}catch(e){status.textContent="This browser could not save the draft. Check available device storage.";return false;}}
+  section.querySelectorAll("#ppdh-genres [data-genre]").forEach(card=>card.addEventListener("click",()=>{section.querySelector("#ppdh-genre").value=card.dataset.genre;section.querySelector("#ppdh-name").focus();status.textContent=card.dataset.genre+" selected for your spotlight draft.";}));
+  section.querySelector("#ppdh-save").addEventListener("click",()=>{
+    const name=section.querySelector("#ppdh-name").value.trim(),genre=section.querySelector("#ppdh-genre").value,bio=section.querySelector("#ppdh-bio").value.trim(),link=section.querySelector("#ppdh-link").value.trim();
+    if(!name||!genre||!bio){status.textContent="Please enter an artist name, music style and short introduction.";return;}
+    if(link&&!/^https:\/\//i.test(link)){status.textContent="For safety, public links must begin with https://";return;}
+    drafts.unshift({name,origin:section.querySelector("#ppdh-origin").value.trim(),genre,bio,link,savedAt:new Date().toISOString()});
+    drafts=drafts.slice(0,30);
+    if(persist()){render();status.textContent="Artist spotlight draft saved on this device. It has not been published to PAM.";section.querySelector("#ppdh-name").value="";section.querySelector("#ppdh-bio").value="";section.querySelector("#ppdh-link").value="";}
+  });
+  section.querySelector("#ppdh-export").addEventListener("click",()=>{
+    if(!drafts.length){status.textContent="There are no drafts to export yet.";return;}
+    const blob=new Blob([JSON.stringify(drafts,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="pam-artist-spotlight-drafts.json";a.click();URL.revokeObjectURL(url);
+    status.textContent="Draft export prepared for this device.";
+  });
+  render();
+  console.info("PAM Pacific Creator Discovery Hub 1.0 ready — local preview release.");
+});
+/* END PAM PACIFIC CREATOR DISCOVERY HUB 1.0 */
