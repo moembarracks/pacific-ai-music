@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>PAM Founder Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071426;color:#f4f8ff;font:16px/1.6 Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #24445f;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;color:#64dcff}.brand span{color:#e5b84c}
+a{color:#7de8ff}.wrap{max-width:1120px;margin:auto;padding:34px 18px 60px}
+.kicker{color:#e5b84c;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
+.muted{color:#aec4d8}.panel{background:#0d2239;border:1px solid #28516e;border-radius:16px;padding:20px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.metric{background:linear-gradient(145deg,#123454,#0a1c31);border:1px solid #32607c;border-radius:14px;padding:18px}
+.metric small{display:block;color:#b6cadd;font-weight:700}.metric strong{display:block;font-size:34px;margin:7px 0;color:#fff}
+.status{color:#ffd778;font-size:13px}.btn{border:1px solid #4bd6fa;border-radius:9px;background:#114c6b;color:#fff;padding:11px 16px;font-weight:800;text-decoration:none;display:inline-block}
+.notice{border-left:4px solid #e5b84c;padding:12px 15px;background:#192b3d;color:#e7edf5;border-radius:7px}
+#loading{color:#7de8ff}footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
+@media(max-width:520px){.wrap{padding-top:25px}.metric strong{font-size:29px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html" style="text-decoration:none">PACIFIC <span>AI MUSIC</span></a><a href="index.html">← Return to PAM</a></header>
+<main class="wrap">
+<div class="kicker">PRIVATE FOUNDER AREA</div>
+<h1>Founder Dashboard</h1>
+<p class="muted">Welcome to your PAM oversight centre. This first release is read-only and displays verified database totals.</p>
+<div class="panel"><strong id="welcome">Checking founder access…</strong><p class="muted" id="account-email"></p><p id="loading">Securely checking your session and loading dashboard totals…</p></div>
+<section class="grid" aria-label="Platform totals">
+<div class="metric"><small>Registered member profiles</small><strong id="members">—</strong><span class="muted">PAM profile records</span></div>
+<div class="metric"><small>Subscription plans</small><strong id="plans">—</strong><span class="muted">Configured plans</span></div>
+<div class="metric"><small>Subscriptions</small><strong id="subscriptions">—</strong><span class="muted">All recorded statuses</span></div>
+<div class="metric"><small>Marketplace sales</small><strong id="sales">—</strong><span class="muted">All recorded statuses</span></div>
+<div class="metric"><small>Creator payout requests</small><strong id="payouts">—</strong><span class="muted">All recorded statuses</span></div>
+</section>
+<div class="panel"><h2>Founder oversight</h2><p class="notice">This dashboard does not yet approve music, change accounts, authorize payouts or expose private artist/payment details. Those controls will be added only after separate permission checks and audit logging are implemented.</p><p class="muted" id="updated">Data timestamp: waiting for secure response.</p><p class="status">Access is checked by the PAM server on every dashboard request. The browser does not receive the service-role key.</p></div>
+<div id="error" role="alert" class="panel" hidden></div>
+</main><footer>Pacific AI Music · Built in Papua New Guinea. Open to the Pacific. Connected to the world.</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://sycgvjajtpbolhtvuinl.supabase.co','sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function fail(message){$('loading').textContent='Dashboard access was not granted.';$('error').hidden=false;$('error').textContent=message;}
+async function load(){
+ const {data,error}=await supabase.auth.getSession();
+ if(error||!data.session){fail('Please return to the PAM home page and sign in with your approved founder account.');return;}
+ const user=data.session.user;
+ if(user.email?.toLowerCase()!=='terazump@gmail.com'||user.app_metadata?.pam_role!=='founder'){fail('Founder access is required to view this page.');return;}
+ $('welcome').textContent='Welcome, '+(user.user_metadata?.display_name||'Founder');
+ $('account-email').textContent=user.email||'';
+ const {data:result,error:callError}=await supabase.functions.invoke('pam-founder-dashboard',{method:'POST'});
+ if(callError||!result?.ok){fail(result?.error||callError?.message||'Could not load secure dashboard totals.');return;}
+ $('members').textContent=result.counts.members;
+ $('plans').textContent=result.counts.plans;
+ $('subscriptions').textContent=result.counts.subscriptions;
+ $('sales').textContent=result.counts.marketplaceSales;
+ $('payouts').textContent=result.counts.payoutRequests;
+ $('loading').textContent='Secure founder access verified.';
+ $('updated').textContent='Last refreshed: '+new Date(result.generatedAt).toLocaleString();
+}
+load().catch(()=>fail('A connection error occurred. Please refresh and try again.'));
+</script>
+</body></html>
