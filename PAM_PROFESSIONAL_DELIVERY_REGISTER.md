@@ -161,3 +161,27 @@ The live Pages URL could not be independently opened by the web verification ser
 8. Complete browser, RLS, accessibility, backup/recovery and deployment verification before calling PAM publicly ready.
 
 **Operating rule:** preserve all earlier work; replace disconnected demonstrations one workflow at a time; never label a prototype or unverified deployment as live.
+
+
+## Public homepage implementation — 20 December 2026
+
+The first controlled public-experience implementation has been committed to `index.html`.
+
+- Replaced the basic centered hero with a responsive two-column public homepage introduction.
+- Updated page title to “Pacific AI Music | Discover, Create & Connect”.
+- Added direct primary actions to Music & Entertainment and Creator Centre.
+- Added a CSS-built Pacific creative-platform visual panel that does not rely on a new external image asset.
+- Preserved the existing global page finder, navigation, service directory, section IDs and downstream feature code.
+- No membership, finance, creator submission, AI generation, licensing or payment behaviour was changed by this homepage-only release.
+
+### Static validation after commit
+
+- 582 HTML ID attributes found; zero duplicate IDs.
+- 75 internal hash links checked; 74 resolve statically.
+- The single unresolved static target is `pam-community-suite`, which is generated dynamically by `app.js` and requires browser/runtime confirmation.
+- Exactly one opening and one closing `<main>` element.
+- The existing service directory remains present.
+- Updated `index.html` blob SHA: `fda51954d277b7d3e9850312244c69826e0137ea`.
+- Commit: `1bdfedd04c56044243565372ce9a4d91dc5f63d0`.
+
+This confirms the GitHub source update and static checks only. GitHub Pages deployment, mobile/desktop rendering and live link behaviour have not yet been independently verified. Continue with runtime QA before describing this homepage as publicly live.
