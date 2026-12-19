@@ -270,3 +270,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Access URL checks are server-side: published status, separate stream/download/share permissions, owner approval and a matching paid entitlement or explicitly owner-approved free/preview access. Signed URLs expire after 60 seconds. Paid entitlements cannot be created by browser clients; payment-provider verification/webhook integration remains outstanding.
 - **Status: BACKEND FOUNDATION DEPLOYED; END-TO-END TESTING AND FRONTEND INTEGRATION OUTSTANDING.** No creator-facing upload/release controls have yet been connected to this service. Do not claim full production enforcement until signed-in creator, reviewer, buyer, payment, expiry/refund, and unauthorised-access tests pass.
 - Security advisor still reports informational RLS-enabled/no-policy notices for server-only tables; this is intentional because client grants are absent. The separate leaked-password protection warning remains open and should be enabled before public launch.
+
+
+### Creator-facing Rights & Release Centre — first connected workspace
+
+- Added the member-facing section `#pam-owner-rights-centre` and standalone module `pam-content-rights.js`.
+- Uses the existing PAM Supabase sign-in session and the JWT-protected `pam-content-rights` Edge Function; it does not expose service credentials.
+- Members can create private drafts, set separate stream/download/external-share/embed permissions, select PGK or USD pricing, declare ownership authority and AI tool use, upload an original through a signed upload URL, and submit the work for rights review.
+- Founder/authorised rights reviewer can move submitted works into review and pass them to the owner for final approval. The owner must confirm a separate final approval action before publication.
+- Drafts remain private. A release requires a verified original asset, rights review and immutable owner approval for the exact version and permission snapshot.
+- **Status: FRONTEND CONNECTED TO DEPLOYED BACKEND; LIVE AUTHENTICATED BROWSER FLOW NOT YET TESTED.** Payment provider checkout/webhooks and buyer entitlement issuance are not connected. The workspace explicitly warns that paid access cannot yet be purchased/unlocked. Signed URL issue, upload finalisation, and real device/browser behaviour still need end-to-end testing.
+- Direct test route: `https://moembarracks.github.io/pacific-ai-music/#pam-owner-rights-centre`.
