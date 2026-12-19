@@ -206,3 +206,14 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - **Remaining release gates:** add the founder-approved Izzy Kentis portrait as a controlled public asset; select and approve a real-time avatar provider and budget; configure provider credentials only in a secure server-side secret store; implement consent, privacy, rate limits, fallback text and moderation; then test on mobile and desktop.
 - No paid provider account, API credits, or subscription was purchased.
 
+
+## Image Restoration, Design & Print Studio — approved scope
+
+- Product specification: `PAM_IMAGE_RESTORATION_DESIGN_PRINT_STUDIO_SPEC.md`.
+- User-approved direction: restore and colourise old photos; improve scanned articles and posters; create graphics and avatars; prepare print-ready and social-media exports.
+- Access rule: a verified signed-in PAM account is required before upload, processing, saving or export. A registered account does not confer founder/admin rights. Any free allowance, subscription or credit pricing requires separate approval.
+- Planned capabilities include before/after comparison, original-file preservation, PNG/JPEG/PDF export, common social aspect ratios, A4/A3 print presets, browser print dialog and native share-sheet fallback.
+- Rights and privacy gates: member confirms upload/edit authority; private per-member assets; consent for identifiable people; no deceptive editing of official records or evidence; server-side provider credentials; quotas, deletion and audit controls.
+- **Status: SPECIFICATION APPROVED; NOT IMPLEMENTED.** No AI restoration provider, secure upload pipeline, generation backend, print-ready export engine or social publishing integration has been connected yet.
+- Delivery order: design the member experience; secure authenticated storage and job records; evaluate provider quality/cost/privacy; connect restoration and graphics; implement truthful print/export; conduct invited beta testing.
+
