@@ -161,6 +161,23 @@
 .pam-system-step span{display:block;font-size:19px;margin-bottom:5px}
 @media(max-width:650px){.pam-system-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pam-dashboard-showcase:after{width:210px;height:210px;right:-120px}}
 
+
+/* PAM SERVICE DIRECTORY — clear routes into the platform */
+.pam-service-directory{padding:48px 6%;background:linear-gradient(145deg,#08182c,#0c2942);border-top:1px solid rgba(0,212,255,.22);border-bottom:1px solid rgba(0,212,255,.22)}
+.pam-service-directory .psd-wrap{max-width:1180px;margin:0 auto}
+.pam-service-directory .psd-eyebrow{margin:0 0 8px;color:#f0c76c;font-size:11px;font-weight:800;letter-spacing:2px;text-align:center;text-transform:uppercase}
+.pam-service-directory h2{margin:0;color:#fff;text-align:center;font-size:clamp(26px,4vw,36px)}
+.pam-service-directory .psd-intro{max-width:720px;margin:12px auto 26px;color:#c8d8e8;text-align:center;line-height:1.65}
+.pam-service-directory .psd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pam-service-directory .psd-card{min-width:0;padding:20px;border:1px solid rgba(107,190,220,.25);border-radius:16px;background:rgba(4,17,34,.72);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.pam-service-directory .psd-card h3{margin:0 0 8px;color:#fff;font-size:18px}
+.pam-service-directory .psd-card p{margin:0 0 14px;color:#b9ccdc;font-size:13px;line-height:1.55}
+.pam-service-directory .psd-links{display:flex;flex-wrap:wrap;gap:8px}
+.pam-service-directory .psd-links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border:1px solid rgba(0,212,255,.34);border-radius:9px;color:#8feaff;text-decoration:none;font-size:13px;font-weight:700}
+.pam-service-directory .psd-links a:hover,.pam-service-directory .psd-links a:focus-visible{background:rgba(0,212,255,.13);border-color:#00d4ff;color:#fff;outline:2px solid transparent}
+@media(max-width:850px){.pam-service-directory .psd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pam-service-directory{padding:36px 5%}.pam-service-directory .psd-grid{grid-template-columns:1fr}.pam-service-directory .psd-card{padding:17px}}
+
 </style>
 <style id="pam-visual-thumbnail-styles">
 .pam-visual-thumbnail{width:100%;margin:0 auto 18px;overflow:hidden;border:1px solid rgba(61,211,255,.65);border-radius:16px;background:#071426;box-shadow:0 8px 26px rgba(0,190,255,.14)}
@@ -523,6 +540,75 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
     </p>
     <a class="button gold" href="#artists">For Artists</a>
     <a class="button" href="#licensing">Explore Licensing</a>
+  </section>
+
+
+  <section class="pam-service-directory" id="pam-service-directory" aria-labelledby="pam-service-directory-title">
+    <div class="psd-wrap">
+      <p class="psd-eyebrow">Pacific AI Music · Service Directory</p>
+      <h2 id="pam-service-directory-title">Where would you like to go?</h2>
+      <p class="psd-intro">Choose the part of PAM you want to explore. These shortcuts take you directly to the relevant music, creator, business or member service.</p>
+      <nav class="psd-grid" aria-label="Pacific AI Music service directory">
+        <div class="psd-card">
+          <h3>Music &amp; Entertainment</h3>
+          <p>Discover Pacific artists, music, videos and featured releases.</p>
+          <div class="psd-links">
+            <a href="#music-marketplace">Explore music</a>
+            <a href="#pam18">Artist catalogue</a>
+            <a href="#pam28">Pacific charts</a>
+          </div>
+        </div>
+        <div class="psd-card">
+          <h3>Creator Centre</h3>
+          <p>Start your creator journey, submit original work and explore creative tools.</p>
+          <div class="psd-links">
+            <a href="#pam-application-centre">Creator services</a>
+            <a href="#artist-registration">Registration</a>
+            <a href="#music-submission">Submit music</a>
+            <a href="#pam-creative-lab">Creative Lab</a>
+          </div>
+        </div>
+        <div class="psd-card">
+          <h3>Artist Dashboard</h3>
+          <p>Reach your creator workspace, profile and performance information.</p>
+          <div class="psd-links">
+            <a href="#pam-creator-dashboard">Open dashboard</a>
+            <a href="#pam19-artist-profiles">Artist profiles</a>
+            <a href="#pam-analytics">Analytics</a>
+            <a href="#pam-earnings">Earnings</a>
+          </div>
+        </div>
+        <div class="psd-card">
+          <h3>Licensing &amp; Business</h3>
+          <p>Explore permissions, licensing requests, payments and creator rights.</p>
+          <div class="psd-links">
+            <a href="#licensing-payments">Licensing centre</a>
+            <a href="#pam-licence-types">Licence types</a>
+            <a href="#pam-licence-request">Request a licence</a>
+            <a href="#pam-copyright-centre">Copyright protection</a>
+          </div>
+        </div>
+        <div class="psd-card">
+          <h3>Community &amp; Members</h3>
+          <p>Access member sign-in and the PAM community experience.</p>
+          <div class="psd-links">
+            <a href="#pam-community-suite">Community</a>
+            <a href="#pam-member-auth">Member sign-in</a>
+            <a href="#pam-listener">Listener centre</a>
+          </div>
+        </div>
+        <div class="psd-card">
+          <h3>Administration</h3>
+          <p>Open founder oversight, rights and safety controls, and platform readiness.</p>
+          <div class="psd-links">
+            <a href="#pam-administration">Administration</a>
+            <a href="#pam-admin-overview">Admin overview</a>
+            <a href="#pam-admin-rights">Rights &amp; safety</a>
+            <a href="#pam-launch-readiness-centre">Launch readiness</a>
+          </div>
+        </div>
+      </nav>
+    </div>
   </section>
 
   <section class="section" id="about">
