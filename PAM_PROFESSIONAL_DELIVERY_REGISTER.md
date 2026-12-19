@@ -227,3 +227,13 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - **Status: FRONT-END LOCAL IMAGE EDITOR ADDED; NOT AI RESTORATION.** It does not yet remove scratches, reconstruct missing details, perform true AI colourisation, OCR articles, or produce server-saved project history. Output remains limited to source image pixel dimensions.
 - Full AI restoration, article scan cleanup/OCR, professional poster/graphic templates, avatar generation, private cloud project storage, print-ready PDF/page sizing and social-platform integrations remain planned and require provider, privacy, security and cost review.
 - Direct social publishing is not enabled. Members can download their work and share it themselves.
+
+
+## Thumbnail Creator & Karaoke Studio — first browser release
+
+- Added a member-workspace panel inside the existing PAM Creative Lab area: `#pam-thumbnail-karaoke-suite`.
+- Thumbnail Creator accepts an uploaded image, headline, artist/channel name and design scene preset; it renders a 1280 × 720 PNG in the browser for download. It can also create a text-led thumbnail without a photo.
+- Karaoke Studio accepts a local audio file and an uploaded image/video background, or one of several built-in artificial-looking scene presets. It parses timestamped LRC lyric lines and highlights the current and next line during local audio playback; includes a full-screen stage control.
+- Files remain local to the browser in this first release; no upload or cloud project storage is implemented.
+- Important limitations: built-in scene presets are not AI-generated backgrounds; true AI image/background generation, automatic lyric transcription, vocal separation, account-entitlement verification at the tool action layer, cloud project saving and cross-device sync remain future integration work. Use only music and visual material the member owns or is authorised to use.
+- Static validation after the change: no duplicate HTML IDs. Commit: `bd94fc86cece09fcb54d5a19798abe8f447f1433`. Live GitHub Pages deployment and mobile/browser runtime testing are not yet independently verified.
