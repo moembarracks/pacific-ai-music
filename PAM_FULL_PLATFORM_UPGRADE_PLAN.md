@@ -45,6 +45,10 @@ Static structural checks on `index.html`:
 
 These are static source checks, not a full browser, accessibility, security, or production test.
 
+## Professional delivery register
+
+The evidence-based capability status and staged release work order are maintained in [`PAM_PROFESSIONAL_DELIVERY_REGISTER.md`](PAM_PROFESSIONAL_DELIVERY_REGISTER.md). This register distinguishes source-inspected prototypes from backend foundations and verified production services. Update it with release evidence as each workstream is completed.
+
 ## Programme workstreams
 
 ### 0 — Platform inventory and preservation
