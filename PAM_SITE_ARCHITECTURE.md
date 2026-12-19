@@ -149,3 +149,60 @@ Before implementing a live workflow, inspect the Supabase project schema, RLS po
 7. a secure admin review process and auditable decision history.
 
 Until that backend review is complete, keep all three existing prototypes clearly labelled and avoid collecting real users' sensitive information. Preserve their IDs as compatibility anchors during the transition.
+
+
+## Supabase creator-application foundation — 20 December 2026
+
+### Project inspected
+
+- Supabase project: **Pacific AI Music** (project ref sycgvjajtpbolhtvuinl), status ACTIVE_HEALTHY.
+- Database engine: PostgreSQL 17.
+- Existing public tables inspected: pam_profiles, pam_plans, pam_subscriptions, pam_marketplace_sales, pam_creator_payouts, and pam_founder_audit_log.
+- Existing profile provisioning trigger creates a PAM profile when an Auth user is created.
+- Existing founder activation and founder dashboard Edge Functions require a verified session and founder authorization. The dashboard is read-only and records access in the founder audit log.
+
+### New secure application foundation
+
+A database migration named pam_creator_application_secure_foundation was applied successfully.
+
+It creates:
+
+- public.pam_creator_applications — the authenticated creator's application record, including creator type, display name, country and optional location, contact email, genres, biography, creator links, rights declarations, optional cultural-permission confirmation, AI-tool disclosure, terms version and workflow status.
+- private.pam_creator_application_reviews — a non-exposed review-history table for authorised server-side review operations.
+
+Supported application types: individual artist, band, choir, church, cultural group, and organisation.
+
+Supported application statuses: submitted, under review, needs information, approved, rejected, and withdrawn.
+
+### Security controls verified
+
+- RLS is enabled on both new tables.
+- Anonymous users have no SELECT or INSERT access to the public application table.
+- Authenticated users can read only their own applications.
+- Authenticated users can submit only for their own Auth user ID.
+- The insert policy requires the original-work and rights-permission declarations.
+- AI-assisted applications must disclose at least one AI tool and affirm compliance; non-AI applications must not submit AI tool claims.
+- Authenticated users cannot update or delete application records.
+- Column-level INSERT grants prevent applicants from setting their own status, submission timestamp, creation timestamp, or terms-acceptance timestamp.
+- The private review-history table has no grants for anon or authenticated users and RLS enabled.
+- No identity-document images or sensitive ID numbers are collected by this foundation.
+
+### Verification result
+
+The database returned the new table definitions, expected RLS policies, and expected privileges. The privilege check confirmed:
+- authenticated table-level INSERT: false;
+- authenticated INSERT on permitted applicant fields: true;
+- authenticated ability to set status: false;
+- authenticated ability to set submitted_at: false;
+- authenticated ability to set terms_accepted_at: false.
+
+No live website form has been connected yet. No test application was inserted, so no false submission or approval has been recorded.
+
+### Remaining security findings
+
+Supabase security checks still report:
+- Leaked-password protection is disabled in Auth; enable it in the Supabase Auth password/security settings.
+- The founder audit log has RLS enabled with no direct policies, by design for server-only access.
+- The private application-review table has RLS enabled with no direct policies, by design for server-only access.
+
+Do not add public policies to either audit table just to silence the linter. The next implementation phase is to create a tightly authorised server-side application-review workflow, connect the chosen website form to authenticated submission, and then test real submissions using a dedicated test account.
