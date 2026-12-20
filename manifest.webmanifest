@@ -1,10 +1,15 @@
 {
+  "id": "./",
   "name": "Pacific AI Music",
   "short_name": "PAM",
   "description": "Create, discover and license original music and creative work across the Pacific and the world.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#071426",
   "theme_color": "#071426",
@@ -13,22 +18,17 @@
     "entertainment",
     "productivity"
   ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./pam-app-icon.svg",
-      "sizes": "192x192",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "./pam-app-icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./pam-app-icon.svg",
-      "sizes": "192x192 512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
