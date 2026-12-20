@@ -7570,7 +7570,120 @@ Prototype notice: This form creates a local registration preview only. It does n
  $('pam-rdp-reset').addEventListener('click',()=>{$('pam-rdp-mode').value='restore';$('pam-rdp-brightness').value='100';$('pam-rdp-contrast').value='115';$('pam-rdp-saturation').value='110';$('pam-rdp-warmth').value='0';$('pam-rdp-caption').value='';if(source)draw();else say('Adjustments reset. Choose an image to begin.');});
  ['pam-rdp-mode','pam-rdp-brightness','pam-rdp-contrast','pam-rdp-saturation','pam-rdp-warmth','pam-rdp-caption','pam-rdp-caption-colour'].forEach(id=>$(id).addEventListener('change',()=>{if(source)draw();}));
  download.addEventListener('click',()=>{if(!source||!resultReady)return;canvas.toBlob(blob=>{if(!blob){say('PNG export failed. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pam-restored-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);say('PNG downloaded at the source image pixel dimensions.');},'image/png');});
- print.addEventListener('click',()=>{if(!source||!resultReady)return;const data=canvas.toDataURL('image/png'),win=window.open('','_blank');if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}win.document.write('<!doctype html><html><head><title>PAM print</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="'+data+'" alt="PAM prepared image"><script>window.onload=function(){window.print();};<\\/script></body></html>');win.document.close();say('Print dialog opened. Choose the printer and paper settings on your device.');});
+ print.addEventListener('click',()=>{if(!source||!resultReady)return;const data=canvas.toDataURL('image/png'),win=window.open('','_blank');if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}win.document.write('<!doctype html><html><head><title>PAM print</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="'+data+'" alt="PAM prepared image"><script>window.onload=function(){window.print();};<\\/script>
+
+<!-- PAM UPGRADE 31.0 START: MASTER FEATURE & POLICY INTEGRATION CENTRE -->
+<section id="pam31" aria-labelledby="pam31-title" style="background:linear-gradient(145deg,#071426,#0b2038);color:#f4f8ff;padding:48px 18px;font-family:Arial,sans-serif;border-top:1px solid #24516d">
+ <div style="max-width:1120px;margin:auto">
+  <div style="border:1px solid #287b99;border-radius:20px;padding:clamp(22px,4vw,38px);background:radial-gradient(circle at 88% 8%,rgba(82,224,242,.16),transparent 30%),linear-gradient(125deg,#103653,#071426 72%)">
+   <div style="font-size:12px;letter-spacing:2px;color:#f5c542;font-weight:800">PACIFIC AI MUSIC · MASTER ROADMAP</div>
+   <h2 id="pam31-title" style="font-size:clamp(28px,4.5vw,42px);line-height:1.15;margin:12px 0;color:#fff">Master Feature &amp; Policy Integration Centre</h2>
+   <p style="color:#d0e5f2;line-height:1.75;max-width:820px;margin:0">A central register for bringing PAM's approved principles, planned capabilities and existing development areas into one coordinated roadmap. This register preserves decisions; it does not claim that every listed feature is already connected to a production backend.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0">
+   <article style="background:#102943;border:1px solid #24516d;border-radius:13px;padding:16px"><div style="font-size:23px">🛡️</div><h3 style="color:#52e0f2;margin:7px 0">Protect the foundation</h3><p style="color:#c8d9e7;font-size:13px;line-height:1.6;margin:0">Approved creator ownership, consent, royalty and safety principles are not to be weakened by later upgrades.</p></article>
+   <article style="background:#102943;border:1px solid #24516d;border-radius:13px;padding:16px"><div style="font-size:23px">🧩</div><h3 style="color:#52e0f2;margin:7px 0">Connect the features</h3><p style="color:#c8d9e7;font-size:13px;line-height:1.6;margin:0">Link discovery, creator tools, streaming, licensing, payments and administration into coherent user journeys.</p></article>
+   <article style="background:#102943;border:1px solid #24516d;border-radius:13px;padding:16px"><div style="font-size:23px">🔍</div><h3 style="color:#52e0f2;margin:7px 0">Verify before launch</h3><p style="color:#c8d9e7;font-size:13px;line-height:1.6;margin:0">Distinguish a visible screen or plan from a tested, secure and operational service.</p></article>
+  </div>
+  <div style="background:#0b2035;border:1px solid #287b99;border-radius:16px;padding:18px;margin-top:18px">
+   <h3 style="margin:0 0 8px;color:#fff">Original approved policy foundations</h3>
+   <p style="font-size:13px;color:#a9c4d8;line-height:1.6;margin:0 0 13px">These are the baseline decisions to preserve. Any formal change requires the founder's approval and appropriate legal/accounting review.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Creator ownership</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Creators retain ownership of their original works. PAM receives only the marketing or licensing rights granted by agreement.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Revenue allocation</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Approved standard: 85% creator/rights-owner pool and 15% PAM commission, with clear accounting.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Payout threshold</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Approved minimum payout threshold: K50, subject to verified balances and payout procedures.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Copyright protection charge</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">The proposed 2% charge remains subject to transparent accounting rules and final implementation review.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Creator control</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Creator approval is required for pricing, licensing permissions and release decisions as applicable.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">No unauthorised use</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">No unauthorised sharing, downloading, redistribution or third-party exploitation of protected works.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Separate financial records</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Creator funds and company funds must be separately recorded, with transparent PGK/USD reporting where relevant.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Rights review process</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Receive, Verify, Protect, Investigate, Decide and Resolve.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Deceased creator estates</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Only a verified next of kin or authorised estate representative may seek access, supported by appropriate legal and identity evidence.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Special-category uploads</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Awareness, advertising, health or cultural-event uploads require a written proposal and approval under the agreed process.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">AI creator transparency</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">AI tools must be disclosed. Copyrighted remixes, unauthorised covers and other people's protected content are not accepted.</p></div>
+    <div style="background:#102943;border-radius:10px;padding:13px"><strong style="color:#f5c542">Equal respect</strong><p style="color:#d0e5f2;font-size:13px;margin:5px 0 0">Creators across PNG and overseas markets receive equal respect under transparent, consistently applied rules.</p></div>
+   </div>
+  </div>
+  <div style="background:#0b2035;border:1px solid #287b99;border-radius:16px;padding:18px;margin-top:18px">
+   <h3 style="margin:0 0 8px;color:#fff">Master feature register</h3>
+   <p style="font-size:13px;color:#a9c4d8;line-height:1.6;margin:0 0 13px">Filter the register to review the full development scope. “Existing area — verify” means a related page or prototype is present but its complete production operation still needs testing.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px">
+    <label style="color:#dceeff;font-size:13px">Search features<input id="pam31Search" type="search" placeholder="Search the roadmap…" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:8px;border:1px solid #426b88;background:#071b30;color:#fff"></label>
+    <label style="color:#dceeff;font-size:13px">Category<select id="pam31Category" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:8px;border:1px solid #426b88;background:#071b30;color:#fff"><option value="all">All categories</option><option>Creators</option><option>Music &amp; media</option><option>Rights &amp; safety</option><option>Payments &amp; business</option><option>Platform &amp; AI</option></select></label>
+    <label style="color:#dceeff;font-size:13px">Status<select id="pam31StatusFilter" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:8px;border:1px solid #426b88;background:#071b30;color:#fff"><option value="all">All statuses</option><option value="policy">Approved policy — preserve</option><option value="verify">Existing area — verify</option><option value="planned">Planned / integration work</option></select></label>
+   </div>
+   <div id="pam31Count" role="status" aria-live="polite" style="color:#f5c542;font-weight:700;font-size:13px;margin:8px 0"></div>
+   <div id="pam31Register" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px"></div>
+  </div>
+  <div style="background:#102943;border-left:3px solid #f5c542;border-radius:12px;padding:17px;margin-top:18px">
+   <h3 style="margin:0 0 8px;color:#f5c542">Engineering control rule</h3>
+   <p style="color:#d0e5f2;line-height:1.7;font-size:13px;margin:0">No feature is to be labelled live, secure, paid, approved or production-ready merely because its interface exists. Each workflow must be connected to the correct backend, permission rules, audit records, notifications and tests. Do not change the approved 85/15 allocation, K50 threshold or creator ownership principle without explicit founder approval.</p>
+  </div>
+  <p style="font-size:11px;color:#91aabe;line-height:1.6;text-align:center;margin:16px 0 0">MASTER REGISTER · Planning and governance reference. It does not itself create legal agreements, process payments, grant licences or certify security.</p>
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.getElementById('pam31');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const entries=[
+  ['Artist and creator registration','Creators','verify','Registration, identity checks, creator declarations and account eligibility.'],
+  ['Member sign-in and account recovery','Creators','verify','Secure authentication, email confirmation, session handling and recovery.'],
+  ['Creator profiles and discovery','Creators','verify','Artist pages, search, profiles, followers and creator visibility.'],
+  ['Creator Studio and dashboards','Creators','verify','Submission tools, performance insights, creator records and earnings views.'],
+  ['Creator onboarding and upload allowance plans','Creators','planned','Approved registration conditions, upload limits, eligibility and plan rules must be implemented consistently.'],
+  ['Music marketplace and entertainment streaming','Music & media','verify','Catalogue discovery, streaming access and approved content presentation.'],
+  ['Access passes and subscriptions','Music & media','planned','Pay-per-view and time-limited access, monthly and annual plans, with price and duration disclosed before payment.'],
+  ['Media preview and creative project tools','Music & media','verify','Audio, video and document previews plus private creative-project workflows.'],
+  ['AI Music Studio and AI creator support','Platform & AI','verify','Support lawful original AI-assisted works, tool disclosure and creator-controlled release.'],
+  ['Karaoke and song-to-video experiences','Platform & AI','planned','Karaoke creation, background choices, lip-sync and video-tool integrations subject to rights and provider checks.'],
+  ['Alathreem assistant','Platform & AI','verify','Creator support, translation, reports, guidance, notifications and safety assistance.'],
+  ['Copyright ownership and rights declarations','Rights & safety','policy','Creator ownership, permissions and evidence must be respected and recorded.'],
+  ['Copyright dispute and rights review','Rights & safety','verify','Receive, Verify, Protect, Investigate, Decide and Resolve with a documented outcome.'],
+  ['Download, sharing and third-party controls','Rights & safety','planned','Enforce the owner's permissions, access pass, payment and release conditions before delivery.'],
+  ['Account monitoring and abuse prevention','Rights & safety','planned','Detect suspicious accounts, impersonation, abuse and unauthorised access with human review.'],
+  ['Creator and PAM notifications','Rights & safety','planned','Send relevant security, rights and workflow notices to PAM and affected original creators.'],
+  ['Licensing centre and business permissions','Payments & business','verify','Creator-approved terms, business use, licence duration, records and renewals.'],
+  ['85/15 revenue allocation and royalty ledger','Payments & business','policy','Preserve the approved 85% creator/rights-owner pool and 15% PAM commission.'],
+  ['Minimum creator payout threshold','Payments & business','policy','Preserve the approved K50 minimum payout threshold.'],
+  ['Copyright protection charge accounting','Payments & business','policy','The proposed 2% charge remains subject to transparent accounting and final review.'],
+  ['Payments, refunds and payout reconciliation','Payments & business','planned','Provider-verified payments, refunds, reconciliation and payout records.'],
+  ['PGK/USD reporting and separated funds','Payments & business','policy','Keep creator and company funds separately accounted for with clear currency reporting.'],
+  ['Sponsor, investor and NGO partnership centre','Payments & business','verify','Transparent partnership proposals, approval, reporting and sponsor protections.'],
+  ['Administration and founder controls','Platform & AI','verify','Role-based administration, review queues, audit trails and founder oversight.'],
+  ['Privacy, terms and pass registration policies','Rights & safety','planned','Publish clear registration, privacy, access-pass, content, payment and complaint conditions after review.'],
+  ['Estate and deceased creator verification','Rights & safety','policy','Require verified authority and appropriate legal and identity evidence before estate access.'],
+  ['Special-category content approval','Rights & safety','policy','Require written proposal and approval for awareness, advertising, health and cultural-event uploads.'],
+  ['Launch quality, backup and security testing','Platform & AI','verify','Test backend controls, access, recovery, monitoring and user journeys before launch.']
+ ];
+ const labels={policy:'Approved policy — preserve',verify:'Existing area — verify',planned:'Planned / integration work'};
+ const search=root.querySelector('#pam31Search'),category=root.querySelector('#pam31Category'),status=root.querySelector('#pam31StatusFilter'),list=root.querySelector('#pam31Register'),count=root.querySelector('#pam31Count');
+ function render(){
+  const q=(search.value||'').trim().toLowerCase();
+  const rows=entries.filter(e=>(category.value==='all'||e[1]===category.value)&&(status.value==='all'||e[2]===status.value)&&(!q||e.join(' ').toLowerCase().includes(q)));
+  list.textContent='';
+  rows.forEach(e=>{
+   const card=document.createElement('article');
+   card.style.cssText='background:#102943;border:1px solid #24516d;border-radius:11px;padding:13px;min-width:0';
+   const title=document.createElement('h4');title.textContent=e[0];title.style.cssText='color:#52e0f2;margin:0 0 7px;font-size:15px';
+   const meta=document.createElement('div');meta.textContent=e[1]+' · '+labels[e[2]];meta.style.cssText='color:#f5c542;font-size:11px;font-weight:700;margin-bottom:7px';
+   const desc=document.createElement('p');desc.textContent=e[3];desc.style.cssText='color:#c8d9e7;font-size:13px;line-height:1.55;margin:0';
+   card.append(title,meta,desc);list.appendChild(card);
+  });
+  count.textContent=rows.length+' of '+entries.length+' roadmap items shown.';
+ }
+ [search,category,status].forEach(el=>el.addEventListener('input',render));
+ [category,status].forEach(el=>el.addEventListener('change',render));
+ render();
+ const nav=document.querySelector('nav');
+ if(nav&&!nav.querySelector('a[href="#pam31"]')){
+  const link=document.createElement('a');link.href='#pam31';link.textContent='Master Roadmap';nav.appendChild(link);
+ }
+})();
+</script>
+<!-- PAM UPGRADE 31.0 END: MASTER FEATURE & POLICY INTEGRATION CENTRE -->
+
+</body></html>');win.document.close();say('Print dialog opened. Choose the printer and paper settings on your device.');});
 })();
 </script>
 
