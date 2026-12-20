@@ -8800,7 +8800,7 @@ Prototype notice: This form creates a local registration preview only. It does n
    assetUrls.forEach(URL.revokeObjectURL);assetUrls=[];assetPreview.textContent='';
    const files=Array.from(this.files||[]);
    if(files.length>12){this.value='';assetStatus.textContent='Please select up to 12 reference files.';return;}
-   const bad=files.find(f=>!(/^(image\\/(png|jpeg|webp|gif)|video\\/(mp4|webm|quicktime))$/.test(f.type))||f.size>100*1024*1024);
+   const bad=files.find(f=>!(/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime))$/.test(f.type))||f.size>100*1024*1024);
    if(bad){this.value='';assetStatus.textContent='Use image files or MP4, WebM and MOV clips. Each file must be under 100 MB.';return;}
    files.forEach(file=>{
     const url=URL.createObjectURL(file);assetUrls.push(url);
