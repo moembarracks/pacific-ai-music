@@ -747,7 +747,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let state=read();
   const content=section.querySelector("#pfs-content");
   const status=(message)=>{const el=content.querySelector(".pfs-status");if(el)el.textContent=message};
-  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'" :"&#39;"}[ch]));
+  const esc=value=>String(value??"").replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[ch]));
   const examples=[
     {name:"Pacific Island Reggae",genre:"Reggae",region:"Pacific",detail:"Explore island rhythms and original releases."},
     {name:"PNG Gospel Voices",genre:"Gospel",region:"Papua New Guinea",detail:"Discover uplifting original gospel music."},
