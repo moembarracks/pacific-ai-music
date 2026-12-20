@@ -8501,6 +8501,8 @@ Prototype notice: This form creates a local registration preview only. It does n
    <p style="color:#c5d9e8;font-size:13px;line-height:1.7;">The PAM interface is being prepared first. Real avatar rendering, AI speech, lip-sync, lyrics-to-video, audio-to-video and MP4 export will activate only after a video provider is selected, its API is securely connected through a PAM backend, and creator consent and usage limits are in place.</p>
    <button type="button" id="pam-avatar-connect-status" style="background:#174b69;color:#fff;padding:12px 16px;border:1px solid #55dcff;border-radius:9px;font-weight:800;width:100%;">Check production connection</button>
    <p id="pam-avatar-production-status" role="status" style="color:#f5c542;font-size:12px;line-height:1.6;margin-bottom:0;">Status: Production engine not connected yet. No video has been generated or uploaded.</p>
+   <button type="button" id="pam-avatar-save-project" style="margin-top:12px;background:#087ca7;color:#fff;padding:12px 16px;border:1px solid #55dcff;border-radius:9px;font-weight:800;width:100%;">Save Avatar Studio Project</button>
+   <p id="pam-avatar-save-status" role="status" style="color:#a9c4d8;font-size:12px;line-height:1.5;">Save your avatar name, script, creative direction and movie plan on this device. Uploaded media files are not stored.</p>
   </div>
   <div style="margin-top:16px;padding:15px;border-left:3px solid #f5c542;background:#102943;border-radius:10px;color:#c5d9e8;font-size:12px;line-height:1.7;">
    <strong style="color:#f5c542;">PAM creator protection</strong><br>Use original or authorised lyrics, recordings, images and voices. Disclose AI tools. Obtain consent from identifiable people. Never place provider API keys in this public website.
@@ -8537,14 +8539,14 @@ Prototype notice: This form creates a local registration preview only. It does n
   const style=byId('pam-avatar-movie-style').value;
   const status=byId('pam-avatar-movie-plan-status');
   if(!lyrics){status.textContent='Paste your original lyrics first.';return;}
-  const chunks=lyrics.split(/\\n\\s*\\n/).map(x=>x.trim()).filter(Boolean);
+  const chunks=lyrics.split(/\n\\s*\n/).map(x=>x.trim()).filter(Boolean);
   const sections=chunks.length?chunks:[lyrics];
   const sceneNames=['OPENING — INTRODUCE THE WORLD','VERSE — SHOW THE STORY','CHORUS — MAIN PERFORMANCE','SECOND VERSE — BUILD THE JOURNEY','BRIDGE — EMOTIONAL TURN','FINAL CHORUS — BIG FINISH','ENDING — ARTIST AND TITLE'];
   const scenes=sceneNames.map((name,i)=>{
    const lyric=sections[Math.min(i,sections.length-1)].slice(0,700);
-   return name+'\\nVISUAL PROMPT: Create a '+style+' scene. Keep the lead artist and wardrobe visually consistent. Use expressive cinematic camera movement, natural lighting and imagery that supports the song.\\nLYRIC / STORY CUE: '+lyric+'\\n';
+   return name+'\nVISUAL PROMPT: Create a '+style+' scene. Keep the lead artist and wardrobe visually consistent. Use expressive cinematic camera movement, natural lighting and imagery that supports the song.\nLYRIC / STORY CUE: '+lyric+'\n';
   });
-  const plan='PAM LYRICS-TO-MOVIE PRODUCTION PLAN\\nVISUAL STYLE: '+style+'\\n\\n'+scenes.join('\\n')+'\\nPRODUCTION CHECKLIST\\n- Generate each scene using an approved video-generation provider.\\n- Keep the same artist identity and visual continuity between scenes.\\n- Match edits to the actual song tempo and lyric timing.\\n- Add the authorised master recording, captions and PAM/artist credits.\\n- Review rights, consent and AI disclosure before export.\\n\\nSTATUS: This is a scene plan and prompt pack, not a rendered movie. Connect a video-generation provider and secure PAM backend to render the actual MP4.';
+  const plan='PAM LYRICS-TO-MOVIE PRODUCTION PLAN\nVISUAL STYLE: '+style+'\n\n'+scenes.join('\n')+'\nPRODUCTION CHECKLIST\n- Generate each scene using an approved video-generation provider.\n- Keep the same artist identity and visual continuity between scenes.\n- Match edits to the actual song tempo and lyric timing.\n- Add the authorised master recording, captions and PAM/artist credits.\n- Review rights, consent and AI disclosure before export.\n\nSTATUS: This is a scene plan and prompt pack, not a rendered movie. Connect a video-generation provider and secure PAM backend to render the actual MP4.';
   byId('pam-avatar-movie-plan-output').value=plan;
   status.textContent='Your scene-by-scene movie plan is ready. Download it and use it with a connected video engine. No video has been rendered yet.';
  });
@@ -8553,6 +8555,25 @@ Prototype notice: This form creates a local registration preview only. It does n
   if(!content){byId('pam-avatar-movie-plan-status').textContent='Build your movie plan first.';return;}
   const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='PAM-Lyrics-to-Movie-Production-Plan.txt';a.click();URL.revokeObjectURL(url);
+ });
+ byId('pam-avatar-save-project').addEventListener('click',function(){
+  const project={
+   name:byId('pam-avatar-name').value.trim()||'Untitled Avatar Project',
+   voice:byId('pam-avatar-voice').value,
+   script:byId('pam-avatar-script').value,
+   lyrics:byId('pam-avatar-lyrics').value,
+   visualStyle:byId('pam-avatar-movie-style').value,
+   moviePlan:byId('pam-avatar-movie-plan-output').value,
+   savedAt:new Date().toISOString()
+  };
+  try{
+   const projects=JSON.parse(localStorage.getItem('pam_perazum_avatar_projects')||'[]');
+   projects.push(project);
+   localStorage.setItem('pam_perazum_avatar_projects',JSON.stringify(projects.slice(-30)));
+   byId('pam-avatar-save-status').textContent='Avatar project saved on this device. Uploaded photo and audio files are not stored; keep your original media backed up.';
+  }catch(error){
+   byId('pam-avatar-save-status').textContent='Could not save this project. Browser storage may be full or disabled.';
+  }
  });
  byId('pam-avatar-audio').addEventListener('change',function(){
   const file=this.files&&this.files[0];
