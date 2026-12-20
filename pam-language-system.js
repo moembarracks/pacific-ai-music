@@ -140,7 +140,7 @@
       const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option);
     });
     select.value=getSavedLanguage();
-    document.documentElement.lang=select.value;
+    document.documentElement.lang='en'; // Keep the document language truthful until translation succeeds.
     status.textContent=select.value==='en'
       ? 'English is the source language. Full translations activate when the secure translation service is connected.'
       : 'Language preference saved. Full-page translation requires the secure Alathreem service.';
