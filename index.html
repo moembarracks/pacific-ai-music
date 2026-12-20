@@ -8494,7 +8494,25 @@ Prototype notice: This form creates a local registration preview only. It does n
     <h3 style="color:#f5c542;margin-top:0;">4 · Audio to music video</h3>
     <p style="color:#c5d9e8;font-size:13px;line-height:1.6;">Prepare a project using your own song or audio you are authorised to use.</p>
     <input id="pam-avatar-audio" type="file" accept="audio/*" style="box-sizing:border-box;width:100%;padding:10px;background:#071426;color:#fff;border:1px dashed #55dcff;border-radius:9px;">
-    <p id="pam-avatar-audio-status" role="status" style="color:#9fc2d8;font-size:12px;line-height:1.5;">Audio is not uploaded by this prototype.</p>
+    <p id="pam-avatar-audio-status" role="status" style="color:#9fc2d8;font-size:12px;line-height:1.5;">Choose your own song for local listening and project testing. It is not uploaded to PAM.</p>
+    <audio id="pam-avatar-audio-preview" controls style="display:none;width:100%;margin-top:10px;"></audio>
+   </div>
+   <div style="background:#102943;border:1px solid #28516e;border-radius:14px;padding:17px;">
+    <h3 style="color:#f5c542;margin-top:0;">5 · My Character & Artwork Library</h3>
+    <p style="color:#c5d9e8;font-size:13px;line-height:1.6;">Test your own photographs, paintings, drawings, cartoon art, robotic designs and backgrounds. Select multiple images for one production.</p>
+    <label for="pam-avatar-art-style" style="display:block;margin:10px 0 6px;color:#dceeff;font-weight:700;">How would you like to use your images?</label>
+    <select id="pam-avatar-art-style" style="box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #39708f;background:#071426;color:#fff;">
+     <option value="Real human character">Real human character</option>
+     <option value="Cartoon character">Cartoon character</option>
+     <option value="Robotic character">Robotic character</option>
+     <option value="Painting or drawing">Painting or drawing</option>
+     <option value="Scene or background artwork">Scene or background artwork</option>
+     <option value="Mixed character and artwork">Mixed character and artwork</option>
+    </select>
+    <label for="pam-avatar-art-files" style="display:block;margin:13px 0 6px;color:#dceeff;font-weight:700;">Upload pictures, paintings or artwork</label>
+    <input id="pam-avatar-art-files" type="file" accept="image/*" multiple style="box-sizing:border-box;width:100%;padding:10px;background:#071426;color:#fff;border:1px dashed #55dcff;border-radius:9px;">
+    <div id="pam-avatar-art-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:13px;"></div>
+    <p id="pam-avatar-art-status" role="status" style="color:#9fc2d8;font-size:12px;line-height:1.5;">Local preview only. Original files remain on your device; no image upload or animation has occurred.</p>
    </div>
   </div>
   <div style="margin-top:17px;background:#0b2036;border:1px solid #39708f;border-radius:14px;padding:18px;">
@@ -8577,8 +8595,34 @@ Prototype notice: This form creates a local registration preview only. It does n
   }
  });
  byId('pam-avatar-audio').addEventListener('change',function(){
-  const file=this.files&&this.files[0];
-  byId('pam-avatar-audio-status').textContent=file?'Selected: '+file.name+' ('+Math.round(file.size/1024/1024*10)/10+' MB). Local selection only; no upload or rendering has occurred.':'Audio is not uploaded by this prototype.';
+  const file=this.files&&this.files[0],player=byId('pam-avatar-audio-preview');
+  if(player.dataset.objectUrl){URL.revokeObjectURL(player.dataset.objectUrl);delete player.dataset.objectUrl;}
+  if(!file){player.removeAttribute('src');player.style.display='none';byId('pam-avatar-audio-status').textContent='Choose your own song for local listening and project testing. It is not uploaded to PAM.';return;}
+  if(!file.type.startsWith('audio/')||file.size>100*1024*1024){this.value='';player.removeAttribute('src');player.style.display='none';byId('pam-avatar-audio-status').textContent='Please choose a supported audio file under 100 MB.';return;}
+  const url=URL.createObjectURL(file);player.dataset.objectUrl=url;player.src=url;player.style.display='block';
+  byId('pam-avatar-audio-status').textContent='Song selected: '+file.name+' ('+Math.round(file.size/1024/1024*10)/10+' MB). You can listen here; it remains local to this browser.';
+ });
+ const artInput=byId('pam-avatar-art-files'),artGallery=byId('pam-avatar-art-gallery');
+ let artUrls=[];
+ artInput.addEventListener('change',function(){
+  artUrls.forEach(function(url){URL.revokeObjectURL(url);});artUrls=[];
+  artGallery.textContent='';
+  const files=Array.from(this.files||[]);
+  if(!files.length){byId('pam-avatar-art-status').textContent='No images selected. Your original artwork is unchanged.';return;}
+  if(files.length>12){this.value='';byId('pam-avatar-art-status').textContent='Please select up to 12 images at a time.';return;}
+  const invalid=files.find(file=>!file.type.startsWith('image/')||file.size>12*1024*1024);
+  if(invalid){this.value='';byId('pam-avatar-art-status').textContent='Each file must be an image under 12 MB. Please choose your images again.';return;}
+  files.forEach(function(file){
+   const url=URL.createObjectURL(file);artUrls.push(url);
+   const tile=document.createElement('div');
+   tile.style.cssText='background:#071426;border:1px solid #39708f;border-radius:9px;padding:7px;min-width:0;';
+   const image=document.createElement('img');image.src=url;image.alt=file.name;
+   image.style.cssText='width:100%;height:105px;object-fit:cover;border-radius:6px;display:block;';
+   const caption=document.createElement('div');caption.textContent=file.name;
+   caption.style.cssText='font-size:10px;color:#c5d9e8;overflow-wrap:anywhere;margin-top:6px;';
+   tile.append(image,caption);artGallery.appendChild(tile);
+  });
+  byId('pam-avatar-art-status').textContent=files.length+' image(s) selected for '+byId('pam-avatar-art-style').value+'. Local previews only; files have not been uploaded, saved to a PAM account or animated.';
  });
  byId('pam-avatar-connect-status').addEventListener('click',function(){
   byId('pam-avatar-production-status').textContent='Status: Production engine not connected. Next engineering stage: select and authorise a provider, then connect it through a secure server-side API. No API keys belong in this page.';
