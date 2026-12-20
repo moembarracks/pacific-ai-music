@@ -328,3 +328,21 @@ Detailed technical evidence: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUN
 - Hosted migration history now lists 16 migrations. The original five-table finance schema still lacks its canonical baseline migration, so migration reconciliation remains a production release blocker.
 
 Detailed evidence: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md).
+
+
+## Finance Management Centre — initial founder workspace — 21 December 2026
+
+### Delivered
+- Added founder-only overview RPC `pam_finance_founder_overview`, with independent founder identity/role verification and service-role-only EXECUTE grants.
+- Deployed `pam-finance-overview` Edge Function v1 with JWT verification enabled. The endpoint confirms the signed-in founder and returns a no-store snapshot from private finance tables.
+- Added the Finance Management Centre UI inside Administration > Financial oversight in `index.html`.
+- The workspace displays stored accounting periods, accounts, posted journal totals, recent journal history, budget proposals and expense requests. Empty datasets are labelled honestly; no demonstration numbers are inserted.
+- Current stored proposals visible in the backend include a draft PGK 1,000 monthly discretionary budget and a draft 10% NDB reserve target. Neither is approved or active.
+
+### Boundaries
+- The workspace is read-only at this stage. It does not create accounts/periods, post transactions, approve expenses/budgets, execute bank transfers, create creator payouts or export official PDF/Word/Excel statements.
+- Ordinary visitors and non-founder accounts are gated. The overview RPC can be executed only by service_role; authenticated and anon privileges were verified false.
+- The website GitHub Pages workflow was still in progress at the time of this documentation update. Public deployment and real Android signed-in browser testing remain outstanding.
+- The missing canonical baseline migration for the original five finance tables remains a production release blocker.
+
+Detailed implementation and verification: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md).
