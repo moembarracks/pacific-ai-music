@@ -3659,6 +3659,7 @@ function pamSendAI() {
      <button type="button" data-iks="video" aria-pressed="false">🎬 &nbsp; Music Video Prep</button>
      <button type="button" data-iks="library" aria-pressed="false">🗂️ &nbsp; Project Library</button>
      <button type="button" data-iks="rights" aria-pressed="false">🛡️ &nbsp; Creator Rights</button>
+     <button type="button" data-iks="export" aria-pressed="false">🎧 &nbsp; Audio Converter & Export</button>
     </nav>
     <p class="iks-muted" style="margin:15px 2px 2px;">Your creative work remains yours. Save drafts on this device and keep your original files backed up.</p>
    </aside>
@@ -3685,6 +3686,20 @@ function pamSendAI() {
      <button class="iks-primary" id="iks-save" type="button">Save project draft</button>
      <p id="iks-status" class="iks-muted" role="status">Drafts are stored in this browser only. This is not cloud backup.</p>
     </section>
+    <section class="iks-work" id="iks-converter">
+     <h2 style="margin-top:0;color:#74e2ff;">🎧 Audio Converter & Export Centre</h2>
+     <p class="iks-muted">Convert an audio file into a downloadable WAV or MP3 copy. Your original file is never changed.</p>
+     <label for="iks-convert-file">Choose your audio file</label>
+     <input id="iks-convert-file" type="file" accept="audio/*">
+     <label for="iks-convert-format">Export format</label>
+     <select id="iks-convert-format"><option value="mp3">MP3 — compressed and easy to share</option><option value="wav">WAV — uncompressed audio</option><option value="flac" disabled>FLAC — planned</option><option value="aac" disabled>AAC / M4A — planned</option><option value="ogg" disabled>OGG — planned</option><option value="aiff" disabled>AIFF — planned</option></select>
+     <label for="iks-convert-bitrate">MP3 quality</label>
+     <select id="iks-convert-bitrate"><option value="128">128 kbps — smaller file</option><option value="192" selected>192 kbps — balanced</option><option value="256">256 kbps — higher quality</option><option value="320">320 kbps — highest listed quality</option></select>
+     <button class="iks-primary" id="iks-convert-start" type="button">Convert & Prepare Download</button>
+     <p id="iks-convert-status" class="iks-muted" role="status">Select an audio file to begin. Conversion happens in your browser.</p>
+     <a id="iks-convert-download" href="#" download style="display:none;color:#76e5ff;font-weight:800;">Download converted audio</a>
+     <p class="iks-muted">Note: MP3 encoding loads an open-source browser encoder when needed. Available input formats depend on the browser and device. Video-to-audio extraction and additional export formats will be added after codec testing.</p>
+    </section>
     <section class="iks-work" id="iks-library">
      <h2 style="margin-top:0;color:#74e2ff;">My Project Library</h2><p class="iks-muted">Saved drafts on this device.</p><div id="iks-project-list"></div>
     </section>
@@ -3700,7 +3715,7 @@ function pamSendAI() {
  <script>
  (function(){
   const root=document.getElementById('pam-ai-studio');if(!root||root.dataset.iksReady==='1')return;root.dataset.iksReady='1';
-  const titles={home:['Create your next sound.','Bring lyrics, melodies, vocals, beats and production planning together in one studio experience.'],songwriting:['Songwriting Studio','Develop original lyrics, verses, hooks, bridges and song concepts.'],composition:['Melody & Chords','Plan your musical key, chord progression, melody direction and song structure.'],vocals:['Vocal Harmony Studio','Map lead vocals and backing parts including tenor, baritone and bass harmonies.'],beats:['Beats & Instruments','Plan drums, basslines, rhythm patterns and instrumental layers.'],production:['Mix & Master Planning','Prepare recording, editing, mixing, mastering and export checklists.'],video:['Music Video Preparation','Write a storyboard, visual direction and shot list for your original song.'],library:['Project Library','Review the creative drafts saved in this browser.'],rights:['Creator Rights & AI Disclosure','Record ownership, permissions and AI-tool details before any release.']};
+  const titles={home:['Create your next sound.','Bring lyrics, melodies, vocals, beats and production planning together in one studio experience.'],songwriting:['Songwriting Studio','Develop original lyrics, verses, hooks, bridges and song concepts.'],composition:['Melody & Chords','Plan your musical key, chord progression, melody direction and song structure.'],vocals:['Vocal Harmony Studio','Map lead vocals and backing parts including tenor, baritone and bass harmonies.'],beats:['Beats & Instruments','Plan drums, basslines, rhythm patterns and instrumental layers.'],production:['Mix & Master Planning','Prepare recording, editing, mixing, mastering and export checklists.'],video:['Music Video Preparation','Write a storyboard, visual direction and shot list for your original song.'],library:['Project Library','Review the creative drafts saved in this browser.'],rights:['Creator Rights & AI Disclosure','Record ownership, permissions and AI-tool details before any release.'],export:['Audio Converter & Export Centre','Convert supported audio files into MP3 or WAV copies and download the result.']};
   function openTool(key){const item=titles[key]||titles.home;root.querySelector('#iks-heading').textContent=item[0];root.querySelector('#iks-intro').textContent=item[1];root.querySelector('#iks-tool-title').textContent=item[0];root.querySelector('#iks-tool-help').textContent=item[1]+' Your notes are draft material and are not sent to an AI generation service.';root.querySelectorAll('[data-iks]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iks===key)));root.querySelector('#iks-workspace').scrollIntoView({behavior:'smooth',block:'start'});}
   root.querySelectorAll('[data-iks]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.iks)));
   root.querySelectorAll('[data-iks-open]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.iksOpen)));
@@ -3708,6 +3723,40 @@ function pamSendAI() {
   file.addEventListener('change',()=>{if(audioUrl)URL.revokeObjectURL(audioUrl);const f=file.files&&file.files[0];if(!f){audio.style.display='none';return;}audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.style.display='block';});
   function render(){const list=root.querySelector('#iks-project-list');let items=[];try{items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');}catch(e){}list.textContent='';if(!items.length){list.textContent='No saved drafts yet.';return;}items.forEach((p,i)=>{const card=document.createElement('div');card.className='iks-project';const h=document.createElement('strong');h.textContent=p.name;const d=document.createElement('p');d.className='iks-muted';d.textContent=p.notes;const del=document.createElement('button');del.type='button';del.className='iks-primary';del.textContent='Delete draft';del.addEventListener('click',()=>{items.splice(i,1);localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));render();});card.append(h,d,del);list.appendChild(card);});}
   root.querySelector('#iks-save').addEventListener('click',()=>{const name=root.querySelector('#iks-project-name').value.trim(),notes=root.querySelector('#iks-project-notes').value.trim(),status=root.querySelector('#iks-status');if(!name){status.textContent='Please enter a project name first.';return;}try{const items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');items.push({name,notes,tool:root.querySelector('#iks-tool-title').textContent,savedAt:new Date().toISOString()});localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));root.querySelector('#iks-project-name').value='';root.querySelector('#iks-project-notes').value='';status.textContent='Project draft saved in this browser on this device.';render();}catch(e){status.textContent='Could not save this draft. Browser storage may be full or disabled.';}});
+  const convertButton=root.querySelector('#iks-convert-start'),convertFile=root.querySelector('#iks-convert-file'),convertFormat=root.querySelector('#iks-convert-format'),convertBitrate=root.querySelector('#iks-convert-bitrate'),convertStatus=root.querySelector('#iks-convert-status'),convertDownload=root.querySelector('#iks-convert-download');
+  let convertedUrl=null;
+  function audioBufferToWav(buffer){
+   const channels=Math.min(buffer.numberOfChannels,2),frames=buffer.length,rate=buffer.sampleRate,bytes=44+frames*channels*2,view=new DataView(new ArrayBuffer(bytes));
+   function writeText(offset,value){for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i));}
+   writeText(0,'RIFF');view.setUint32(4,bytes-8,true);writeText(8,'WAVE');writeText(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);writeText(36,'data');view.setUint32(40,bytes-44,true);
+   const data=Array.from({length:channels},(_,i)=>buffer.getChannelData(i));let offset=44;
+   for(let i=0;i<frames;i++)for(let ch=0;ch<channels;ch++){const sample=Math.max(-1,Math.min(1,data[ch][i]));view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2;}
+   return new Blob([view],{type:'audio/wav'});
+  }
+  function loadMp3Encoder(){
+   if(window.lamejs)return Promise.resolve(window.lamejs);
+   if(window.iksLamePromise)return window.iksLamePromise;
+   window.iksLamePromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';script.onload=()=>window.lamejs?resolve(window.lamejs):reject(new Error('MP3 encoder did not load'));script.onerror=()=>reject(new Error('Could not load MP3 encoder. Check your internet connection and try again.'));document.head.appendChild(script);});
+   return window.iksLamePromise;
+  }
+  async function audioBufferToMp3(buffer,bitrate){
+   const lame=await loadMp3Encoder(),channels=Math.min(buffer.numberOfChannels,2),encoder=new lame.Mp3Encoder(channels,buffer.sampleRate,bitrate),left=buffer.getChannelData(0),right=channels===2?buffer.getChannelData(1):null,chunk=1152,parts=[];
+   for(let i=0;i<buffer.length;i+=chunk){const end=Math.min(i+chunk,buffer.length),l=new Int16Array(end-i),rr=channels===2?new Int16Array(end-i):null;for(let j=i;j<end;j++){l[j-i]=Math.max(-1,Math.min(1,left[j]))*32767;if(rr)rr[j-i]=Math.max(-1,Math.min(1,right[j]))*32767;}const encoded=channels===2?encoder.encodeBuffer(l,rr):encoder.encodeBuffer(l);if(encoded.length)parts.push(new Uint8Array(encoded));}
+   const tail=encoder.flush();if(tail.length)parts.push(new Uint8Array(tail));return new Blob(parts,{type:'audio/mpeg'});
+  }
+  convertButton.addEventListener('click',async()=>{
+   const file=convertFile.files&&convertFile.files[0];if(!file){convertStatus.textContent='Please choose an audio file first.';return;}
+   convertButton.disabled=true;convertDownload.style.display='none';convertStatus.textContent='Reading and converting your audio…';
+   try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)throw new Error('This browser does not support audio conversion.');
+    const context=new AudioContextClass();let buffer;try{buffer=await context.decodeAudioData(await file.arrayBuffer());}finally{if(context.close)context.close();}
+    const format=convertFormat.value,blob=format==='wav'?audioBufferToWav(buffer):await audioBufferToMp3(buffer,Number(convertBitrate.value));
+    if(convertedUrl)URL.revokeObjectURL(convertedUrl);convertedUrl=URL.createObjectURL(blob);
+    const base=file.name.replace(/\.[^.]+$/,'')||'PAM-audio';convertDownload.href=convertedUrl;convertDownload.download=base+(format==='wav'?'.wav':'.mp3');convertDownload.textContent='Download '+base+(format==='wav'?'.wav':'.mp3');convertDownload.style.display='inline-block';
+    convertStatus.textContent='Conversion complete. Your original file has not been changed.';
+   }catch(error){convertStatus.textContent='Conversion could not be completed: '+(error&&error.message?error.message:'unsupported file or browser limitation')+'. Try another audio format.';}
+   finally{convertButton.disabled=false;}
+  });
   render();
  })();
  </script>
