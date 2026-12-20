@@ -52,6 +52,14 @@
     wrap.append(installButton, shareButton, status);
     header.appendChild(wrap);
 
+    // Direct testing link: /#pam-mobile-app-tools opens at the install/share controls.
+    if (window.location.hash === '#pam-mobile-app-tools') {
+      window.requestAnimationFrame(() => {
+        wrap.scrollIntoView({ behavior: 'auto', block: 'start' });
+        installButton.focus({ preventScroll: true });
+      });
+    }
+
     let installPrompt = null;
     window.addEventListener('beforeinstallprompt', event => {
       event.preventDefault();
