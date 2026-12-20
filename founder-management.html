@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>PAM Founder Management Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#f4f8ff;font:16px/1.6 Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #24445f;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;color:#64dcff;text-decoration:none}.brand span{color:#e5b84c}
+a{color:#7de8ff}.wrap{max-width:1120px;margin:auto;padding:34px 18px 60px}
+.kicker{color:#e5b84c;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
+.muted{color:#aec4d8}.panel{background:#0d2239;border:1px solid #28516e;border-radius:16px;padding:20px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.module{background:linear-gradient(145deg,#123454,#0a1c31);border:1px solid #32607c;border-radius:14px;padding:18px;min-width:0}
+.module h2{font-size:19px;margin:0 0 8px;color:#70ddff}
+.module p{font-size:14px;color:#aec4d8}
+.tag{display:inline-block;border:1px solid #80642d;background:#352b17;color:#ffd778;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+.notice{border-left:4px solid #e5b84c;padding:12px 15px;background:#192b3d;color:#e7edf5;border-radius:7px}
+.btn{border:1px solid #4bd6fa;border-radius:9px;background:#114c6b;color:#fff;padding:11px 16px;font-weight:800;text-decoration:none;display:inline-block}
+#access{color:#7de8ff}
+footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
+@media(max-width:520px){.wrap{padding-top:25px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">PACIFIC <span>AI MUSIC</span></a><a href="founder.html">← Return to Founder Dashboard</a></header>
+<main class="wrap">
+<div class="kicker">PRIVATE FOUNDER AREA</div>
+<h1>Founder Management Centre</h1>
+<p class="muted">A controlled workspace for future PAM administration. This release documents the management areas without exposing private records or performing account, financial or creator actions.</p>
+<section class="panel">
+<strong id="welcome">Checking founder access…</strong>
+<p class="muted" id="email"></p>
+<p id="access">Verifying your PAM session…</p>
+</section>
+<div class="notice">Read-only planning release. Each management function must receive its own server-side founder permission check, input validation and audit logging before it can view or change live records. No approvals, account changes or payments can be made here.</div>
+<section class="grid" aria-label="Founder management modules">
+<article class="module"><h2>01 · Member Management</h2><p>Future tools for viewing member profile status, handling verified support requests and managing approved account permissions.</p><span class="tag">Server module not connected</span></article>
+<article class="module"><h2>02 · Creator Management</h2><p>Future creator application review, identity and rights verification, and documented application decisions.</p><span class="tag">Server module not connected</span></article>
+<article class="module"><h2>03 · Subscription Management</h2><p>Future subscription plan configuration, subscription status monitoring and change history.</p><span class="tag">Server module not connected</span></article>
+<article class="module"><h2>04 · Financial Oversight</h2><p>Future marketplace reconciliation, creator earnings, PAM commission reporting and payout-request review. Payment details remain protected.</p><span class="tag">Server module not connected</span></article>
+<article class="module"><h2>05 · Security &amp; Audit Centre</h2><p>Future review of privileged actions, access events, permission changes and security alerts.</p><span class="tag">Server module not connected</span></article>
+</section>
+<section class="panel">
+<h2>Implementation safeguards</h2>
+<ul class="muted">
+<li>Verify founder authority on the server for every protected request.</li>
+<li>Use least-privilege permissions for any future delegated administrators.</li>
+<li>Require confirmation for sensitive or irreversible actions.</li>
+<li>Record who acted, what changed, when it happened and the outcome.</li>
+<li>Keep company funds separate from creator funds and preserve payout evidence.</li>
+<li>Do not expose passwords, service-role keys or unnecessary personal/payment information in the browser.</li>
+</ul>
+<a class="btn" href="founder.html">Return to secure dashboard</a>
+</section>
+</main>
+<footer>Pacific AI Music · Built in Papua New Guinea. Open to the Pacific. Connected to the world.</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://sycgvjajtpbolhtvuinl.supabase.co','sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+async function verify(){
+ const {data,error}=await supabase.auth.getSession();
+ const user=data?.session?.user;
+ if(error||!user||user.email?.toLowerCase()!=='terazump@gmail.com'||user.app_metadata?.pam_role!=='founder'){
+  document.getElementById('welcome').textContent='Founder access required.';
+  document.getElementById('access').textContent='Please return to PAM and sign in with the approved founder account.';
+  return;
+ }
+ document.getElementById('welcome').textContent='Founder session recognised.';
+ document.getElementById('email').textContent=user.email||'';
+ document.getElementById('access').textContent='Access check passed. Live management actions remain disabled until dedicated server-side modules are implemented.';
+}
+verify().catch(()=>{document.getElementById('access').textContent='Could not verify your session. Please refresh or sign in again.';});
+</script>
+</body>
+</html>
