@@ -1107,7 +1107,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   </div>
   <div class="pam-guided-conditional" data-path="creator" hidden>
    <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-creator-rights"> <span>I confirm that I own or am authorised to represent the creative work and that any third-party or collaborative rights and permissions will be disclosed accurately.</span></label>
-   <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-creator-terms"> <span>I have read and agree to the PAM Creator Application Terms and Privacy Notice for this application.</span></label>
+   <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-creator-terms"> <span>I understand that this application does not transfer ownership or grant PAM a licence. I acknowledge that my details will be used to review this application under PAM’s privacy notice.</span></label>
   </div>
   <div class="pam-guided-conditional" data-path="estate" hidden>
    <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-estate"> <span>I understand that legal authority must be verified and that third-party uploaders do not become entitled to an artist's royalties.</span></label>
@@ -9517,7 +9517,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
      uses_ai_tools:aiUse==='yes',
      ai_tools:aiTools,
      ai_compliance_declaration:aiUse==='yes'?true:null,
-     terms_version:'PAM-CREATOR-APPLICATION-2026-12-21'
+     terms_version:'PAM-CREATOR-APPLICATION-ACK-2026-12-21'
     };
     creatorStatus.textContent='Securely sending your application to PAM…';
     const {data,error}=await supabase.from('pam_creator_applications').insert(payload).select('id,status,submitted_at').single();
