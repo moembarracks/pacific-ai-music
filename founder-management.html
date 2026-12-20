@@ -19,6 +19,11 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
 .module p{font-size:14px;color:#aec4d8}
 .tag{display:inline-block;border:1px solid #80642d;background:#352b17;color:#ffd778;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
 .notice{border-left:4px solid #e5b84c;padding:12px 15px;background:#192b3d;color:#e7edf5;border-radius:7px}
+input{width:100%;max-width:420px;padding:12px;border-radius:8px;border:1px solid #42647c;background:#071426;color:#fff;font-size:16px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px;border-bottom:1px solid #29455d;font-size:14px}th{color:#70ddff}td{color:#e4edf6}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.smallbtn{border:1px solid #4bd6fa;background:#123b56;color:#fff;border-radius:8px;padding:9px 13px;font-weight:700}
+#memberStatus{color:#aec4d8;font-size:14px}
 .btn{border:1px solid #4bd6fa;border-radius:9px;background:#114c6b;color:#fff;padding:11px 16px;font-weight:800;text-decoration:none;display:inline-block}
 #access{color:#7de8ff}
 footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
@@ -38,7 +43,7 @@ footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
 </section>
 <div class="notice">Read-only planning release. Each management function must receive its own server-side founder permission check, input validation and audit logging before it can view or change live records. No approvals, account changes or payments can be made here.</div>
 <section class="grid" aria-label="Founder management modules">
-<article class="module"><h2>01 · Member Management</h2><p>Future tools for viewing member profile status, handling verified support requests and managing approved account permissions.</p><span class="tag">Server module not connected</span></article>
+<article class="module"><h2>01 · Member Management</h2><p>Search and view registered PAM member profiles. This first module is read-only and records founder access in the audit log.</p><a class="btn" href="#member-records">Open member records</a><p><span class="tag">Read-only module connected</span></p></article>
 <article class="module"><h2>02 · Creator Management</h2><p>Future creator application review, identity and rights verification, and documented application decisions.</p><span class="tag">Server module not connected</span></article>
 <article class="module"><h2>03 · Subscription Management</h2><p>Future subscription plan configuration, subscription status monitoring and change history.</p><span class="tag">Server module not connected</span></article>
 <article class="module"><h2>04 · Financial Oversight</h2><p>Future marketplace reconciliation, creator earnings, PAM commission reporting and payout-request review. Payment details remain protected.</p><span class="tag">Server module not connected</span></article>
@@ -61,6 +66,36 @@ footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://sycgvjajtpbolhtvuinl.supabase.co','sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh',{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+let memberPage=1;
+let memberSearch='';
+async function loadMembers(){
+ const status=document.getElementById('memberStatus');
+ const rows=document.getElementById('memberRows');
+ status.textContent='Loading protected member records…';
+ rows.innerHTML='<tr><td colspan="5">Loading…</td></tr>';
+ const {data,error}=await supabase.functions.invoke('pam-founder-members',{body:{page:memberPage,search:memberSearch}});
+ if(error||!data?.ok){
+  status.textContent=data?.error||error?.message||'Could not load member records. Please sign in again.';
+  rows.innerHTML='<tr><td colspan="5">Member records unavailable.</td></tr>';
+  return;
+ }
+ rows.innerHTML='';
+ if(!data.members.length){rows.innerHTML='<tr><td colspan="5">No matching member profiles found.</td></tr>';}
+ for(const m of data.members){
+  const tr=document.createElement('tr');
+  const vals=[m.displayName,m.email,m.registeredAt?new Date(m.registeredAt).toLocaleDateString():'—',m.accountStatus,m.emailConfirmed?'Yes':'No'];
+  for(const value of vals){const td=document.createElement('td');td.textContent=value;tr.appendChild(td);}
+  rows.appendChild(tr);
+ }
+ status.textContent=`Showing ${data.members.length} member(s) · ${data.total} profile record(s) total · Read-only`;
+ document.getElementById('memberPage').textContent=`Page ${data.page} of ${data.totalPages}`;
+ document.getElementById('memberPrev').disabled=data.page<=1;
+ document.getElementById('memberNext').disabled=data.page>=data.totalPages;
+}
+document.getElementById('memberSearchButton').addEventListener('click',()=>{memberSearch=document.getElementById('memberSearch').value.trim();memberPage=1;loadMembers();});
+document.getElementById('memberResetButton').addEventListener('click',()=>{document.getElementById('memberSearch').value='';memberSearch='';memberPage=1;loadMembers();});
+document.getElementById('memberPrev').addEventListener('click',()=>{if(memberPage>1){memberPage--;loadMembers();}});
+document.getElementById('memberNext').addEventListener('click',()=>{memberPage++;loadMembers();});
 async function verify(){
  const {data,error}=await supabase.auth.getSession();
  const user=data?.session?.user;
@@ -71,7 +106,8 @@ async function verify(){
  }
  document.getElementById('welcome').textContent='Founder session recognised.';
  document.getElementById('email').textContent=user.email||'';
- document.getElementById('access').textContent='Access check passed. Live management actions remain disabled until dedicated server-side modules are implemented.';
+ document.getElementById('access').textContent='Founder session verified. Member records are available through a separate server-side permission check.';
+ await loadMembers();
 }
 verify().catch(()=>{document.getElementById('access').textContent='Could not verify your session. Please refresh or sign in again.';});
 </script>
