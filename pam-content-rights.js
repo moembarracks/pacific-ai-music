@@ -11,6 +11,94 @@ if (root) {
   const status = document.getElementById("pam-rights-status");
   const list = document.getElementById("pam-rights-work-list");
   const form = document.getElementById("pam-rights-create-form");
+  // PAM SECURITY INBOX — creator, affected user and authorised reviewer notices
+  const securityPanel = document.createElement("section");
+  securityPanel.id = "pam-security-inbox";
+  securityPanel.style.cssText = "margin-top:24px;padding:18px;border:1px solid #3d7594;border-radius:14px;background:#081c30;color:#eef8ff";
+  securityPanel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 style="margin:0;color:#7de8ff">PAM Security Notifications</h3><p style="margin:6px 0;color:#bfd3e3">Private notices about content protection, access restrictions and appeals.</p></div><button type="button" id="pam-security-refresh">Refresh notifications</button></div><div id="pam-security-notice-list" aria-live="polite"><p>Sign in to view your security notifications.</p></div><div id="pam-security-restrictions" style="margin-top:14px"></div>';
+  root.appendChild(securityPanel);
+  const securityList = securityPanel.querySelector("#pam-security-notice-list");
+  const restrictionsList = securityPanel.querySelector("#pam-security-restrictions");
+  const securityMessage = document.createElement("p");
+  securityMessage.setAttribute("role","status");
+  securityMessage.style.cssText = "color:#8deaff;font-size:13px";
+  securityPanel.appendChild(securityMessage);
+
+  async function loadSecurityInbox() {
+    try {
+      const [noticeResult, restrictionResult] = await Promise.all([
+        call("list_my_security_notifications"),
+        call("list_my_action_restrictions")
+      ]);
+      securityList.replaceChildren();
+      const notices = noticeResult.notifications || [];
+      if (!notices.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No security notifications yet.";
+        securityList.appendChild(empty);
+      }
+      notices.forEach((notice) => {
+        const card = document.createElement("article");
+        card.style.cssText = "margin-top:10px;padding:12px;border-radius:10px;background:#102943;border:1px solid #315b78";
+        const heading = document.createElement("strong");
+        heading.textContent = (notice.read_at ? "" : "NEW · ") + notice.title;
+        const body = document.createElement("p");
+        body.style.cssText = "margin:7px 0;color:#d4e5f2;line-height:1.5";
+        body.textContent = notice.message;
+        const meta = document.createElement("small");
+        meta.style.color = "#9bb8cd";
+        meta.textContent = new Date(notice.created_at).toLocaleString();
+        card.append(heading, body, meta);
+        if (!notice.read_at) {
+          const read = document.createElement("button");
+          read.type = "button"; read.textContent = "Mark as read";
+          read.style.marginTop = "9px";
+          read.addEventListener("click", async () => {
+            try { await call("mark_security_notification_read", { notification_id: notice.id }); await loadSecurityInbox(); }
+            catch (error) { securityMessage.textContent = error.message || "Could not update notification."; }
+          });
+          card.appendChild(read);
+        }
+        securityList.appendChild(card);
+      });
+
+      restrictionsList.replaceChildren();
+      const restrictions = restrictionResult.restrictions || [];
+      const active = restrictions.filter((item) => item.status === "active" && new Date(item.expires_at) > new Date());
+      if (active.length) {
+        const title = document.createElement("h4");
+        title.textContent = "Your temporary access restrictions";
+        title.style.color = "#f5c542";
+        restrictionsList.appendChild(title);
+        active.forEach((item) => {
+          const card = document.createElement("article");
+          card.style.cssText = "margin-top:10px;padding:13px;border:1px solid #806b3d;border-radius:10px;background:#2b281d";
+          const details = document.createElement("p");
+          details.textContent = "Action paused: " + item.restricted_action + ". Reason: " + item.reason_summary + " Review deadline: " + new Date(item.expires_at).toLocaleString();
+          const field = document.createElement("textarea");
+          field.rows = 3; field.maxLength = 3000; field.placeholder = "Explain why you are appealing (at least 20 characters).";
+          field.style.cssText = "width:100%;box-sizing:border-box;margin:8px 0;padding:10px";
+          const submit = document.createElement("button");
+          submit.type = "button"; submit.textContent = "Submit appeal";
+          submit.addEventListener("click", async () => {
+            if (field.value.trim().length < 20) { securityMessage.textContent = "Please provide at least 20 characters for your appeal."; return; }
+            submit.disabled = true;
+            try {
+              await call("submit_restriction_appeal", { restriction_id: item.id, appeal_message: field.value.trim() });
+              securityMessage.textContent = "Your appeal has been recorded. PAM and the original creator have been notified.";
+              await loadSecurityInbox();
+            } catch (error) { securityMessage.textContent = error.message || "Appeal could not be submitted."; submit.disabled = false; }
+          });
+          card.append(details, field, submit);
+          restrictionsList.appendChild(card);
+        });
+      }
+    } catch (error) {
+      securityList.textContent = "Sign in to your PAM account to view security notices.";
+      securityMessage.textContent = error.message || "Security inbox is temporarily unavailable.";
+    }
+  }
+  securityPanel.querySelector("#pam-security-refresh").addEventListener("click", loadSecurityInbox);
   const setStatus = (message, bad = false) => {
     status.textContent = message;
     status.style.color = bad ? "#ffb5a8" : "#8deaff";
@@ -198,6 +286,6 @@ if (root) {
   });
 
   document.getElementById("pam-rights-refresh")?.addEventListener("click", loadWorks);
-  supabase.auth.onAuthStateChange(() => { loadWorks(); });
-  supabase.auth.getSession().then(() => loadWorks()).catch(() => loadWorks());
+  supabase.auth.onAuthStateChange(() => { loadWorks(); loadSecurityInbox(); });
+  supabase.auth.getSession().then(() => { loadWorks(); loadSecurityInbox(); }).catch(() => { loadWorks(); loadSecurityInbox(); });
 }
