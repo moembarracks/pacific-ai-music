@@ -1071,3 +1071,38 @@ document.addEventListener("DOMContentLoaded",()=>{
   console.info("PAM Fan Community, Pacific Music Charts and Creative Lab preview modules loaded.");
 });
 /* END PAM PACIFIC FAN COMMUNITY + CHARTS + CREATIVE LAB */
+
+
+/* PAM CREATIVE LAB — PROJECT SAVE / EXPORT / PRINT FINISHING PASS */
+document.addEventListener("DOMContentLoaded",()=>{
+  const lab=document.getElementById("pam-creative-lab");
+  if(!lab||lab.dataset.projectToolsReady==="yes")return;
+  lab.dataset.projectToolsReady="yes";
+  const output=lab.querySelector("#pam-lab-output");
+  const status=lab.querySelector("#pam-lab-status");
+  const actions=lab.querySelector("#pam-lab-copy");
+  if(!output||!status||!actions)return;
+  const tools=document.createElement("div");
+  tools.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px";
+  tools.innerHTML='<button type="button" id="pam-lab-save">Save project on this device</button><button type="button" class="secondary" id="pam-lab-export">Export brief (.txt)</button><button type="button" class="secondary" id="pam-lab-print">Print brief</button>';
+  actions.insertAdjacentElement("afterend",tools);
+  const saved=document.createElement("div");
+  saved.innerHTML='<h3 style="color:#fff;margin:18px 0 8px">My saved creative projects</h3><div id="pam-lab-saved-list" class="pam-next-grid"></div>';
+  tools.insertAdjacentElement("afterend",saved);
+  const key="pamCreativeLabProjectsV1";
+  const read=()=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}};
+  let projects=read();
+  const list=saved.querySelector("#pam-lab-saved-list");
+  const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const persist=()=>{try{localStorage.setItem(key,JSON.stringify(projects));return true}catch(e){status.textContent="Could not save: device storage may be full.";return false}};
+  function render(){
+    list.innerHTML=projects.length?projects.map((p,i)=>'<article class="pam-next-card"><h3>'+escape(p.title)+'</h3><p>'+escape(p.type)+' · '+escape(new Date(p.savedAt).toLocaleDateString())+'</p><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px"><button type="button" data-load="'+i+'">Open brief</button><button type="button" class="secondary" data-remove="'+i+'">Delete</button></div></article>').join(""):'<div class="pam-next-card"><p>No saved creative projects yet. Prepare a brief and save it here.</p></div>';
+    list.querySelectorAll("[data-load]").forEach(b=>b.addEventListener("click",()=>{const p=projects[Number(b.dataset.load)];output.value=p.brief;lab.querySelector("#pam-lab-title").value=p.title;lab.querySelector("#pam-lab-type").value=p.type;status.textContent="Saved project opened on this device.";}));
+    list.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{projects.splice(Number(b.dataset.remove),1);if(persist()){render();status.textContent="Project deleted from this device."}}));
+  }
+  tools.querySelector("#pam-lab-save").addEventListener("click",()=>{const brief=output.value.trim();if(!brief){status.textContent="Prepare a creative brief before saving.";return}const title=lab.querySelector("#pam-lab-title").value.trim()||"Untitled project";const type=lab.querySelector("#pam-lab-type").value;projects.unshift({title,type,brief,savedAt:new Date().toISOString()});projects=projects.slice(0,40);if(persist()){render();status.textContent="Creative project saved privately on this device. It is not uploaded to PAM."}});
+  tools.querySelector("#pam-lab-export").addEventListener("click",()=>{if(!output.value.trim()){status.textContent="Prepare a brief before exporting.";return}const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(lab.querySelector("#pam-lab-title").value.trim().replace(/[^a-z0-9-_]+/gi,"-")||"pam-creative-brief")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Text brief export prepared."});
+  tools.querySelector("#pam-lab-print").addEventListener("click",()=>{if(!output.value.trim()){status.textContent="Prepare a brief before printing.";return}const w=window.open("","_blank");if(!w){status.textContent="Your browser blocked the print window. Allow pop-ups or use Export brief.";return}w.document.write("<!doctype html><html><head><title>PAM Creative Brief</title><style>body{font:16px Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#172536}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Arial,sans-serif}</style></head><body><h1>Pacific AI Music — Creative Brief</h1><pre>"+escape(output.value)+"</pre><p>Creator/rights-owner approval and permissions must be confirmed before release.</p></body></html>");w.document.close();w.focus();w.print();status.textContent="Print dialogue opened."});
+  render();
+});
+/* END PAM CREATIVE LAB PROJECT TOOLS */
