@@ -720,6 +720,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const section=document.createElement("section");
   section.id="pam-community-suite";
+  section.hidden=true;
   section.innerHTML=`
     <div class="pfs-wrap">
       <div class="pfs-kicker">PACIFIC AI MUSIC · NEW EXPERIENCE</div>
