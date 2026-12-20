@@ -1126,7 +1126,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  <div id="pam-guided-preview" role="status" aria-live="polite"></div>
  <div id="pam-guided-submit-status" role="status" aria-live="polite" style="display:none;margin-top:14px;padding:14px;border:1px solid #3b7892;border-radius:10px;color:#d9efff;line-height:1.6;"></div>
  <button type="button" id="pam-guided-secure-submit" style="display:none;margin-top:12px;background:#18a875;color:#071426;">Submit creator application securely</button>
- <p style="color:#a9c5d9;font-size:12px;line-height:1.6;margin:15px 0 0">PRIVACY & STATUS: This is a demonstration preview only. Nothing is sent, saved or officially received by PAM. Do not enter identity numbers or upload private evidence. A secure backend, controlled document handling, privacy notice and receipt process must be implemented before live applications open.</p>
+ <p style="color:#a9c5d9;font-size:12px;line-height:1.6;margin:15px 0 0">PRIVACY & STATUS: Creator registration is submitted only through the authenticated secure form. Other application pathways remain preview-only. Do not enter identity numbers or upload private evidence. Identity-document verification will use a separate secure process after initial review.</p>
 </form>
 <div id="pam-application-pathways" style="margin-top:18px">
  <p style="color:#9db6c9;text-align:center;font-size:12px">For a simpler experience, all application types begin here. Older individual forms remain archived in the site source and are not presented as separate application pages.</p>
@@ -9528,10 +9528,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   });
  }
 
- supabase.auth.onAuthStateChange((_event,session)=>{refreshSession(session);});
+ supabase.auth.onAuthStateChange((_event,session)=>{refreshSession(session).then(updateCreatorSubmit);});
  supabase.auth.getSession().then(({data,error})=>{
   if(error){message('PAM account service could not restore your session.');setCreativeLabAccess(false);return;}
-  refreshSession(data.session);
+  refreshSession(data.session).then(updateCreatorSubmit);
  }).catch(()=>{message('PAM account service is temporarily unavailable.');setCreativeLabAccess(false);});
 })();
 </script>
