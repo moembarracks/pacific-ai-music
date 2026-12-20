@@ -49,6 +49,18 @@ footer{text-align:center;color:#8fa8bd;font-size:12px;padding:25px}
 <article class="module"><h2>04 · Financial Oversight</h2><p>Future marketplace reconciliation, creator earnings, PAM commission reporting and payout-request review. Payment details remain protected.</p><span class="tag">Server module not connected</span></article>
 <article class="module"><h2>05 · Security &amp; Audit Centre</h2><p>Future review of privileged actions, access events, permission changes and security alerts.</p><span class="tag">Server module not connected</span></article>
 </section>
+<section class="panel" id="member-records">
+<h2>Member Management</h2>
+<p class="muted">Registered member profiles · Read-only access · No passwords, payment details or private authentication data are displayed.</p>
+<div class="controls">
+<input id="memberSearch" type="search" placeholder="Search by member name or email (2+ characters)" autocomplete="off">
+<button class="smallbtn" id="memberSearchButton" type="button">Search</button>
+<button class="smallbtn" id="memberResetButton" type="button">Reset</button>
+</div>
+<p id="memberStatus" aria-live="polite">Loading protected member records…</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Email</th><th>Registered</th><th>Account</th><th>Email verified</th></tr></thead><tbody id="memberRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+<div class="controls"><button class="smallbtn" id="memberPrev" type="button" disabled>← Previous</button><span id="memberPage" class="muted">Page 1</span><button class="smallbtn" id="memberNext" type="button" disabled>Next →</button></div>
+</section>
 <section class="panel">
 <h2>Implementation safeguards</h2>
 <ul class="muted">
