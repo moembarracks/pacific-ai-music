@@ -936,6 +936,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.head.appendChild(style);
   const section=document.createElement("section");
   section.id="pam-pacific-discovery-hub";
+  section.hidden=true;
   section.innerHTML=`
     <div class="ppdh-wrap">
       <div class="ppdh-kicker">PACIFIC AI MUSIC · CREATOR + FAN CONNECTION</div>
