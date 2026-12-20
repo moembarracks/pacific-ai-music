@@ -993,7 +993,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  <div style="text-align:center;margin-bottom:18px">
   <div style="color:#f5c542;font-size:12px;font-weight:bold;letter-spacing:1.5px">ONE FORM · SEVEN APPLICATION TYPES</div>
   <h3 style="color:#67eaff;font-size:24px;margin:8px 0">Start your PAM application</h3>
-  <p style="color:#c8d9e7;line-height:1.6;margin:0">Choose one of seven application types. PAM will guide you through the relevant questions, collect your contact details once, and let you review your answers before any future secure submission.</p>
+  <p style="color:#c8d9e7;line-height:1.6;margin:0">Choose your application pathway and review your answers. Creator registration can be securely submitted after you sign in with a confirmed PAM account. Other pathways remain preview-only until their dedicated workflows are ready.</p>
  </div>
  <div class="pam-guided-step" style="border-top:0;padding-top:0;margin-top:0">
   <h4 style="color:#f5c542;margin:0 0 8px">Step 1 · Choose your application</h4>
@@ -1024,12 +1024,17 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  <div class="pam-guided-step pam-guided-conditional" data-path="creator" hidden>
   <h4 style="color:#f5c542">Step 3 · Creator registration & verification</h4>
   <div class="pam-guided-grid">
-   <div><label for="pam-guided-category">Creator account type *</label><select id="pam-guided-category"><option value="">Select type</option><option>Individual artist</option><option>Music producer</option><option>Songwriter / composer</option><option>AI music creator</option><option>Band / music group</option><option>Choir / vocal group</option><option>Church / gospel ministry</option><option>Cultural creator / singsing group</option><option>Visual / digital artist</option><option>Creative organisation</option></select></div>
+   <div><label for="pam-guided-category">Creator account type *</label><select id="pam-guided-category"><option value="">Select type</option><option value="individual_artist">Individual artist</option><option value="individual_artist">Music producer</option><option value="individual_artist">Songwriter / composer</option><option value="individual_artist">AI music creator</option><option value="band">Band / music group</option><option value="choir">Choir / vocal group</option><option value="church">Church / gospel ministry</option><option value="cultural_group">Cultural creator / singsing group</option><option value="organisation">Visual / digital artist</option><option value="organisation">Creative organisation</option></select></div>
    <div><label for="pam-guided-idtype">Verification document type *</label><select id="pam-guided-idtype"><option value="">Select document type</option><option>Passport</option><option>Driver's licence</option><option>National identity card</option><option>Other government-issued identification — discuss with PAM</option></select></div>
    <div><label for="pam-guided-genre">Main genre / creative category</label><input id="pam-guided-genre" maxlength="120" placeholder="e.g. Gospel, Reggae, R&B, traditional"></div>
    <div><label for="pam-guided-portfolio">Portfolio / music link (optional)</label><input id="pam-guided-portfolio" type="url" maxlength="300" placeholder="https://"></div>
   </div>
   <label for="pam-guided-bio">Tell PAM about your creative work *</label><textarea id="pam-guided-bio" maxlength="1500"></textarea>
+  <div class="pam-guided-grid">
+   <div><label for="pam-guided-ai-use">Do you use AI tools in your creative process? *</label><select id="pam-guided-ai-use"><option value="">Select yes or no</option><option value="no">No</option><option value="yes">Yes</option></select></div>
+   <div><label for="pam-guided-ai-tools">AI tools used (if yes)</label><input id="pam-guided-ai-tools" maxlength="500" placeholder="e.g. Suno, FL Studio, other tools"></div>
+  </div>
+  <p style="color:#9db8cc;font-size:12px;line-height:1.5;">Only list tools you actually use. PAM does not accept unauthorised copies, covers or other people’s protected material.</p>
  </div>
  <div class="pam-guided-step pam-guided-conditional" data-path="music" hidden>
   <h4 style="color:#f5c542">Step 3 · Music submission & rights record</h4>
@@ -1100,6 +1105,10 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <div class="pam-guided-conditional" data-path="creator,music" hidden>
    <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-original"> <span>I will disclose AI tools and third-party material and will not knowingly submit unauthorised covers, remixes or another person's protected work.</span></label>
   </div>
+  <div class="pam-guided-conditional" data-path="creator" hidden>
+   <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-creator-rights"> <span>I confirm that I own or am authorised to represent the creative work and that any third-party or collaborative rights and permissions will be disclosed accurately.</span></label>
+   <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-creator-terms"> <span>I have read and agree to the PAM Creator Application Terms and Privacy Notice for this application.</span></label>
+  </div>
   <div class="pam-guided-conditional" data-path="estate" hidden>
    <label class="pam-guided-check"><input type="checkbox" id="pam-guided-declare-estate"> <span>I understand that legal authority must be verified and that third-party uploaders do not become entitled to an artist's royalties.</span></label>
   </div>
@@ -1115,6 +1124,8 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <button type="reset" style="background:#263f56;color:#fff">Clear form</button>
  </div>
  <div id="pam-guided-preview" role="status" aria-live="polite"></div>
+ <div id="pam-guided-submit-status" role="status" aria-live="polite" style="display:none;margin-top:14px;padding:14px;border:1px solid #3b7892;border-radius:10px;color:#d9efff;line-height:1.6;"></div>
+ <button type="button" id="pam-guided-secure-submit" style="display:none;margin-top:12px;background:#18a875;color:#071426;">Submit creator application securely</button>
  <p style="color:#a9c5d9;font-size:12px;line-height:1.6;margin:15px 0 0">PRIVACY & STATUS: This is a demonstration preview only. Nothing is sent, saved or officially received by PAM. Do not enter identity numbers or upload private evidence. A secure backend, controlled document handling, privacy notice and receipt process must be implemented before live applications open.</p>
 </form>
 <div id="pam-application-pathways" style="margin-top:18px">
@@ -8575,8 +8586,8 @@ Prototype notice: This form creates a local registration preview only. It does n
    dispute:['pam-guided-dispute-type','pam-guided-dispute-work','pam-guided-dispute-detail']
   };
   Object.keys(requiredByPath).forEach(function(key){requiredByPath[key].forEach(function(id){var el=form.querySelector('#'+id);if(el)el.required=chosen===key;});});
-  var declarationMap={creator:['pam-guided-declare-identity','pam-guided-declare-original'],music:['pam-guided-declare-identity','pam-guided-declare-rights','pam-guided-declare-original'],licence:['pam-guided-declare-rights'],estate:['pam-guided-declare-rights','pam-guided-declare-estate'],culture:['pam-guided-declare-rights','pam-guided-declare-culture'],complaint:['pam-guided-declare-rights','pam-guided-declare-case'],dispute:['pam-guided-declare-rights','pam-guided-declare-case']};
-  ['pam-guided-declare-identity','pam-guided-declare-rights','pam-guided-declare-original','pam-guided-declare-estate','pam-guided-declare-culture','pam-guided-declare-case'].forEach(function(id){var el=form.querySelector('#'+id);if(el)el.required=(declarationMap[chosen]||[]).indexOf(id)!==-1;});
+  var declarationMap={creator:['pam-guided-declare-identity','pam-guided-declare-original','pam-guided-declare-creator-rights','pam-guided-declare-creator-terms'],music:['pam-guided-declare-identity','pam-guided-declare-rights','pam-guided-declare-original'],licence:['pam-guided-declare-rights'],estate:['pam-guided-declare-rights','pam-guided-declare-estate'],culture:['pam-guided-declare-rights','pam-guided-declare-culture'],complaint:['pam-guided-declare-rights','pam-guided-declare-case'],dispute:['pam-guided-declare-rights','pam-guided-declare-case']};
+  ['pam-guided-declare-identity','pam-guided-declare-rights','pam-guided-declare-original','pam-guided-declare-creator-rights','pam-guided-declare-creator-terms','pam-guided-declare-estate','pam-guided-declare-culture','pam-guided-declare-case'].forEach(function(id){var el=form.querySelector('#'+id);if(el)el.required=(declarationMap[chosen]||[]).indexOf(id)!==-1;});
   if(preview){preview.style.display='none';preview.textContent='';}
  }
  type.addEventListener('change',refresh);
