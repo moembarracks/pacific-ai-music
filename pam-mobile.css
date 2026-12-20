@@ -1,0 +1,66 @@
+/* PAM MOBILE PHONE EXPERIENCE — responsive navigation and touch layout */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .pam-site-header { padding-bottom: 12px; }
+  .pam-site-header .pam-main-nav { display: none; }
+  #pam-mobile-bottom-nav {
+    position: fixed;
+    z-index: 1500;
+    inset: auto 0 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(91, 213, 255, .42);
+    background: rgba(5, 18, 34, .97);
+    box-shadow: 0 -10px 30px rgba(0,0,0,.32);
+    backdrop-filter: blur(14px);
+  }
+  #pam-mobile-bottom-nav a {
+    min-width: 0;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #c8d9e8;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #pam-mobile-bottom-nav .pam-mobile-nav-icon { font-size: 18px; line-height: 1; }
+  #pam-mobile-bottom-nav a[aria-current="location"] {
+    color: #fff;
+    background: #123b56;
+    border-color: #3b9cbd;
+  }
+  #pam-mobile-bottom-nav a:focus-visible {
+    outline: 3px solid #ffdf70;
+    outline-offset: -2px;
+  }
+  body > button[aria-label="Back to top"] {
+    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+    right: 12px !important;
+    min-height: 42px;
+    padding: 10px 13px !important;
+  }
+  #pam-global-page-finder { scroll-margin-top: 12px; }
+  input, select, textarea, button { scroll-margin-bottom: 90px; }
+}
+@media (min-width: 761px) {
+  #pam-mobile-bottom-nav { display: none !important; }
+}
+@media (max-width: 360px) {
+  #pam-mobile-bottom-nav a { font-size: 9px; }
+  #pam-mobile-bottom-nav .pam-mobile-nav-icon { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pam-mobile-bottom-nav { backdrop-filter: none; }
+}
