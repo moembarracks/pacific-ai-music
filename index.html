@@ -8986,6 +8986,8 @@ Prototype notice: This form creates a local registration preview only. It does n
 .alathreem-global-status{font-size:11px;color:#a9c5dc;line-height:1.45;margin:0}
 .alathreem-msg{white-space:pre-wrap;line-height:1.5}
 @media(max-width:480px){#alathreem-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(690px,82dvh)}#alathreem-messages{height:30vh}}
+/* Keep Alathreem clear of PAM mobile bottom navigation and page action buttons. */
+@media(max-width:760px){#alathreem-button{right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:1400;padding:11px 15px;font-size:13px}#alathreem-panel{right:8px;bottom:calc(145px + env(safe-area-inset-bottom));width:calc(100vw - 16px);max-height:calc(100dvh - 190px);z-index:1399}}
 </style>
 <script id="pam-alathreem-global-intelligence">
 (function(){
