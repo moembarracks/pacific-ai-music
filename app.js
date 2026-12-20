@@ -3,31 +3,45 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // 1. Smooth website navigation
-  const navigationLinks = document.querySelectorAll(
-    'nav a[href^="#"]'
-  );
+  // 1. Reliable internal navigation (including dynamically added PAM sections)
+  // Use event delegation so links added after page load work on mobile and desktop.
+  document.addEventListener("click", function (event) {
+    const link = event.target && event.target.closest
+      ? event.target.closest('a[href^="#"]')
+      : null;
+    if (!link) return;
 
-  navigationLinks.forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      const target = document.querySelector(
-        link.getAttribute("href")
-      );
+    const rawHash = link.getAttribute("href");
+    if (!rawHash || rawHash === "#") return;
 
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+    let targetId;
+    try {
+      targetId = decodeURIComponent(rawHash.slice(1));
+    } catch (error) {
+      targetId = rawHash.slice(1);
+    }
 
-        navigationLinks.forEach(function (item) {
-          item.removeAttribute("aria-current");
-        });
+    const target = document.getElementById(targetId);
+    if (!target) return; // Keep normal browser behaviour if a target is unavailable.
 
-        link.setAttribute("aria-current", "location");
-      }
+    event.preventDefault();
+
+    // Update the address bar without triggering an abrupt native jump.
+    try {
+      history.pushState(null, "", "#" + encodeURIComponent(targetId));
+    } catch (error) {
+      // Scrolling still works if the browser blocks history updates.
+    }
+
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
     });
+
+    document.querySelectorAll('nav a[aria-current="location"]').forEach(function (item) {
+      item.removeAttribute("aria-current");
+    });
+    if (link.closest("nav")) link.setAttribute("aria-current", "location");
   });
 
   // 2. Automatic copyright year
