@@ -2,11 +2,14 @@
    Never cache account pages, API calls, payment data, uploads or private creator data.
 */
 'use strict';
-const CACHE_NAME = 'pam-public-shell-v3';
+const CACHE_NAME = 'pam-public-shell-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './pam-mobile.css',
+  './pam-professional-navigation.css',
+  './pam-homepage-professional.css',
+  './pam-professional-navigation.js',
   './pam-mobile-navigation.js',
   './pam-accessibility.js',
   './pam-language-system.js',
