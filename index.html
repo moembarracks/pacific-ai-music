@@ -3732,6 +3732,17 @@ function pamSendAI() {
  <div><label for="iks-sound-effect">Effect</label><select id="iks-sound-effect"><option value="dry">Clean</option><option value="echo">Echo</option><option value="soft">Soft / mellow</option></select></div></div>
  <div style="display:flex;flex-wrap:wrap;gap:9px;margin:15px 0;"><button class="iks-primary" type="button" id="iks-sound-note">▶ Play instrument note</button><button class="iks-primary" type="button" id="iks-sound-loop">▶ Play rhythm loop</button><button class="iks-primary" type="button" id="iks-sound-stop">■ Stop</button></div>
  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;"><button class="iks-primary" type="button" data-iks-drum="kick">🥁 Kick</button><button class="iks-primary" type="button" data-iks-drum="snare">Snare</button><button class="iks-primary" type="button" data-iks-drum="hat">Hi-hat</button><button class="iks-primary" type="button" data-iks-drum="perc">Percussion</button></div>
+ <div id="iks-step-sequencer" style="margin:18px 0;padding:14px;border:1px solid #34718e;border-radius:12px;background:#071b2d;">
+  <h3 style="color:#74e2ff;margin:0 0 6px;">🥁 16-step Drum Machine</h3>
+  <p class="iks-muted">Tap steps to switch each sound on or off. Each row is one instrument; the pattern repeats while playing.</p>
+  <div id="iks-step-grid" style="display:grid;gap:9px;"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+   <button class="iks-primary" type="button" id="iks-step-play">▶ Play drum pattern</button>
+   <button class="iks-primary" type="button" id="iks-step-clear">Clear pattern</button>
+   <button class="iks-primary" type="button" id="iks-step-preset">Load island groove</button>
+  </div>
+  <p id="iks-step-status" class="iks-muted" role="status">Pattern ready — choose your steps.</p>
+ </div>
  <p id="iks-sounds-status" class="iks-muted" role="status">Ready. Tap a sound to preview it.</p>
  <p class="iks-muted">Next stages: licensed sample packs, multi-track sequencing, MIDI, deeper instrument libraries and compatible third-party plugins. These are not connected yet.</p></section>
 <section class="iks-work" id="iks-converter">
@@ -3820,6 +3831,30 @@ function pamSendAI() {
   root.querySelectorAll('[data-iks-drum]').forEach(b=>b.addEventListener('click',()=>{try{drum(b.dataset.iksDrum);soundStatus.textContent='Playing '+b.dataset.iksDrum+' preview.';}catch(e){soundStatus.textContent=e.message;}}));
   root.querySelector('#iks-sound-stop').addEventListener('click',stopLoop);
   root.querySelector('#iks-sound-loop').addEventListener('click',()=>{try{stopLoop();audioCtx();loopStep=0;const style=root.querySelector('#iks-sound-genre').value,patterns={island:['kick','hat','perc','hat','snare','hat','perc','hat'],reggae:['kick','hat','snare','hat','kick','hat','snare','hat'],gospel:['kick','hat','snare','hat','kick','hat','snare','hat'],rnb:['kick','hat','hat','snare','hat','kick','hat','snare'],afro:['kick','perc','hat','kick','snare','perc','hat','snare'],hiphop:['kick','hat','snare','hat','kick','hat','snare','hat']},pattern=patterns[style],interval=30000/Number(tempoControl.value);loopTimer=setInterval(()=>{drum(pattern[loopStep%pattern.length]);if(loopStep%2===0)tone(style==='reggae'?196:style==='gospel'?220:147,.16,'triangle',.04);loopStep++;},interval);soundStatus.textContent='Playing '+style+' rhythm at '+tempoControl.value+' BPM. Press Stop to finish.';}catch(e){soundStatus.textContent=e.message;}});
+  // Editable 16-step drum machine (browser-generated practice sounds)
+  const stepGrid=root.querySelector('#iks-step-grid'),stepStatus=root.querySelector('#iks-step-status');
+  const stepNames=['kick','snare','hat','perc'],stepLabels=['Kick','Snare','Hi-hat','Percussion'];
+  const stepState=stepNames.map(()=>Array(16).fill(false));
+  let stepTimer=null,activeStep=0;
+  stepGrid.style.display='grid';
+  stepNames.forEach((name,row)=>{
+   const line=document.createElement('div');line.style.display='grid';line.style.gridTemplateColumns='68px repeat(16,minmax(0,1fr))';line.style.gap='4px';line.style.alignItems='center';
+   const label=document.createElement('span');label.textContent=stepLabels[row];label.style.fontSize='12px';label.style.color='#d7f4ff';line.appendChild(label);
+   for(let col=0;col<16;col++){
+    const b=document.createElement('button');b.type='button';b.textContent=String(col+1);b.dataset.row=String(row);b.dataset.step=String(col);b.setAttribute('aria-pressed','false');b.title=stepLabels[row]+' step '+(col+1);
+    b.style.cssText='min-width:0;padding:7px 0;border:1px solid #39728c;border-radius:5px;background:#102b40;color:#ccefff;font-size:10px;';
+    b.addEventListener('click',()=>{stepState[row][col]=!stepState[row][col];b.setAttribute('aria-pressed',String(stepState[row][col]));b.style.background=stepState[row][col]?'#16a6b8':'#102b40';b.style.color=stepState[row][col]?'#061426':'#ccefff';});
+    line.appendChild(b);
+   }
+   stepGrid.appendChild(line);
+  });
+  function paintStep(row,col,on){const b=stepGrid.querySelector('[data-row="'+row+'"][data-step="'+col+'"]');if(!b)return;b.setAttribute('aria-pressed',String(on));b.style.background=on?'#16a6b8':'#102b40';b.style.color=on?'#061426':'#ccefff';}
+  function stopSequencer(){if(stepTimer!==null){clearInterval(stepTimer);stepTimer=null;}if(stepStatus)stepStatus.textContent='Drum pattern stopped.';}
+  function stopAllSounds(){stopLoop();stopSequencer();}
+  root.querySelector('#iks-step-clear').addEventListener('click',()=>{stopSequencer();stepState.forEach((row,r)=>row.forEach((_,c)=>{row[c]=false;paintStep(r,c,false);}));stepStatus.textContent='Pattern cleared.';});
+  root.querySelector('#iks-step-preset').addEventListener('click',()=>{stopSequencer();const preset=[[0,8],[4,12],[0,2,4,6,8,10,12,14],[3,7,11,15]];stepState.forEach((row,r)=>row.forEach((_,c)=>{row[c]=preset[r].includes(c);paintStep(r,c,row[c]);}));stepStatus.textContent='Island groove loaded. Edit any step you like.';});
+  root.querySelector('#iks-step-play').addEventListener('click',()=>{try{stopSequencer();audioCtx();activeStep=0;const tick=()=>{stepState.forEach((row,r)=>{if(row[activeStep])drum(stepNames[r]);});activeStep=(activeStep+1)%16;};tick();stepTimer=setInterval(tick,15000/Number(tempoControl.value));stepStatus.textContent='Playing editable 16-step pattern at '+tempoControl.value+' BPM. Use Stop to finish.';}catch(e){stepStatus.textContent=e.message;}});
+  root.querySelector('#iks-sound-stop').addEventListener('click',stopAllSounds);
   render();
  })();
  </script>
