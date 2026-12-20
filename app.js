@@ -739,21 +739,9 @@ document.addEventListener("DOMContentLoaded", function () {
   section.hidden = true;
   const anchor=document.querySelector(".header")||document.body.firstElementChild;
   if(anchor&&anchor.parentNode)anchor.insertAdjacentElement("afterend",section);else document.body.prepend(section);
-  const nav=document.querySelector(".header nav");
-  if(nav){
-    let link=nav.querySelector('a[href="#pam-community-suite"]');
-    if(!link){
-      link=document.createElement("a");
-      link.href="#pam-community-suite";
-      nav.appendChild(link);
-    }
-    link.textContent="Discover & Connect";
-    link.addEventListener("click",function(event){
-      event.preventDefault();
-      section.hidden=false;
-      section.scrollIntoView({behavior:"smooth",block:"start"});
-    });
-  }
+  // Keep the suite hidden until a visitor deliberately selects its directory link.
+  const directoryLink=document.querySelector('.pam-service-directory a[href="#pam-community-suite"]');
+  if(directoryLink) directoryLink.addEventListener("click",()=>{section.hidden=false;});
 
   const key="pamFiveFeatureSuiteV1";
   const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}};
@@ -1006,6 +994,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(document.getElementById("pam-fan-community")) return;
   const style=document.createElement("style");
   style.textContent=`
+  .pam-next-wrap[hidden]{display:none!important}
   .pam-next-wrap{max-width:1120px;margin:auto;padding:34px 18px;color:#eaf5ff;font-family:inherit}
   .pam-next-section{margin:26px 0;padding:clamp(18px,3vw,30px);border:1px solid #244d6b;border-radius:18px;background:linear-gradient(145deg,#0b2138,#071629)}
   .pam-next-kicker{color:#55d7ed;font-size:11px;font-weight:900;letter-spacing:1.4px}
@@ -1027,6 +1016,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   `;
   document.head.appendChild(style);
   const root=document.createElement("div");root.className="pam-next-wrap";root.id="pam-fan-community-suite";
+  // Keep the fan/community preview out of the homepage until a deliberate entry point is added.
+  root.hidden=true;
   root.innerHTML=`
   <section class="pam-next-section" id="pam-fan-community">
     <div class="pam-next-kicker">PAM · CONNECT · DISCOVER · SUPPORT</div>
@@ -1060,7 +1051,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <article class="pam-next-card"><h3>🌺 Genre & country charts</h3><p>Explore music across styles, islands, provinces and countries.</p></article>
     </div>
   </section>
-  <section class="pam-next-section" id="pam-creative-lab">
+  <section class="pam-next-section" id="pam-community-creative-lab-preview">
     <div class="pam-next-kicker">PAM · CREATE SOMETHING ORIGINAL</div><h2>PAM Creative Lab</h2>
     <p class="pam-next-muted">Plan original music, artwork, thumbnails, videos and creator campaigns in one organised creative workspace.</p>
     <div class="pam-next-note"><strong>PLANNING PREVIEW:</strong> This tool prepares a creative brief you can copy or save. It does not generate music, images or videos in this release. Connected generation tools will require their own integration, account permissions, rights checks and clear AI disclosure.</div>
