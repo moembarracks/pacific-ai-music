@@ -8629,6 +8629,54 @@ Prototype notice: This form creates a local registration preview only. It does n
     <p id="pam-avatar-art-status" role="status" style="color:#9fc2d8;font-size:12px;line-height:1.5;">Local preview only. Original files remain on your device; no image upload or animation has occurred.</p>
    </div>
   </div>
+  <div id="pam-script-video-workbench" style="margin-top:18px;background:linear-gradient(145deg,#102943,#081a2d);border:1px solid #55dcff;border-radius:16px;padding:20px;">
+   <div style="color:#65dcff;font-size:11px;font-weight:900;letter-spacing:1.5px;">NEW CREATION WORKBENCH</div>
+   <h3 style="color:#fff;font-size:23px;margin:8px 0;">AI Script & Prompt-to-Video Workbench</h3>
+   <p style="color:#c5d9e8;font-size:13px;line-height:1.7;">Build a complete production brief from your idea, script, prompts and own media. This first test version creates a downloadable scene plan and provider-ready prompts; it does not render a finished AI video.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+    <div>
+     <label for="pam-production-type" style="display:block;color:#dceeff;font-weight:700;margin:8px 0;">What are we creating?</label>
+     <select id="pam-production-type" style="width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;">
+      <option>Script-to-cinematic film</option><option>Text-prompt AI video</option><option>Music video</option><option>Business advertisement</option><option>Whiteboard explainer</option><option>Stick-figure animation</option><option>Cartoon or creature story</option><option>Presentation video</option><option>Documentary or educational video</option><option>Social media promotional video</option>
+     </select>
+     <label for="pam-production-style" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Visual direction</label>
+     <select id="pam-production-style" style="width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;">
+      <option>Cinematic photorealistic</option><option>Professional commercial</option><option>3D animation</option><option>2D cartoon</option><option>Hand-drawn whiteboard</option><option>Stick-figure illustration</option><option>Fantasy and imaginative</option><option>Documentary realism</option><option>Futuristic science fiction</option><option>Pacific island visual storytelling</option>
+     </select>
+     <label for="pam-production-format" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Video format</label>
+     <select id="pam-production-format" style="width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;">
+      <option value="16:9 landscape">16:9 Landscape — YouTube / presentation</option><option value="9:16 portrait">9:16 Portrait — Reels / Shorts</option><option value="1:1 square">1:1 Square — social post</option>
+     </select>
+     <label for="pam-production-duration" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Target duration</label>
+     <select id="pam-production-duration" style="width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;">
+      <option>15 seconds</option><option>30 seconds</option><option>60 seconds</option><option>2 minutes</option><option>3 minutes</option><option>5 minutes</option><option>10 minutes</option>
+     </select>
+    </div>
+    <div>
+     <label for="pam-production-title" style="display:block;color:#dceeff;font-weight:700;margin:8px 0 6px;">Project title</label>
+     <input id="pam-production-title" type="text" placeholder="Give your production a title" style="box-sizing:border-box;width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;">
+     <label for="pam-production-prompt" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Describe your idea / AI prompt</label>
+     <textarea id="pam-production-prompt" rows="5" placeholder="Example: A young PNG musician performs on a spectacular island stage at sunset. Cinematic drone shots, authentic Pacific atmosphere, consistent main character..." style="box-sizing:border-box;width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;"></textarea>
+     <label for="pam-production-script" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Full script, dialogue or narration (optional)</label>
+     <textarea id="pam-production-script" rows="6" placeholder="Paste your complete story, scene directions, dialogue or advertisement script..." style="box-sizing:border-box;width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;"></textarea>
+    </div>
+   </div>
+   <div style="margin-top:12px;padding:14px;background:#0a2036;border:1px solid #315a77;border-radius:12px;">
+    <label for="pam-production-assets" style="display:block;color:#dceeff;font-weight:700;margin-bottom:8px;">Add your own reference images or video clips</label>
+    <input id="pam-production-assets" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple style="width:100%;padding:10px;background:#071426;color:#fff;border:1px dashed #55dcff;border-radius:9px;">
+    <div id="pam-production-assets-preview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px;"></div>
+    <p id="pam-production-assets-status" role="status" style="color:#9fc2d8;font-size:12px;line-height:1.5;margin-bottom:0;">Local preview only. Files are not uploaded or sent to an AI provider.</p>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px;">
+    <button type="button" id="pam-production-build" style="padding:13px;background:#087eaa;color:#fff;border:1px solid #55dcff;border-radius:9px;font-weight:900;">Build my production plan</button>
+    <button type="button" id="pam-production-download" style="padding:13px;background:#174b69;color:#fff;border:1px solid #39708f;border-radius:9px;font-weight:800;">Download production brief</button>
+    <button type="button" id="pam-production-save" style="padding:13px;background:#174b69;color:#fff;border:1px solid #39708f;border-radius:9px;font-weight:800;">Save project on this device</button>
+   </div>
+   <p id="pam-production-status" role="status" style="color:#f5c542;font-size:12px;line-height:1.6;"></p>
+   <label for="pam-production-output" style="display:block;color:#dceeff;font-weight:700;margin:12px 0 6px;">Your scene-by-scene production brief</label>
+   <textarea id="pam-production-output" rows="16" readonly placeholder="Your production plan and individual scene prompts will appear here..." style="box-sizing:border-box;width:100%;padding:12px;background:#071426;color:#fff;border:1px solid #39708f;border-radius:9px;line-height:1.6;"></textarea>
+   <p style="color:#a9c4d8;font-size:11px;line-height:1.6;margin-bottom:0;">Prototype status: prompt and storyboard preparation works in this browser. Actual AI video generation, voice generation, cloud uploads and MP4 rendering require a secure, connected provider and will be tested separately.</p>
+  </div>
   <div style="margin-top:17px;background:#0b2036;border:1px solid #39708f;border-radius:14px;padding:18px;">
    <h3 style="color:#f5c542;margin:0 0 8px;">5 · Video production connection</h3>
    <p style="color:#c5d9e8;font-size:13px;line-height:1.7;">The PAM interface is being prepared first. Real avatar rendering, AI speech, lip-sync, lyrics-to-video, audio-to-video and MP4 export will activate only after a video provider is selected, its API is securely connected through a PAM backend, and creator consent and usage limits are in place.</p>
@@ -8741,6 +8789,62 @@ Prototype notice: This form creates a local registration preview only. It does n
  byId('pam-avatar-connect-status').addEventListener('click',function(){
   byId('pam-avatar-production-status').textContent='Status: Production engine not connected. Next engineering stage: select and authorise a provider, then connect it through a secure server-side API. No API keys belong in this page.';
  });
+ // Script and prompt-to-video workbench: local file previews and production-brief generation.
+ const workbench=document.getElementById('pam-script-video-workbench');
+ if(workbench){
+  const q=id=>workbench.querySelector('#'+id);
+  const assetInput=q('pam-production-assets'),assetPreview=q('pam-production-assets-preview'),assetStatus=q('pam-production-assets-status');
+  const output=q('pam-production-output'),status=q('pam-production-status');
+  let assetUrls=[];
+  assetInput.addEventListener('change',function(){
+   assetUrls.forEach(URL.revokeObjectURL);assetUrls=[];assetPreview.textContent='';
+   const files=Array.from(this.files||[]);
+   if(files.length>12){this.value='';assetStatus.textContent='Please select up to 12 reference files.';return;}
+   const bad=files.find(f=>!(/^(image\\/(png|jpeg|webp|gif)|video\\/(mp4|webm|quicktime))$/.test(f.type))||f.size>100*1024*1024);
+   if(bad){this.value='';assetStatus.textContent='Use image files or MP4, WebM and MOV clips. Each file must be under 100 MB.';return;}
+   files.forEach(file=>{
+    const url=URL.createObjectURL(file);assetUrls.push(url);
+    const tile=document.createElement('div');tile.style.cssText='padding:7px;background:#071426;border:1px solid #39708f;border-radius:8px;min-width:0;';
+    let media;
+    if(file.type.startsWith('video/')){media=document.createElement('video');media.controls=true;media.muted=true;}
+    else{media=document.createElement('img');media.alt=file.name;}
+    media.src=url;media.style.cssText='width:100%;height:100px;object-fit:cover;border-radius:5px;';
+    const name=document.createElement('div');name.textContent=file.name;name.style.cssText='font-size:10px;color:#c5d9e8;overflow-wrap:anywhere;margin-top:5px;';
+    tile.append(media,name);assetPreview.append(tile);
+   });
+   assetStatus.textContent=files.length+' reference file(s) selected. They are previewed locally only and are not uploaded.';
+  });
+  q('pam-production-build').addEventListener('click',function(){
+   const title=q('pam-production-title').value.trim()||'Untitled PAM Production';
+   const prompt=q('pam-production-prompt').value.trim();
+   const scriptText=q('pam-production-script').value.trim();
+   if(!prompt&&!scriptText){status.textContent='Please enter an idea/prompt or paste a script before building your production plan.';return;}
+   const type=q('pam-production-type').value,style=q('pam-production-style').value,format=q('pam-production-format').value,duration=q('pam-production-duration').value;
+   const source=scriptText||prompt;
+   const paragraphs=source.split(/\\n\\s*\\n/).map(s=>s.trim()).filter(Boolean);
+   const units=paragraphs.length?paragraphs:source.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[source];
+   const count=Math.min(12,Math.max(3,units.length));
+   const scenes=[];
+   for(let i=0;i<count;i++){
+    const cue=units[Math.min(i,units.length-1)].slice(0,900);
+    scenes.push('SCENE '+String(i+1).padStart(2,'0')+' — '+(i===0?'OPENING / ESTABLISHING SHOT':i===count-1?'CLOSING / FINAL IMAGE':'STORY DEVELOPMENT')+'\\nPROMPT: '+style+' '+type.toLowerCase()+'. '+prompt+' Maintain consistent characters, clothing, locations and visual identity. Compose for '+format+'. Use purposeful cinematic framing, coherent movement, detailed lighting and clean transitions.\\nSCRIPT / STORY CUE: '+cue+'\\nCAMERA / ACTION: Establish the setting, show the subject performing the action naturally, then transition smoothly to the next scene.\\nAUDIO: Add only authorised narration, dialogue, music and sound effects.\\n');
+   }
+   output.value='PACIFIC AI MUSIC — CREATIVE PRODUCTION BRIEF\\nPROJECT: '+title+'\\nTYPE: '+type+'\\nVISUAL STYLE: '+style+'\\nFORMAT: '+format+'\\nTARGET DURATION: '+duration+'\\n\\nCORE IDEA / PROMPT\\n'+(prompt||'Use the supplied script as the creative direction.')+'\\n\\n'+scenes.join('\\n')+'\\nPRODUCTION & REVIEW CHECKLIST\\n- Confirm rights and consent for every uploaded image, video, voice and recording.\\n- Generate scenes with an approved AI video provider; confirm provider supports the selected duration and aspect ratio.\\n- Keep character appearance, wardrobe, setting and art direction consistent across shots.\\n- Review every scene for accuracy, cultural respect and visual quality.\\n- Add authorised voiceover, music, captions and creator credits.\\n- Obtain final creator approval before publishing.\\n\\nCURRENT OUTPUT: This is a production brief and scene prompt pack, not a rendered video. The uploaded reference files remain on this device and are not included in this text file.\\n';
+   status.textContent='Production brief created with '+count+' scene prompts. Download it or save the project. No AI video has been rendered.';
+  });
+  q('pam-production-download').addEventListener('click',function(){
+   if(!output.value){status.textContent='Build your production plan first.';return;}
+   const blob=new Blob([output.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='PAM-Creative-Production-Brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   status.textContent='Production brief download prepared.';
+  });
+  q('pam-production-save').addEventListener('click',function(){
+   if(!output.value){status.textContent='Build your production plan before saving.';return;}
+   const project={title:q('pam-production-title').value.trim()||'Untitled PAM Production',type:q('pam-production-type').value,style:q('pam-production-style').value,format:q('pam-production-format').value,duration:q('pam-production-duration').value,prompt:q('pam-production-prompt').value,script:q('pam-production-script').value,brief:output.value,savedAt:new Date().toISOString()};
+   try{const key='pam_creative_production_projects';const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(project);localStorage.setItem(key,JSON.stringify(all.slice(-30)));status.textContent='Project saved on this device. Remember: reference media files are not included; keep your originals backed up.';}
+   catch(e){status.textContent='Could not save locally. Browser storage may be full or disabled; download the brief instead.';}
+  });
+ }
 })();
 </script>
 <!-- PERAZUM AVATAR STUDIO 1.0 END -->
