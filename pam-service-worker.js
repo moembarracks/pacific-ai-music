@@ -2,7 +2,7 @@
    Never cache account pages, API calls, payment data, uploads or private creator data.
 */
 'use strict';
-const CACHE_NAME = 'pam-public-shell-v9';
+const CACHE_NAME = 'pam-public-shell-v10';
 const APP_SHELL = ['./','./index.html','./pam-mobile.css','./pam-professional-navigation.css','./pam-homepage-professional.css','./pam-cultural-artwork.css','./pam-cultural-artwork.js','./pam-professional-navigation.js','./pam-mobile-navigation.js','./pam-accessibility.js','./pam-language-system.js','./pam-mobile-pwa.js','./manifest.webmanifest','./pam-app-icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('pam-public-shell-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
