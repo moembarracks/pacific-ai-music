@@ -2929,7 +2929,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
   <div id="pam-translation-tools" hidden>
    <label for="pam-translation-language">Translate into</label>
    <select id="pam-translation-language">
-    <option value="tpi">Tok Pisin</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">French</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="ru">Russian</option><option value="th">Thai</option><option value="tl">Filipino</option><option value="vi">Vietnamese</option><option value="sw">Swahili</option>
+    <option value="tpi">Tok Pisin</option><option value="ho">Hiri Motu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">French</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="ru">Russian</option><option value="th">Thai</option><option value="tl">Filipino</option><option value="vi">Vietnamese</option><option value="sw">Swahili</option>
    </select>
    <label for="pam-translation-input">Text to translate</label>
    <textarea id="pam-translation-input" maxlength="5000" placeholder="Enter or paste text here..."></textarea>
@@ -2955,7 +2955,7 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
  const run=document.getElementById('pam-translation-run'),source=document.getElementById('pam-translation-input'),output=document.getElementById('pam-translation-output');
  const language=document.getElementById('pam-translation-language'),status=document.getElementById('pam-translation-status');
  if(!toggle||!tools||!run||toggle.dataset.ready==='1')return;toggle.dataset.ready='1';
- const names={tpi:'Tok Pisin',en:'English',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
+ const names={tpi:'Tok Pisin',ho:'Hiri Motu',en:'English',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
  toggle.addEventListener('click',()=>{const open=tools.hidden;tools.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)source.focus();});
  run.addEventListener('click',async function(){
   const text=source.value.trim();if(!text){status.textContent='Enter text to translate first.';return;}
@@ -8981,7 +8981,7 @@ Prototype notice: This form creates a local registration preview only. It does n
  const tools=document.createElement('div');
  tools.className='alathreem-global-tools';
  tools.innerHTML=
-  '<div><label for="alathreem-language">YOUR RESPONSE LANGUAGE</label><select id="alathreem-language"><option value="en">English</option><option value="tpi">Tok Pisin</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option></select></div>'+
+  '<div><label for="alathreem-language">YOUR RESPONSE LANGUAGE</label><select id="alathreem-language"><option value="en">English</option><option value="tpi">Tok Pisin</option><option value="ho">Hiri Motu</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option></select></div>'+
   '<div class="alathreem-global-row"><button type="button" id="alathreem-quick-search">Find a PAM service</button><button type="button" id="alathreem-quick-help">Creator help</button></div>'+
   '<div><label for="alathreem-translate-source">GLOBAL TRANSLATOR</label><textarea id="alathreem-translate-source" maxlength="5000" placeholder="Paste text to translate..."></textarea><div class="alathreem-global-row"><button type="button" id="alathreem-translate">Translate text</button><button type="button" id="alathreem-copy-translation">Copy translation</button></div><p class="alathreem-global-status" id="alathreem-global-status" role="status">Choose a language. Live AI answers and translation require PAM&#39;s secure AI service connection; no translation is fabricated offline.</p><textarea id="alathreem-translate-result" maxlength="6000" readonly aria-label="Translation result" placeholder="Verified service output will appear here."></textarea></div>';
  const controls=document.getElementById('alathreem-controls');
@@ -8992,7 +8992,7 @@ Prototype notice: This form creates a local registration preview only. It does n
  const result=document.getElementById('alathreem-translate-result');
  const endpoint=String(window.PAM_ALATHREEM_API_URL||'').trim();
  const legacySend=window.pamSendAI;
- const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
+ const labels={en:'English',tpi:'Tok Pisin',ho:'Hiri Motu',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'French',es:'Spanish',pt:'Portuguese',zh:'Chinese',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',de:'German',it:'Italian',nl:'Dutch',ru:'Russian',th:'Thai',tl:'Filipino',vi:'Vietnamese',sw:'Swahili'};
  function addMessage(text,kind){const node=document.createElement('div');node.className='alathreem-msg '+(kind||'');node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight;}
  async function callService(payload){
   if(!endpoint)throw new Error('PAM secure AI service is not connected yet.');
@@ -9066,7 +9066,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   <p>Select your preferred language for PAM Search and Alathreem. Your choice is remembered on this device and can be changed whenever you open either feature.</p>
   <label for="pam-language-choice">YOUR PREFERRED LANGUAGE</label>
   <select id="pam-language-choice">
-   <option value="en">English</option><option value="tpi">Tok Pisin</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option>
+   <option value="en">English</option><option value="tpi">Tok Pisin</option><option value="ho">Hiri Motu</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option>
   </select>
   <button type="button" id="pam-language-confirm">CONTINUE</button>
   <p class="pam-language-note">Your language preference is shared by PAM Search and Alathreem.</p>
@@ -9084,7 +9084,7 @@ Prototype notice: This form creates a local registration preview only. It does n
  if(!gate||!choice||!confirm||gate.dataset.ready==='3')return;
  gate.dataset.ready='3';
  const key='pamPreferredLanguage';
- const labels={en:'English',tpi:'Tok Pisin',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'Français',es:'Español',pt:'Português',zh:'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',de:'Deutsch',it:'Italiano',nl:'Nederlands',ru:'Русский',th:'ไทย',tl:'Filipino',vi:'Tiếng Việt',sw:'Kiswahili'};
+ const labels={en:'English',tpi:'Tok Pisin',ho:'Hiri Motu',id:'Bahasa Indonesia',ms:'Bahasa Melayu',fr:'Français',es:'Español',pt:'Português',zh:'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',de:'Deutsch',it:'Italiano',nl:'Nederlands',ru:'Русский',th:'ไทย',tl:'Filipino',vi:'Tiếng Việt',sw:'Kiswahili'};
  let pending=null,resumeSearchClick=false;
  function saved(){try{return localStorage.getItem(key)||'en';}catch(e){return 'en';}}
  function apply(code){
