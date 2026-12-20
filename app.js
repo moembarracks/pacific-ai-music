@@ -994,7 +994,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   .pam-chart-track{height:12px;border-radius:20px;background:#203b53;overflow:hidden}.pam-chart-fill{height:100%;background:linear-gradient(90deg,#08a4c8,#e0b64f);border-radius:20px}
   `;
   document.head.appendChild(style);
-  const root=document.createElement("div");root.className="pam-next-wrap";root.id="pam-next-generation";
+  const root=document.createElement("div");root.className="pam-next-wrap";root.id="pam-community-suite";
   root.innerHTML=`
   <section class="pam-next-section" id="pam-fan-community">
     <div class="pam-next-kicker">PAM · CONNECT · DISCOVER · SUPPORT</div>
