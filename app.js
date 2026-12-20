@@ -734,11 +734,24 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
       <div class="pfs-panel" id="pfs-content" role="tabpanel" aria-live="polite"></div>
     </div>`;
+  // Keep this feature suite off the homepage until a visitor asks to open it.
+  section.hidden = true;
   const anchor=document.querySelector(".header")||document.body.firstElementChild;
   if(anchor&&anchor.parentNode)anchor.insertAdjacentElement("afterend",section);else document.body.prepend(section);
   const nav=document.querySelector(".header nav");
-  if(nav&&!nav.querySelector('a[href="#pam-community-suite"]')){
-    const link=document.createElement("a");link.href="#pam-community-suite";link.textContent="PAM Features";nav.appendChild(link);
+  if(nav){
+    let link=nav.querySelector('a[href="#pam-community-suite"]');
+    if(!link){
+      link=document.createElement("a");
+      link.href="#pam-community-suite";
+      nav.appendChild(link);
+    }
+    link.textContent="Discover & Connect";
+    link.addEventListener("click",function(event){
+      event.preventDefault();
+      section.hidden=false;
+      section.scrollIntoView({behavior:"smooth",block:"start"});
+    });
   }
 
   const key="pamFiveFeatureSuiteV1";
