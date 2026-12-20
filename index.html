@@ -8577,7 +8577,7 @@ Prototype notice: This form creates a local registration preview only. It does n
    });
   });
   var requiredByPath={
-   creator:['pam-guided-category','pam-guided-idtype','pam-guided-bio'],
+   creator:['pam-guided-category','pam-guided-idtype','pam-guided-bio','pam-guided-ai-use'],
    music:['pam-guided-song','pam-guided-songgenre','pam-guided-role','pam-guided-ownership','pam-guided-contribution'],
    licence:['pam-guided-licence-song','pam-guided-use','pam-guided-licence-details'],
    estate:['pam-guided-deceased','pam-guided-relationship','pam-guided-proof','pam-guided-archive'],
@@ -8604,8 +8604,8 @@ Prototype notice: This form creates a local registration preview only. It does n
   var declarationNames=[];
   checked.forEach(function(box){var label=box.closest('label');if(label)declarationNames.push(label.innerText.trim());});
   lines.push('Declarations confirmed: '+(declarationNames.length?declarationNames.join(' | '):'None')); 
-  lines.push('STATUS: PREVIEW ONLY — not submitted, transmitted, stored or officially received by PAM.');
-  preview.textContent=lines.join('\n');preview.style.display='block';preview.scrollIntoView({behavior:'smooth',block:'nearest'});
+  lines.push(chosen==='creator'?'STATUS: PREVIEW ONLY — sign in with a confirmed PAM account, then submit securely below.':'STATUS: PREVIEW ONLY — not submitted, transmitted, stored or officially received by PAM.');
+  preview.textContent=lines.join('\n');preview.style.display='block';if(chosen==='creator')window.dispatchEvent(new CustomEvent('pam:creator-application-preview-ready'));preview.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
  refresh();
 })();
@@ -9462,6 +9462,72 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   if(error){message('Could not sign out. Please try again.');return;}
   accessCheck++;await refreshSession(null);message('You have signed out.');
  });
+
+ const creatorForm=$('pam-guided-application');
+ const creatorSubmit=$('pam-guided-secure-submit');
+ const creatorStatus=$('pam-guided-submit-status');
+ function updateCreatorSubmit(){
+  if(!creatorForm||!creatorSubmit||!creatorStatus)return;
+  const preview=$('pam-guided-preview');
+  const isCreator=$('pam-guided-type')?.value==='creator'&&preview&&preview.style.display!=='none';
+  const verified=!!(currentUser&&currentUser.email_confirmed_at);
+  creatorSubmit.style.display=isCreator&&verified?'inline-block':'none';
+  if(isCreator){creatorStatus.style.display='block';creatorStatus.textContent=verified?'Your preview is ready. Your confirmed PAM account can securely submit this creator application.':'Please sign in and confirm your email address before submitting. Your preview has not been sent or saved.';}
+ }
+ window.addEventListener('pam:creator-application-preview-ready',updateCreatorSubmit);
+ if(creatorForm&&creatorSubmit){
+  creatorForm.querySelector('#pam-guided-ai-use')?.addEventListener('change',()=>{
+   const field=creatorForm.querySelector('#pam-guided-ai-tools');
+   if(field)field.required=creatorForm.querySelector('#pam-guided-ai-use').value==='yes';
+  });
+  creatorSubmit.addEventListener('click',async()=>{
+   if(creatorSubmit.disabled)return;
+   creatorSubmit.disabled=true;creatorStatus.textContent='Checking your verified PAM session…';
+   try{
+    const {data:authData,error:authError}=await supabase.auth.getUser();
+    if(authError||!authData.user)throw new Error('Please sign in to your PAM account first.');
+    const user=authData.user;
+    if(!user.email_confirmed_at)throw new Error('Please confirm your PAM email address before submitting.');
+    const value=id=>creatorForm.querySelector('#'+id)?.value?.trim()||'';
+    const checked=id=>!!creatorForm.querySelector('#'+id)?.checked;
+    if(value('pam-guided-email').toLowerCase()!==(user.email||'').toLowerCase())throw new Error('The contact email must match your confirmed PAM sign-in email.');
+    if(!creatorForm.reportValidity())throw new Error('Please complete all required creator registration fields.');
+    if(!checked('pam-guided-declare-identity')||!checked('pam-guided-declare-original')||!checked('pam-guided-declare-creator-rights')||!checked('pam-guided-declare-creator-terms'))throw new Error('Please accept all required identity, originality, rights and terms declarations.');
+    const aiUse=value('pam-guided-ai-use');
+    if(!['yes','no'].includes(aiUse))throw new Error('Please tell PAM whether you use AI tools.');
+    const aiTools=aiUse==='yes'?value('pam-guided-ai-tools').split(',').map(x=>x.trim()).filter(Boolean):[];
+    if(aiUse==='yes'&&(!aiTools.length||aiTools.length>10))throw new Error('List between 1 and 10 AI tools, separated by commas.');
+    if(aiTools.some(x=>x.length>100))throw new Error('Each AI tool name must be 100 characters or fewer.');
+    const place=value('pam-guided-location').split(',');
+    const creatorType=creatorForm.querySelector('#pam-guided-category').selectedOptions[0]?.textContent||'Creator';
+    const payload={
+     user_id:user.id,
+     application_type:value('pam-guided-category'),
+     display_name:(value('pam-guided-stage')||[value('pam-guided-given'),value('pam-guided-surname')].filter(Boolean).join(' ')).slice(0,120),
+     country:value('pam-guided-country'),
+     region:(place[0]||'').trim().slice(0,100)||null,
+     city:place.slice(1).join(',').trim().slice(0,100)||null,
+     contact_email:user.email,
+     genres:value('pam-guided-genre')?[value('pam-guided-genre').slice(0,120)]:[],
+     biography:value('pam-guided-bio').slice(0,3000)||null,
+     creator_links:{applicant_name:[value('pam-guided-given'),value('pam-guided-surname')].filter(Boolean).join(' ').slice(0,201),creator_type:creatorType,verification_document_type:value('pam-guided-idtype'),phone:value('pam-guided-phone').slice(0,35),portfolio_url:value('pam-guided-portfolio').slice(0,300),submission_source:'pam_guided_creator_registration_v1'},
+     original_work_declaration:true,
+     rights_permission_declaration:true,
+     cultural_permission_confirmed:null,
+     uses_ai_tools:aiUse==='yes',
+     ai_tools:aiTools,
+     ai_compliance_declaration:aiUse==='yes'?true:null,
+     terms_version:'PAM-CREATOR-APPLICATION-2026-12-21'
+    };
+    creatorStatus.textContent='Securely sending your application to PAM…';
+    const {data,error}=await supabase.from('pam_creator_applications').insert(payload).select('id,status,submitted_at').single();
+    if(error)throw error;
+    creatorStatus.textContent='Application received by PAM. Reference: '+data.id+'. Status: '+data.status+'. This is an application for review, not creator approval or publication.';
+    creatorSubmit.style.display='none';creatorSubmit.textContent='Application submitted';creatorSubmit.disabled=true;
+   }catch(error){creatorStatus.textContent=error.message||'PAM could not submit your application. Please try again later.';creatorSubmit.disabled=false;}
+  });
+ }
+
  supabase.auth.onAuthStateChange((_event,session)=>{refreshSession(session);});
  supabase.auth.getSession().then(({data,error})=>{
   if(error){message('PAM account service could not restore your session.');setCreativeLabAccess(false);return;}
