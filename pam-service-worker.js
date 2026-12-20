@@ -6,10 +6,10 @@ const CACHE_NAME = 'pam-public-shell-v1';
 const APP_SHELL = [
   './',
   './index.html',
-  './pam-mobile.css?v=20261221',
-  './pam-mobile-navigation.js?v=20261221',
-  './pam-accessibility.js?v=20261221',
-  './pam-language-system.js?v=20261221',
+  './pam-mobile.css',
+  './pam-mobile-navigation.js',
+  './pam-accessibility.js',
+  './pam-language-system.js',
   './pam-mobile-pwa.js'
 ];
 
