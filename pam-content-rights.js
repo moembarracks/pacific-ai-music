@@ -93,6 +93,65 @@ if (root) {
           restrictionsList.appendChild(card);
         });
       }
+
+      // Reviewer-only appeal queue; the Edge Function independently enforces reviewer role.
+      if (noticeResult.reviewer_access === true) {
+        const queue = await call("list_pending_restriction_appeals");
+        const queueTitle = document.createElement("h3");
+        queueTitle.textContent = "PAM Reviewer Appeal Queue";
+        queueTitle.style.cssText = "margin:20px 0 8px;color:#7de8ff";
+        restrictionsList.appendChild(queueTitle);
+        const appeals = queue.appeals || [];
+        if (!appeals.length) {
+          const empty = document.createElement("p");
+          empty.textContent = "No pending appeals.";
+          restrictionsList.appendChild(empty);
+        }
+        appeals.forEach((appeal) => {
+          const card = document.createElement("article");
+          card.style.cssText = "margin-top:10px;padding:13px;border:1px solid #315b78;border-radius:10px;background:#102943";
+          const summary = document.createElement("p");
+          summary.textContent = "Work: " + (appeal.work?.title || "Creator work") +
+            " · Action: " + (appeal.restriction?.restricted_action || "restricted action") +
+            " · Reason: " + (appeal.restriction?.reason_summary || "Not supplied");
+          const message = document.createElement("p");
+          message.textContent = "Member appeal: " + appeal.appeal_message;
+          const note = document.createElement("textarea");
+          note.rows = 3; note.maxLength = 1000;
+          note.placeholder = "Document your review decision (at least 10 characters).";
+          note.style.cssText = "width:100%;box-sizing:border-box;margin:8px 0;padding:10px";
+          const controls = document.createElement("div");
+          controls.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+          ["release","uphold"].forEach((decision) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = decision === "release" ? "Release restriction" : "Uphold restriction";
+            button.addEventListener("click", async () => {
+              if (note.value.trim().length < 10) {
+                securityMessage.textContent = "A documented decision note of at least 10 characters is required.";
+                return;
+              }
+              if (!window.confirm("Record this reviewer decision?")) return;
+              button.disabled = true;
+              try {
+                await call("resolve_action_restriction", {
+                  restriction_id: appeal.restriction_id,
+                  decision,
+                  decision_note: note.value.trim()
+                });
+                securityMessage.textContent = "Decision recorded. The affected member and original creator have been notified.";
+                await loadSecurityInbox();
+              } catch (error) {
+                securityMessage.textContent = error.message || "Could not record the review decision.";
+                button.disabled = false;
+              }
+            });
+            controls.appendChild(button);
+          });
+          card.append(summary, message, note, controls);
+          restrictionsList.appendChild(card);
+        });
+      }
     } catch (error) {
       securityList.textContent = "Sign in to your PAM account to view security notices.";
       securityMessage.textContent = error.message || "Security inbox is temporarily unavailable.";
