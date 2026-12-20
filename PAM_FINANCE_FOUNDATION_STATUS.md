@@ -116,3 +116,33 @@ The five core ledger tables were originally iterated directly against the hosted
 - Founder-only backend posting service deployed; no finance screen is connected to it yet.
 - No live accounting records have been entered and no official financial report is generated.
 - The base ledger tables still need their canonical migration baseline and drift reconciliation. The current hosted migration history lists 16 migrations, including the three recent finance hardening/posting migrations.
+
+
+## Founder Finance Management Centre — initial live-data workspace — 21 December 2026
+
+### Backend read service
+- Hosted migration `20261220184355_pam_finance_founder_overview_read_service` adds `public.pam_finance_founder_overview(uuid)`.
+- The RPC independently verifies the founder identity and app_metadata role, uses a fixed search_path, and is executable only by service_role; authenticated and anon execute privileges are false.
+- Deployed Edge Function `pam-finance-overview` version 1 with JWT verification enabled. It validates the bearer token against Supabase Auth, confirms the founder email and app_metadata role, and returns a no-store JSON snapshot using the server-only service key.
+- The read model returns accounting periods, chart of accounts, posted journal totals by PGK/USD, up to 25 recent journals, budget proposals, expense requests, savings policy proposals and a payroll record count. It does not expose bank account numbers or payment credentials.
+
+### Website workspace
+- Added a founder-only Finance Management Centre to `index.html` under Administration > Financial oversight.
+- It uses the existing PAM Supabase sign-in session, checks the founder app_metadata role, and calls the protected overview Edge Function.
+- It displays actual backend data only: periods, accounts, journal history, budgets and expense requests. Empty collections are labelled as no records; no sample or forecast numbers are fabricated.
+- Ordinary visitors see only a sign-in gate; financial data is not embedded in page source or sent to non-founder sessions.
+- Added a manual refresh control. This initial version is a read-only overview; it does not create periods/accounts, post transactions, approve budgets, make payments, or export official reports.
+
+### Verification and release status
+- Direct SQL call to the founder overview RPC returned current stored records, including the existing draft Managing Director discretionary budget proposal (PGK 1,000/month) and draft 10% NDB reserve savings policy. Both remain proposals, not approved or active authorisations.
+- RPC grants verified: service_role EXECUTE true; authenticated and anon EXECUTE false.
+- Edge Function `pam-finance-overview` is ACTIVE with `verify_jwt=true`.
+- HTML static validation: one Finance Management Centre section, one associated module script, no duplicate HTML IDs.
+- GitHub Pages workflow for the website commit was still in progress at the time of this status update. The public page and signed-in browser/API flow have not yet been independently tested on a real device.
+- The base five-table finance schema still lacks its canonical baseline migration. This workspace does not remove that release blocker.
+
+### Next build slice
+1. Validate live founder sign-in and the overview endpoint from the hosted website on Android.
+2. Add controlled accounting-period and chart-of-accounts setup workflows, with human confirmation and audit history.
+3. Add a secure journal-entry form connected to the existing posting service.
+4. Build PDF, DOCX and XLSX export generation from authorised records, with human review and report history.
