@@ -8,15 +8,19 @@
   if (window.__PAM_PWA_READY__) return;
   window.__PAM_PWA_READY__ = true;
 
-  const manifest = document.createElement('link');
-  manifest.rel = 'manifest';
-  manifest.href = './manifest.webmanifest';
-  document.head.appendChild(manifest);
+  if (!document.querySelector('link[rel="manifest"]')) {
+    const manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = './manifest.webmanifest';
+    document.head.appendChild(manifest);
+  }
 
-  const theme = document.createElement('meta');
-  theme.name = 'theme-color';
-  theme.content = '#071426';
-  document.head.appendChild(theme);
+  if (!document.querySelector('meta[name="theme-color"]')) {
+    const theme = document.createElement('meta');
+    theme.name = 'theme-color';
+    theme.content = '#071426';
+    document.head.appendChild(theme);
+  }
 
   function makeButton(id, label) {
     const button = document.createElement('button');
@@ -57,7 +61,7 @@
     });
 
     installButton.addEventListener('click', async () => {
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+      if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) {
         status.textContent = 'PAM is already installed on this phone. Open it from your home screen.';
         return;
       }
@@ -69,7 +73,7 @@
       }
       installButton.disabled = true;
       try {
-        installPrompt.prompt();
+        await installPrompt.prompt();
         const choice = await installPrompt.userChoice;
         status.textContent = choice && choice.outcome === 'accepted'
           ? 'Your browser accepted the PAM installation. Look for PAM on your home screen.'
