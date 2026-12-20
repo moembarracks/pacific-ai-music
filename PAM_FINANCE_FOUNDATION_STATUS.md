@@ -121,7 +121,7 @@ The five core ledger tables were originally iterated directly against the hosted
 ## Founder Finance Management Centre — initial live-data workspace — 21 December 2026
 
 ### Backend read service
-- Hosted migration `20261220184355_pam_finance_founder_overview_read_service` adds `public.pam_finance_founder_overview(uuid)`.
+- Hosted migration `20261220184611_pam_finance_founder_overview_read_service` adds `public.pam_finance_founder_overview(uuid)`.
 - The RPC independently verifies the founder identity and app_metadata role, uses a fixed search_path, and is executable only by service_role; authenticated and anon execute privileges are false.
 - Deployed Edge Function `pam-finance-overview` version 1 with JWT verification enabled. It validates the bearer token against Supabase Auth, confirms the founder email and app_metadata role, and returns a no-store JSON snapshot using the server-only service key.
 - The read model returns accounting periods, chart of accounts, posted journal totals by PGK/USD, up to 25 recent journals, budget proposals, expense requests, savings policy proposals and a payroll record count. It does not expose bank account numbers or payment credentials.
