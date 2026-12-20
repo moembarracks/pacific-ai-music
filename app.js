@@ -967,3 +967,107 @@ document.addEventListener("DOMContentLoaded", function () {
   console.info("PAM Pacific Creator Discovery Hub 1.0 ready — local preview release.");
 });
 /* END PAM PACIFIC CREATOR DISCOVERY HUB 1.0 */
+
+
+/* PAM PACIFIC FAN COMMUNITY + CHARTS + CREATIVE LAB — PREVIEW RELEASE */
+document.addEventListener("DOMContentLoaded",()=>{
+  if(document.getElementById("pam-fan-community")) return;
+  const style=document.createElement("style");
+  style.textContent=`
+  .pam-next-wrap{max-width:1120px;margin:auto;padding:34px 18px;color:#eaf5ff;font-family:inherit}
+  .pam-next-section{margin:26px 0;padding:clamp(18px,3vw,30px);border:1px solid #244d6b;border-radius:18px;background:linear-gradient(145deg,#0b2138,#071629)}
+  .pam-next-kicker{color:#55d7ed;font-size:11px;font-weight:900;letter-spacing:1.4px}
+  .pam-next-section h2{color:#fff;font-size:clamp(23px,4vw,32px);margin:8px 0}
+  .pam-next-muted{color:#b9ccdd;line-height:1.65}
+  .pam-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:18px}
+  .pam-next-card{padding:16px;border:1px solid #315b79;border-radius:13px;background:#102b45}
+  .pam-next-card h3{margin:0 0 7px;color:#fff;font-size:16px}
+  .pam-next-card p{margin:0;color:#b9ccdd;font-size:13px;line-height:1.55}
+  .pam-next-section button{padding:10px 14px;border:1px solid #4ba8c8;border-radius:9px;background:#087da8;color:white;font-weight:800;cursor:pointer;min-height:40px}
+  .pam-next-section button.secondary{background:#173650;border-color:#456982}
+  .pam-next-section input,.pam-next-section textarea,.pam-next-section select{width:100%;box-sizing:border-box;min-height:42px;margin:6px 0 12px;padding:10px 12px;border:1px solid #456b87;border-radius:9px;background:#06192b;color:#fff;font:inherit}
+  .pam-next-section textarea{min-height:90px}
+  .pam-next-label{display:block;color:#dcecf8;font-size:13px;font-weight:700}
+  .pam-next-note{padding:12px;border:1px solid #725e2f;border-radius:10px;background:#302813;color:#f5d98c;font-size:12px;line-height:1.55;margin:14px 0}
+  .pam-next-status{min-height:22px;color:#f5d98c;font-size:12px;margin-top:8px}
+  .pam-chart-row{display:grid;grid-template-columns:minmax(100px,1fr) 3fr 42px;gap:10px;align-items:center;margin:12px 0;font-size:13px}
+  .pam-chart-track{height:12px;border-radius:20px;background:#203b53;overflow:hidden}.pam-chart-fill{height:100%;background:linear-gradient(90deg,#08a4c8,#e0b64f);border-radius:20px}
+  `;
+  document.head.appendChild(style);
+  const root=document.createElement("div");root.className="pam-next-wrap";root.id="pam-next-generation";
+  root.innerHTML=`
+  <section class="pam-next-section" id="pam-fan-community">
+    <div class="pam-next-kicker">PAM · CONNECT · DISCOVER · SUPPORT</div>
+    <h2>Pacific Fan Community</h2>
+    <p class="pam-next-muted">A community concept connecting listeners with Pacific artists, new releases and positive creative conversations.</p>
+    <div class="pam-next-note"><strong>PREVIEW:</strong> Follows and post drafts are stored only in this browser. No public posting, messaging, account sync or shared fan activity is active yet. PAM will enable community publishing only through authenticated accounts, moderation and rights checks.</div>
+    <div class="pam-next-grid">
+      <article class="pam-next-card"><h3>🌊 Discover artists</h3><p>Find emerging voices across Papua New Guinea and the Pacific.</p></article>
+      <article class="pam-next-card"><h3>❤️ Follow & support</h3><p>Keep a local list of artists you want to follow when the live service launches.</p></article>
+      <article class="pam-next-card"><h3>📣 Release updates</h3><p>Prepare announcements for owner-approved music releases.</p></article>
+      <article class="pam-next-card"><h3>🛡️ Safe community</h3><p>Future comments and posts require moderation, reporting tools and account safeguards.</p></article>
+    </div>
+    <div style="max-width:720px;margin:22px auto 0">
+      <label class="pam-next-label" for="pam-fan-artist">Artist name to follow</label><input id="pam-fan-artist" maxlength="80" placeholder="Enter an artist or group name">
+      <button id="pam-fan-follow">Add to my followed artists</button>
+      <div id="pam-fan-list" class="pam-next-grid"></div>
+      <label class="pam-next-label" for="pam-fan-post" style="margin-top:20px">Prepare a fan message draft</label><textarea id="pam-fan-post" maxlength="500" placeholder="Write a respectful message of support"></textarea>
+      <button class="secondary" id="pam-fan-savepost">Save message draft</button>
+      <div id="pam-fan-status" class="pam-next-status" role="status" aria-live="polite"></div>
+      <div id="pam-fan-posts"></div>
+    </div>
+  </section>
+  <section class="pam-next-section" id="pam-pacific-charts">
+    <div class="pam-next-kicker">PAM · PACIFIC MUSIC DISCOVERY</div><h2>Pacific Music Charts</h2>
+    <p class="pam-next-muted">A chart experience designed to celebrate original music from PNG and the wider Pacific.</p>
+    <div class="pam-next-note"><strong>DEMO DATA ONLY:</strong> These sample scores demonstrate the chart layout. They are not real streams, votes, sales, rankings or verified artist performance. Official charts must use audited platform activity and anti-manipulation checks.</div>
+    <div id="pam-chart-demo"></div>
+    <div class="pam-next-grid">
+      <article class="pam-next-card"><h3>🏆 Top Pacific Track</h3><p>Future verified ranking based on transparent, validated listening activity.</p></article>
+      <article class="pam-next-card"><h3>🎤 Breakthrough Artist</h3><p>Highlight emerging creators without paid or artificial ranking boosts.</p></article>
+      <article class="pam-next-card"><h3>🌺 Genre & country charts</h3><p>Explore music across styles, islands, provinces and countries.</p></article>
+    </div>
+  </section>
+  <section class="pam-next-section" id="pam-creative-lab">
+    <div class="pam-next-kicker">PAM · CREATE SOMETHING ORIGINAL</div><h2>PAM Creative Lab</h2>
+    <p class="pam-next-muted">Plan original music, artwork, thumbnails, videos and creator campaigns in one organised creative workspace.</p>
+    <div class="pam-next-note"><strong>PLANNING PREVIEW:</strong> This tool prepares a creative brief you can copy or save. It does not generate music, images or videos in this release. Connected generation tools will require their own integration, account permissions, rights checks and clear AI disclosure.</div>
+    <div class="pam-next-grid">
+      <article class="pam-next-card"><h3>🎼 Music concept</h3><p>Build a brief for an original song, genre, mood and arrangement.</p></article>
+      <article class="pam-next-card"><h3>🖼️ Thumbnail & artwork</h3><p>Plan promotional artwork using owned or properly licensed images.</p></article>
+      <article class="pam-next-card"><h3>🎬 Video & avatar</h3><p>Prepare a concept for music videos, lyric visuals and creator avatars.</p></article>
+      <article class="pam-next-card"><h3>🎤 Karaoke production</h3><p>Plan lyrics, vocal presentation and either original or AI-created backgrounds.</p></article>
+    </div>
+    <div style="max-width:760px;margin:22px auto 0">
+      <label class="pam-next-label" for="pam-lab-type">What are you creating?</label><select id="pam-lab-type"><option>Original song</option><option>Music thumbnail / poster</option><option>Music video / lyric video</option><option>AI avatar / illustration</option><option>Karaoke performance</option><option>Artist promotion campaign</option></select>
+      <label class="pam-next-label" for="pam-lab-title">Project or song title</label><input id="pam-lab-title" maxlength="100" placeholder="Enter a working title">
+      <label class="pam-next-label" for="pam-lab-style">Genre, mood and visual direction</label><textarea id="pam-lab-style" maxlength="700" placeholder="Describe the sound, mood, colours, setting or story"></textarea>
+      <label class="pam-next-label" for="pam-lab-rights">Rights and AI disclosure</label><select id="pam-lab-rights"><option value="Original work; I control or have permission for all included material.">Original work / permissions confirmed</option><option value="AI-assisted original work; tools will be disclosed and all inputs checked for rights.">AI-assisted original work — disclose tools</option><option value="Rights are not yet confirmed; do not publish or distribute until verified.">Rights not yet confirmed — do not publish</option></select>
+      <button id="pam-lab-build">Prepare my creative brief</button> <button class="secondary" id="pam-lab-copy">Copy brief</button>
+      <textarea id="pam-lab-output" readonly placeholder="Your creative brief will appear here." style="margin-top:14px"></textarea>
+      <div id="pam-lab-status" class="pam-next-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>`;
+  const anchor=document.getElementById("pam-pacific-discovery-hub")||document.getElementById("pam-creator-launchpad");
+  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement("afterend",root);else document.body.appendChild(root);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??d}catch(e){return d}};
+  const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+  let follows=read("pamFanFollowsPreviewV1",[]),posts=read("pamFanPostDraftsPreviewV1",[]);
+  const list=root.querySelector("#pam-fan-list"),postArea=root.querySelector("#pam-fan-posts"),fanStatus=root.querySelector("#pam-fan-status");
+  function renderFans(){
+    list.innerHTML=follows.length?follows.map((n,i)=>'<article class="pam-next-card"><h3>'+esc(n)+'</h3><button class="secondary" data-unfollow="'+i+'">Remove</button></article>').join(""):'<div class="pam-next-card"><p>No followed artists saved on this device yet.</p></div>';
+    list.querySelectorAll("[data-unfollow]").forEach(b=>b.addEventListener("click",()=>{follows.splice(Number(b.dataset.unfollow),1);write("pamFanFollowsPreviewV1",follows);renderFans()}));
+    postArea.innerHTML=posts.map(p=>'<article class="pam-next-card" style="margin-top:10px"><p>'+esc(p)+'</p></article>').join("");
+  }
+  root.querySelector("#pam-fan-follow").addEventListener("click",()=>{const n=root.querySelector("#pam-fan-artist").value.trim();if(!n){fanStatus.textContent="Enter an artist name first.";return}if(!follows.some(x=>x.toLowerCase()===n.toLowerCase()))follows.push(n);if(write("pamFanFollowsPreviewV1",follows)){root.querySelector("#pam-fan-artist").value="";fanStatus.textContent="Saved locally on this device; this does not notify or follow a public PAM account.";renderFans()}else fanStatus.textContent="Could not save. Check device storage."});
+  root.querySelector("#pam-fan-savepost").addEventListener("click",()=>{const p=root.querySelector("#pam-fan-post").value.trim();if(!p){fanStatus.textContent="Write a message first.";return}posts.unshift(p);posts=posts.slice(0,20);if(write("pamFanPostDraftsPreviewV1",posts)){root.querySelector("#pam-fan-post").value="";fanStatus.textContent="Message draft saved privately on this device. It has not been published.";renderFans()}else fanStatus.textContent="Could not save. Check device storage."});
+  renderFans();
+  const samples=[["Island Waves — Demo Track",92],["Pacific Praise — Demo Track",78],["Home of the Islands — Demo Track",64],["New Dawn — Demo Track",51],["Our Stories — Demo Track",39]];
+  root.querySelector("#pam-chart-demo").innerHTML=samples.map((x,i)=>'<div class="pam-chart-row"><strong>#'+(i+1)+' '+esc(x[0])+'</strong><div class="pam-chart-track"><div class="pam-chart-fill" style="width:'+x[1]+'%"></div></div><span>'+x[1]+'</span></div>').join("");
+  let brief="";
+  root.querySelector("#pam-lab-build").addEventListener("click",()=>{const type=root.querySelector("#pam-lab-type").value,title=root.querySelector("#pam-lab-title").value.trim(),styleText=root.querySelector("#pam-lab-style").value.trim(),rights=root.querySelector("#pam-lab-rights").value;if(!title||!styleText){root.querySelector("#pam-lab-status").textContent="Please add a project title and creative direction.";return}brief="PACIFIC AI MUSIC — CREATIVE BRIEF\nProject: "+title+"\nFormat: "+type+"\nCreative direction: "+styleText+"\nRights & disclosure: "+rights+"\nPublishing rule: Do not release, share or distribute until the creator/rights-owner has approved the final work and all permissions are verified.";root.querySelector("#pam-lab-output").value=brief;root.querySelector("#pam-lab-status").textContent="Creative brief prepared. Review rights and owner approval before any release."});
+  root.querySelector("#pam-lab-copy").addEventListener("click",async()=>{const out=root.querySelector("#pam-lab-output");if(!out.value){root.querySelector("#pam-lab-status").textContent="Prepare a brief first.";return}try{await navigator.clipboard.writeText(out.value);root.querySelector("#pam-lab-status").textContent="Brief copied."}catch(e){out.select();root.querySelector("#pam-lab-status").textContent="Select and copy the brief manually."}});
+  console.info("PAM Fan Community, Pacific Music Charts and Creative Lab preview modules loaded.");
+});
+/* END PAM PACIFIC FAN COMMUNITY + CHARTS + CREATIVE LAB */
