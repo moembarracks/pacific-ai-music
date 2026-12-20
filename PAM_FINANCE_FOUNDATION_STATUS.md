@@ -1,8 +1,8 @@
 # PAM Finance Foundation — Engineering Status
 
-**Date:** 20 December 2026  
+**Date:** 21 December 2026  
 **Supabase project:** Pacific AI Music (sycgvjajtpbolhtvuinl)  
-**Status:** Database foundation created and transaction-tested; not yet an operational accounting system.
+**Status:** Core ledger schema and two hardening migrations are deployed and transaction-tested; the base schema still needs a canonical tracked migration, and this is not yet an operational accounting system.
 
 ## What was created
 
@@ -25,6 +25,8 @@ Five tables in the non-public `private` schema:
 - A posting actor is required.
 - Posted journal headers and lines cannot be changed. Corrections must be recorded as a separate reversal journal, not by silently editing history.
 - Journal event history is append-only.
+- Service-role table privileges no longer permit deletion of journal headers/lines or updates/deletions of journal event history; a database trigger also blocks journal-header deletion.
+- A reversal can be posted only when it references an existing posted journal in the same currency and exactly reverses the original amounts by account.
 - RLS is enabled on all five tables.
 - `anon` and `authenticated` have no table privileges. Access is reserved to the trusted server-side `service_role`; never expose its key in a browser.
 - Indexes cover journal dates, periods, journal lines, and finance event/actor foreign keys.
@@ -36,8 +38,12 @@ A database transaction test created temporary test accounts, an open period and 
 - Balanced two-line journal: posting succeeded.
 - Attempt to change a posted journal line: rejected.
 - Unbalanced journal: posting rejected.
+- Exact reversal of a posted journal: posting succeeded.
+- Reversal with mismatched amounts: posting rejected.
+- Attempt to delete a journal header: blocked by the database trigger.
 - Test fixtures: rolled back; no test accounting records were retained.
-- Privilege/RLS check: all five tables have RLS enabled; `anon` and `authenticated` cannot SELECT or INSERT; trusted `service_role` can SELECT.
+- Privilege/RLS check: all five core ledger tables have RLS enabled; `anon` and `authenticated` cannot SELECT; `service_role` cannot delete journal headers/lines or update/delete journal event history.
+- Final transaction test confirmed zero persisted journals, lines or journal events; all test fixtures were rolled back.
 - Security/performance advisors were re-run. The new finance foreign-key index findings were addressed. Remaining advisor notices include existing items and intentional RLS-without-client-policy findings on private tables.
 
 ## Deliberately not enabled
@@ -51,7 +57,7 @@ A database transaction test created temporary test accounts, an open period and 
 
 ## Important engineering follow-up
 
-The schema was iterated directly against the hosted database through the database SQL interface. The current database migration history does not yet contain a formal migration for these five tables. Before production rollout, the canonical migration must be generated and checked into the repository using the supported Supabase CLI migration workflow, then verified against the hosted schema. This is a required release-control task, not a claim that migration tracking is complete.
+The five core ledger tables were originally iterated directly against the hosted database, so their base CREATE TABLE definitions are still absent from the formal migration history. Two subsequent hardening changes are now tracked in hosted migration history: 20261220184138_pam_finance_ledger_immutability_hardening and 20261220184211_pam_finance_reversal_integrity_controls. The project has 15 listed migrations in total. The local Supabase CLI is not installed in the current engineering environment, so the canonical baseline migration still needs to be generated through the supported CLI workflow and reconciled before production rollout. The two hardening migrations do not retroactively make the original table creation migration-tracked.
 
 ## Next phase
 
@@ -60,3 +66,31 @@ The schema was iterated directly against the hosted database through the databas
 3. Map verified payment-provider events to ledger postings only after PAM's company, bank account, provider and compliance onboarding are ready.
 4. Build statements and PDF/DOCX/XLSX reports from the verified ledger, not from illustrative dashboard numbers.
 5. Add customer-service cases and consent-aware messaging only after finance access boundaries and staff roles are in place.
+
+## Re-check and additional ledger hardening — 21 December 2026
+
+### Examination findings
+- The original five ledger tables were present in the hosted database with RLS enabled and no direct anon or authenticated table privileges.
+- The private schema has no client policies for these tables by design; it is not exposed as a public client data surface.
+- Before this hardening, the trusted server-side service_role still held DELETE on journal headers/lines and UPDATE/DELETE on journal events. The journal header had no delete trigger. These were unnecessary deletion/edit paths for permanent accounting history.
+- The original posting guard balanced debit/credit totals, enforced open accounting periods, required an actor, and blocked posting with inactive accounts. It did not yet prove that a reversal exactly matched the original journal.
+
+### Changes executed and recorded
+- Migration 20261220184138_pam_finance_ledger_immutability_hardening: revoked service-role deletion of journal headers and lines; revoked service-role update/delete of journal event history; added a database trigger that rejects journal-header deletion.
+- Migration 20261220184211_pam_finance_reversal_integrity_controls: strengthened posting validation so a reversal must reference an existing posted journal, use the same currency, and reverse the exact debit/credit totals by account.
+- These are hosted migrations 14 and 15 in the current migration list. The original five-table foundation still needs its canonical baseline migration.
+
+### Verification after hardening
+- A correct reversal transaction posted successfully.
+- A balanced but amount-mismatched reversal was rejected.
+- A journal-header delete attempt was rejected.
+- Privilege checks returned false for service-role journal DELETE, line DELETE, event UPDATE and event DELETE.
+- Privilege checks returned false for authenticated and anonymous SELECT on the journal table.
+- Test transactions rolled back; persisted journal, line and event counts are all zero.
+- Supabase project checks still report leaked-password protection disabled. Other informational findings include private RLS-enabled/no-policy tables (intentional server-only boundaries) and existing performance warnings on public tables.
+
+### Current limitations
+- No authenticated finance-role workflow or controlled posting Edge Function exists yet.
+- No chart-of-accounts entries are seeded; accountant review is still required.
+- No customer-facing statements, PDF/DOCX/XLSX report engine, payment integrations or official financial statements are active.
+- The base ledger schema still needs a canonical CLI-generated migration and drift reconciliation. The Supabase CLI was not available in the current environment, so this step has not been claimed complete.
