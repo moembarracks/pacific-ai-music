@@ -39,3 +39,38 @@ body{overflow-x:hidden}
  .pam-home-hero .pam-hero-actions .button,.pam-service-directory .psd-card{transition:none}
  .pam-home-hero .pam-hero-actions .button:hover,.pam-service-directory .psd-card:hover{transform:none}
 }
+
+/* Small original Pacific / PNG cultural accents for interior sections.
+   The four-part SVG sprite rotates through clay cooking, banana leaf,
+   Markham Valley river and bilum-inspired craft illustrations. */
+section[id]:not(.pam-banner):not(.pam-home-hero){
+ position:relative;
+}
+section[id]:not(.pam-banner):not(.pam-home-hero)::after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ top:12px;
+ right:14px;
+ width:42px;
+ height:42px;
+ pointer-events:none;
+ opacity:.78;
+ background-image:url("./pam-cultural-mini-icons.svg");
+ background-repeat:no-repeat;
+ background-size:42px 168px;
+ background-position:0 0;
+ filter:drop-shadow(0 2px 8px rgba(0,0,0,.22));
+}
+section[id]:nth-of-type(4n+1):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -42px}
+section[id]:nth-of-type(4n+2):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -84px}
+section[id]:nth-of-type(4n+3):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -126px}
+@media(max-width:560px){
+ section[id]:not(.pam-banner):not(.pam-home-hero)::after{
+  top:9px;right:10px;width:32px;height:32px;
+  background-size:32px 128px;
+ }
+ section[id]:nth-of-type(4n+1):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -32px}
+ section[id]:nth-of-type(4n+2):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -64px}
+ section[id]:nth-of-type(4n+3):not(.pam-banner):not(.pam-home-hero)::after{background-position:0 -96px}
+}
