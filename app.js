@@ -1130,3 +1130,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   render();
 });
 /* END PAM CREATIVE LAB PROJECT TOOLS */
+
+
+/* PAM CHARTS — OPEN ONLY WHEN A VISITOR SELECTS THE CHARTS LINK */
+document.addEventListener("click", function (event) {
+  const link = event.target && event.target.closest ? event.target.closest('a[href="#pam28"]') : null;
+  if (!link) return;
+  const chart = document.getElementById("pam28");
+  if (chart) chart.hidden = false;
+});
