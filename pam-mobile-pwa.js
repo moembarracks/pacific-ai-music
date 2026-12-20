@@ -18,7 +18,7 @@
   document.head.appendChild(theme);
 
   function mountInstallHelp() {
-    const header = document.querySelector('.pam-site-header');
+    const header = document.querySelector('.pam-site-header, .header') || document.querySelector('body');
     if (!header || document.getElementById('pam-install-app')) return;
     const wrap = document.createElement('div');
     wrap.id = 'pam-install-app';
