@@ -16,7 +16,7 @@ Assessment date: 20 December 2026
 
 ### Findings
 
-- Supabase Security Issues reported **Leaked Password Protection Disabled** (warning). This should be enabled in Supabase Authentication password/security settings.
+- Supabase Security Issues reported **Leaked Password Protection Disabled** (warning). Supabase documents this feature as available on Pro plan and above. Check the project's current plan before trying to enable it; on Free, use the available password-strength controls and record this as a plan-gated limitation.
 - Row Level Security (RLS) is enabled on the inspected public PAM tables.
 - Seven public tables were reported with RLS enabled but no policies: content access logs, content assets, content entitlements, content rights events, content works, founder audit log, and release approvals. The initial grants inspection showed no direct `anon` or `authenticated` table grants for these server-controlled tables. This appears intentional and is safer than adding broad client policies. Keep them server-only unless a documented access requirement is approved.
 - Six private-schema tables were also reported as RLS-enabled with no policies. Keep the private schema unexposed and do not add client grants or permissive policies merely to silence the advisory.
@@ -78,7 +78,7 @@ This was a read-only database/policy/grant inspection plus Supabase Security Iss
 ## 8. Controlled activation order
 
 ### Phase A — Immediate dashboard settings
-- [ ] Enable leaked-password protection.
+- [ ] Check the Supabase plan. If Pro or above, enable leaked-password protection under Authentication → Sign In / Providers → Email. If on Free, set a strong minimum password length (at least 8; PAM target 12+) and require mixed character types, then record the plan-gated warning.
 - [ ] Confirm email confirmation and production redirect URLs.
 - [ ] Enable MFA on founder/privileged accounts.
 - [ ] Review Auth rate limits, abuse protection and session settings.
@@ -111,3 +111,5 @@ This was a read-only database/policy/grant inspection plus Supabase Security Iss
 The existing Supabase database already contains foundational PAM profile, subscription, creator application, marketplace, payout, content-rights, access-log, and audit structures. This assessment does not certify them as production-ready. No database policies, authentication settings, storage policies, payment settings, or live website code were changed during this assessment.
 
 **Founder approval is required before any production-impacting policy, schema, authentication, storage, payment, or deployment change.**
+
+Supabase references: [Password security](https://supabase.com/docs/guides/auth/password-security) · [Production security checklist](https://supabase.com/docs/guides/security/production-checklist).
