@@ -815,6 +815,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("pam-creator-launchpad")) return;
   const style=document.createElement("style");
   style.textContent=`
+    #pam-creator-launchpad[hidden]{display:none!important}
     #pam-creator-launchpad{padding:52px 7%;background:linear-gradient(135deg,#091a2d,#102c45 55%,#081629);color:#f5f9ff;border-top:1px solid #28516e}
     #pam-creator-launchpad *{box-sizing:border-box}
     #pam-creator-launchpad .pcl-wrap{max-width:1180px;margin:auto}
@@ -846,6 +847,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.head.appendChild(style);
   const section=document.createElement("section");
   section.id="pam-creator-launchpad";
+  section.hidden=true;
   section.innerHTML=`
     <div class="pcl-wrap">
       <div class="pcl-kicker">PACIFIC AI MUSIC · CREATOR WORKSPACE</div>
