@@ -94,6 +94,90 @@ if (root) {
         });
       }
 
+      // Reviewer-only restriction creation form; the Edge Function independently enforces reviewer role.
+      if (noticeResult.reviewer_access === true) {
+        const panel = document.createElement("section");
+        panel.style.cssText = "margin-top:20px;padding:15px;border:1px solid #8a6f37;border-radius:12px;background:#211f19";
+        const heading = document.createElement("h3");
+        heading.textContent = "Create a temporary access restriction";
+        heading.style.cssText = "margin:0 0 8px;color:#f5c542";
+        const explanation = document.createElement("p");
+        explanation.textContent = "For a documented, credible concern only. This pauses one member's download or sharing access to one work for 1–72 hours while PAM reviews the evidence. It is not a permanent ban.";
+        explanation.style.cssText = "color:#e7d7ad;line-height:1.5";
+        const form = document.createElement("form");
+        form.style.cssText = "display:grid;gap:9px";
+        const makeField = (labelText, input) => {
+          const label = document.createElement("label");
+          label.textContent = labelText;
+          label.style.cssText = "display:grid;gap:5px;color:#eef8ff;font-size:13px";
+          input.style.cssText = "width:100%;box-sizing:border-box;padding:10px;border-radius:7px;border:1px solid #54738a;background:#07192b;color:#fff;font:inherit";
+          label.appendChild(input);
+          return label;
+        };
+        const target = document.createElement("input");
+        target.type = "text"; target.required = true; target.placeholder = "Affected member's Supabase user UUID";
+        const work = document.createElement("input");
+        work.type = "text"; work.required = true; work.placeholder = "Creator work UUID";
+        const action = document.createElement("select");
+        [["download","Download"],["share","External sharing"]].forEach(([value,label]) => {
+          const option = document.createElement("option"); option.value = value; option.textContent = label; action.appendChild(option);
+        });
+        const reason = document.createElement("select");
+        [["suspicious_activity","Suspicious activity"],["credible_rights_concern","Credible rights concern"],["manual_security_review","Manual security review"]].forEach(([value,label]) => {
+          const option = document.createElement("option"); option.value = value; option.textContent = label; reason.appendChild(option);
+        });
+        const summary = document.createElement("textarea");
+        summary.required = true; summary.minLength = 10; summary.maxLength = 1000; summary.rows = 3;
+        summary.placeholder = "Describe the specific concern and why a temporary pause is necessary (10–1,000 characters).";
+        summary.style.cssText = "width:100%;box-sizing:border-box;padding:10px;border-radius:7px;border:1px solid #54738a;background:#07192b;color:#fff;font:inherit";
+        const evidence = document.createElement("input");
+        evidence.type = "text"; evidence.maxLength = 500; evidence.placeholder = "Evidence/ticket reference (optional; do not paste private documents)";
+        const duration = document.createElement("select");
+        [1,6,12,24,48,72].forEach((hours) => {
+          const option = document.createElement("option"); option.value = String(hours); option.textContent = hours + " hour" + (hours === 1 ? "" : "s"); if (hours === 24) option.selected = true; duration.appendChild(option);
+        });
+        const submit = document.createElement("button");
+        submit.type = "submit"; submit.textContent = "Create temporary restriction";
+        const result = document.createElement("p");
+        result.setAttribute("role","status"); result.style.cssText = "color:#8deaff;margin:4px 0";
+        form.append(
+          makeField("Affected member user UUID", target),
+          makeField("Creator work UUID", work),
+          makeField("Action to pause", action),
+          makeField("Reason category", reason),
+          makeField("Documented reason", summary),
+          makeField("Evidence reference (optional)", evidence),
+          makeField("Review window", duration),
+          submit,
+          result
+        );
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!target.value.trim() || !work.value.trim() || summary.value.trim().length < 10) return;
+          if (!window.confirm("Create this temporary restriction? PAM and the original creator will be notified, and the affected member can appeal.")) return;
+          submit.disabled = true; result.textContent = "Recording the restriction and sending PAM in-app notices…";
+          try {
+            await call("create_action_restriction", {
+              target_user_id: target.value.trim(),
+              work_id: work.value.trim(),
+              restricted_action: action.value,
+              reason_code: reason.value,
+              reason_summary: summary.value.trim(),
+              evidence_reference: evidence.value.trim(),
+              expires_in_hours: Number(duration.value)
+            });
+            result.textContent = "Restriction recorded. PAM, the original creator and affected member have been notified in their PAM inboxes.";
+            form.reset(); duration.value = "24";
+            await loadSecurityInbox();
+          } catch (error) {
+            result.textContent = error.message || "The restriction could not be created.";
+            submit.disabled = false;
+          }
+        });
+        panel.append(heading, explanation, form);
+        restrictionsList.appendChild(panel);
+      }
+
       // Reviewer-only appeal queue; the Edge Function independently enforces reviewer role.
       if (noticeResult.reviewer_access === true) {
         const queue = await call("list_pending_restriction_appeals");
