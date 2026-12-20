@@ -283,3 +283,29 @@ This confirms the GitHub source update and static checks only. GitHub Pages depl
 - Direct test route: `https://moembarracks.github.io/pacific-ai-music/#pam-owner-rights-centre`.
 
 - GitHub Actions **PAM Security Checks** workflow run #74 for the rights-centre homepage commit completed successfully. This is an automated repository check, not a substitute for authenticated browser, upload, payment or release testing.
+
+
+## Finance ledger hardening and verification — 21 December 2026
+
+A fresh hosted-database examination found that the five core ledger tables had RLS enabled and no direct browser-role table access, but the trusted server role still had unnecessary DELETE access to journal headers/lines and UPDATE/DELETE access to journal event history. The journal header also lacked an explicit deletion guard, and reversal posting did not yet verify that the amounts exactly matched the original journal.
+
+### Changes deployed
+- Hosted migration 20261220184138_pam_finance_ledger_immutability_hardening revokes those unnecessary service-role privileges and adds a permanent journal-header deletion guard.
+- Hosted migration 20261220184211_pam_finance_reversal_integrity_controls requires a reversal to reference an existing posted journal, use the same currency, and exactly reverse amounts by account.
+- The hosted migration history now lists 15 migrations.
+
+### Verification
+- A valid exact reversal posted successfully inside a rollback-only test transaction.
+- An amount-mismatched reversal was rejected.
+- A journal deletion attempt was rejected.
+- Service-role privilege checks confirm no DELETE on journals/lines and no UPDATE/DELETE on journal event history.
+- Anonymous and authenticated roles cannot SELECT the private journal table.
+- Test journal, line and event counts remain zero after rollback.
+
+### Remaining release blockers
+- The original five-table ledger foundation was created directly in the hosted database and is not yet represented by a canonical baseline migration. Two later hardening migrations are tracked, but they do not replace the missing base migration. The Supabase CLI is not installed in the current engineering environment; migration reconciliation remains outstanding.
+- No finance-role authorisation service, production posting Edge Function, report export engine, support-ticket backend or production messaging provider is deployed.
+- Supabase still flags leaked-password protection as disabled. It must be enabled in Auth settings before public launch.
+- Informational RLS-enabled/no-policy notices on private server-only tables are intentional and should not be fixed by granting broad browser access. Existing performance warnings on several public tables remain separate work.
+
+Detailed technical evidence: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md).
