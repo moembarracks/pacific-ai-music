@@ -94,3 +94,25 @@ The five core ledger tables were originally iterated directly against the hosted
 - No chart-of-accounts entries are seeded; accountant review is still required.
 - No customer-facing statements, PDF/DOCX/XLSX report engine, payment integrations or official financial statements are active.
 - The base ledger schema still needs a canonical CLI-generated migration and drift reconciliation. The Supabase CLI was not available in the current environment, so this step has not been claimed complete.
+
+
+## Founder-only journal posting service — 21 December 2026
+
+### Deployed backend
+- Added hosted migration 20261220184327_pam_finance_founder_journal_posting_service.
+- Added public RPC function pam_finance_post_journal. It is SECURITY DEFINER with a fixed search_path, but EXECUTE is revoked from PUBLIC, anon and authenticated and granted only to service_role. It independently verifies the supplied actor against auth.users: the account email must be the configured founder email and raw app metadata must contain pam_role=founder.
+- Deployed Edge Function pam-finance-journal version 1 with verify_jwt=true. It validates the caller's access token, requires the existing founder identity and role, validates journal fields and amounts, and calls the restricted database RPC using the server-side service key. The service key is not sent to the browser.
+- The posting RPC creates the journal header, inserts all lines, posts the journal, triggers the journal event record and writes a founder audit event in one database transaction. A failure rolls the entire operation back.
+- The service accepts PGK/USD and integer minor-unit values only. It does not calculate the 85/15 split, apply the unresolved 2% charge, contact a payment provider, transfer funds or create payouts.
+
+### Verification
+- Database transaction test successfully posted a balanced journal through the RPC and successfully posted an exact reversal.
+- An invalid reversal was rejected.
+- The test transaction was rolled back; journal, line and finance audit test records did not persist.
+- Function privilege checks confirm service_role can execute the RPC, while authenticated and anon cannot.
+- Edge Function deployment is ACTIVE with JWT verification enabled. A live signed-in browser/API invocation and frontend integration have not yet been performed; do not treat the endpoint as a finished finance user interface.
+
+### Current release boundary
+- Founder-only backend posting service deployed; no finance screen is connected to it yet.
+- No live accounting records have been entered and no official financial report is generated.
+- The base ledger tables still need their canonical migration baseline and drift reconciliation. The current hosted migration history lists 16 migrations, including the three recent finance hardening/posting migrations.
