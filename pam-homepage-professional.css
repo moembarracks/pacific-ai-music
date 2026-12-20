@@ -1,0 +1,41 @@
+/* PAM HOMEPAGE PROFESSIONAL POLISH — PHASE 2
+   Focused visual and loading improvements; existing platform sections remain intact. */
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{overflow-x:hidden}
+.pam-banner{background:linear-gradient(120deg,#061326,#0b2945);border-bottom:1px solid rgba(72,202,255,.22)}
+.pam-banner img{width:100%;height:auto;max-height:clamp(190px,34vw,410px);object-fit:contain;object-position:center}
+.pam-home-hero{position:relative;isolation:isolate;min-height:390px;overflow:hidden}
+.pam-home-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(5,18,34,.18),transparent 58%),radial-gradient(circle at 88% 80%,rgba(229,184,76,.09),transparent 30%)}
+.pam-home-hero .pam-hero-copy{min-width:0}
+.pam-home-hero h1{max-width:760px;text-wrap:balance}
+.pam-home-hero .pam-hero-intro{max-width:58ch}
+.pam-home-hero .pam-hero-actions .button{min-width:154px;transition:transform .18s ease,filter .18s ease}
+.pam-home-hero .pam-hero-actions .button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.pam-hero-panel{min-width:0;min-height:320px;border-color:rgba(72,202,255,.48);box-shadow:0 20px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04)}
+.pam-service-directory .psd-card{height:100%;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.pam-service-directory .psd-card:hover{transform:translateY(-3px);border-color:rgba(72,202,255,.55);background:rgba(8,31,53,.94)}
+.pam-service-directory .psd-links{margin-top:auto;padding-top:4px}
+.pam-service-directory .psd-links a:focus-visible,.pam-hero-actions .button:focus-visible{outline:3px solid #f0c76c;outline-offset:3px}
+@media(max-width:760px){
+ .pam-banner img{max-height:230px}
+ .pam-home-hero{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding:42px 20px;text-align:left}
+ .pam-home-hero h1{font-size:clamp(36px,10vw,52px);letter-spacing:-1.2px}
+ .pam-home-hero .pam-hero-intro{font-size:16px}
+ .pam-hero-panel{min-height:245px;padding:20px;border-radius:18px}
+ .pam-hero-wave{height:90px}
+ .pam-service-directory{padding-top:34px;padding-bottom:34px}
+ .pam-service-directory .psd-card{min-height:0}
+}
+@media(max-width:430px){
+ .pam-home-hero{padding:34px 17px}
+ .pam-home-hero .pam-hero-actions{display:grid;grid-template-columns:1fr}
+ .pam-home-hero .pam-hero-actions .button{width:100%;min-height:48px}
+ .pam-hero-panel{min-height:220px}
+ .pam-hero-wave{gap:5px}
+ .pam-hero-wave i{width:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .pam-home-hero .pam-hero-actions .button,.pam-service-directory .psd-card{transition:none}
+ .pam-home-hero .pam-hero-actions .button:hover,.pam-service-directory .psd-card:hover{transform:none}
+}
