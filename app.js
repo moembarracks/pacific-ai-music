@@ -909,6 +909,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("pam-pacific-discovery-hub")) return;
   const style=document.createElement("style");
   style.textContent=`
+    #pam-pacific-discovery-hub[hidden]{display:none!important}
     #pam-pacific-discovery-hub{padding:54px 6%;background:radial-gradient(ellipse at 12% 0%,#124365 0,transparent 38%),linear-gradient(145deg,#071426,#0b2038 58%,#10152e);color:#f5f9ff;border-top:1px solid #286080}
     #pam-pacific-discovery-hub *{box-sizing:border-box}
     #pam-pacific-discovery-hub .ppdh-wrap{max-width:1180px;margin:auto}
