@@ -680,6 +680,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const style = document.createElement("style");
   style.id = "pam-community-suite-styles";
   style.textContent = `
+    #pam-community-suite[hidden]{display:none!important}
     #pam-community-suite{padding:58px 7%;background:radial-gradient(ellipse at 12% 0%,#123b5d,transparent 38%),linear-gradient(145deg,#061326,#0b2038 58%,#071426);color:#f4f8ff;border-top:1px solid #24516d}
     #pam-community-suite *{box-sizing:border-box}
     #pam-community-suite .pfs-wrap{max-width:1180px;margin:auto}
