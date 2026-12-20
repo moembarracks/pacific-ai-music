@@ -34,6 +34,8 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
 <div class="metric"><small>Subscriptions</small><strong id="subscriptions">—</strong><span class="muted">All recorded statuses</span></div>
 <div class="metric"><small>Marketplace sales</small><strong id="sales">—</strong><span class="muted">All recorded statuses</span></div>
 <div class="metric"><small>Creator payout requests</small><strong id="payouts">—</strong><span class="muted">All recorded statuses</span></div>
+<div class="metric"><small>Creator applications</small><strong id="applications">—</strong><span class="muted">All submitted applications</span></div>
+<div class="metric"><small>Applications awaiting review</small><strong id="applications-review">—</strong><span class="muted">Submitted, under review or more information requested</span></div>
 </section>
 <section class="panel" aria-labelledby="activity-title"><h2 id="activity-title">Founder Activity &amp; Security Log</h2><p class="muted">Recent successful founder dashboard access events. Sensitive account, music and payment details are not displayed.</p><ol id="activity-list" class="muted"><li>Loading activity…</li></ol></section>
 <div class="panel"><h2>Founder oversight</h2><p class="notice">This dashboard does not yet approve music, change accounts, authorize payouts or expose private artist/payment details. Those controls will be added only after separate permission checks and audit logging are implemented.</p><p class="muted" id="updated">Data timestamp: waiting for secure response.</p><p class="status">Access is checked by the PAM server on every dashboard request. The browser does not receive the service-role key.</p></div>
@@ -58,6 +60,8 @@ async function load(){
  $('subscriptions').textContent=result.counts.subscriptions;
  $('sales').textContent=result.counts.marketplaceSales;
  $('payouts').textContent=result.counts.payoutRequests;
+ $('applications').textContent=result.counts.creatorApplications;
+ $('applications-review').textContent=result.counts.applicationsAwaitingReview;
  $('loading').textContent='Secure founder access verified.';
  $('updated').textContent='Last refreshed: '+new Date(result.generatedAt).toLocaleString();
  const list=$('activity-list');
