@@ -2,7 +2,7 @@
    Never cache account pages, API calls, payment data, uploads or private creator data.
 */
 'use strict';
-const CACHE_NAME = 'pam-public-shell-v2';
+const CACHE_NAME = 'pam-public-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,9 @@ const APP_SHELL = [
   './pam-mobile-navigation.js',
   './pam-accessibility.js',
   './pam-language-system.js',
-  './pam-mobile-pwa.js'
+  './pam-mobile-pwa.js',
+  './manifest.webmanifest',
+  './pam-app-icon.svg'
 ];
 
 self.addEventListener('install', event => {
