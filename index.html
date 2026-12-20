@@ -2688,6 +2688,39 @@ main form [aria-invalid="true"]{border-color:#ff8794!important;box-shadow:0 0 0 
     <div class="adm-row"><span>Reporting currencies</span><strong>PGK / USD</strong></div>
     <p>Separate creator funds from company operating funds. Statements must show gross revenue, permitted fees, deductions, net allocation, payment references and payout status. Any copyright-protection charge must be disclosed and accounted for separately under approved terms.</p>
   </div>
+
+  <!-- PAM FINANCE MANAGEMENT CENTRE — FOUNDER-ONLY LIVE OVERVIEW -->
+  <section id="pam-finance-management-centre" aria-labelledby="pam-finance-centre-title" style="margin:24px 0;padding:clamp(16px,3vw,28px);border:1px solid #2b617e;border-radius:18px;background:linear-gradient(145deg,#0a2036,#071426);color:#edf7ff;">
+   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div><span style="font-size:11px;letter-spacing:1.4px;font-weight:800;color:#70e4ff;">PRIVATE • FOUNDER WORKSPACE</span><h3 id="pam-finance-centre-title" style="color:#fff;margin:7px 0;">PAM Finance Management Centre</h3><p style="margin:0;color:#bfd3e3;line-height:1.6;">Secure overview of accounting periods, chart of accounts, posted journals, budgets and expense requests.</p></div>
+    <span id="pam-finance-centre-status" role="status" aria-live="polite" style="font-size:12px;color:#f4c85a;">Founder sign-in required</span>
+   </div>
+   <div id="pam-finance-centre-gate" style="margin-top:16px;padding:16px;border:1px solid #365d78;border-radius:12px;background:#102a42;">
+    <strong>Sign in with the authorised PAM founder account.</strong>
+    <p style="margin:7px 0 12px;color:#c4d7e6;">Financial records are not visible to public visitors or ordinary member accounts.</p>
+    <a href="#pam-member-auth" style="color:#79e7ff;font-weight:800;">Go to secure PAM sign-in →</a>
+   </div>
+   <div id="pam-finance-centre-workspace" hidden style="margin-top:18px;">
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;">
+     <button type="button" id="pam-finance-centre-refresh" style="padding:11px 16px;border:0;border-radius:9px;background:#28b8dc;color:#041426;font-weight:800;cursor:pointer;">Refresh verified records</button>
+     <a href="#pam-admin-director-finance" style="display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #3c718e;border-radius:9px;color:#dff7ff;text-decoration:none;">Budget & approval framework</a>
+    </div>
+    <div id="pam-finance-centre-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px;">
+     <article style="padding:15px;border:1px solid #315873;border-radius:12px;background:#0c2339;"><h4 style="margin:0 0 10px;color:#f4ca55;">Accounting periods</h4><div id="pam-finance-centre-periods" style="overflow-wrap:anywhere;color:#d7e8f4;">Loading…</div></article>
+     <article style="padding:15px;border:1px solid #315873;border-radius:12px;background:#0c2339;"><h4 style="margin:0 0 10px;color:#f4ca55;">Chart of accounts</h4><div id="pam-finance-centre-accounts" style="overflow-wrap:anywhere;color:#d7e8f4;">Loading…</div></article>
+    </div>
+    <article style="margin-top:14px;padding:15px;border:1px solid #315873;border-radius:12px;background:#0c2339;"><h4 style="margin:0 0 10px;color:#f4ca55;">Recent journal history</h4><div id="pam-finance-centre-journals" style="overflow-x:auto;color:#d7e8f4;">Loading…</div></article>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px;">
+     <article style="padding:15px;border:1px solid #315873;border-radius:12px;background:#0c2339;"><h4 style="margin:0 0 10px;color:#f4ca55;">Approved budgets & proposals</h4><div id="pam-finance-centre-budgets" style="color:#d7e8f4;">Loading…</div></article>
+     <article style="padding:15px;border:1px solid #315873;border-radius:12px;background:#0c2339;"><h4 style="margin:0 0 10px;color:#f4ca55;">Expense requests</h4><div id="pam-finance-centre-expenses" style="color:#d7e8f4;">Loading…</div></article>
+    </div>
+    <p id="pam-finance-centre-generated" style="font-size:11px;color:#9bb5c8;margin:14px 0 0;"></p>
+   </div>
+   <div class="adm-note" style="margin-top:16px;"><strong>Financial control:</strong> This workspace displays verified backend records. It does not move money, approve a payment, create creator payouts or activate the proposed 2% copyright charge. No official financial statements are issued from this overview yet.</div>
+  </section>
+  <!-- END PAM FINANCE MANAGEMENT CENTRE -->
+
   <h3 class="market-heading" id="pam-admin-alathreem">Alathreem — PAM AI Assistant</h3>
   <div class="adm-grid">
     <article class="adm-card"><h3>Creator guidance</h3><p>Help creators understand registration, original music submissions, licensing and ownership declarations.</p></article>
@@ -9498,5 +9531,69 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 <!-- PAM MULTILINGUAL WEBSITE SYSTEM -->
 <script src="./pam-language-system.js?v=20261221"></script>
+
+<!-- PAM FINANCE MANAGEMENT CENTRE — SECURE FOUNDER CONNECTION -->
+<script type="module" id="pam-finance-centre-script">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm';
+(() => {
+ const root=document.getElementById('pam-finance-management-centre');
+ if(!root||root.dataset.ready==='1')return;
+ root.dataset.ready='1';
+ const $=id=>document.getElementById(id);
+ const status=$('pam-finance-centre-status'),gate=$('pam-finance-centre-gate'),workspace=$('pam-finance-centre-workspace');
+ const supabase=createClient('https://sycgvjajtpbolhtvuinl.supabase.co','sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=(minor,currency)=>new Intl.NumberFormat('en-PG',{style:'currency',currency:currency==='USD'?'USD':'PGK'}).format(Number(minor||0)/100);
+ function setAccess(user){
+  const allowed=!!(user&&user.email?.toLowerCase()==='terazump@gmail.com'&&user.app_metadata?.pam_role==='founder');
+  gate.hidden=allowed;workspace.hidden=!allowed;
+  status.textContent=allowed?'Founder access verified':'Founder sign-in required';
+  status.style.color=allowed?'#7ce7a5':'#f4c85a';
+  if(!allowed){$('pam-finance-centre-kpis').innerHTML='';return;}
+  loadOverview();
+ }
+ function cards(items){
+  if(!items.length)return '<p style="color:#a9c2d3;">No records yet. Nothing has been fabricated.</p>';
+  return items;
+ }
+ function render(data){
+  const totals=Array.isArray(data.journal_totals)?data.journal_totals:[];
+  const journalCount=totals.reduce((n,x)=>n+Number(x.journal_count||0),0);
+  const kpi=(label,value,sub='')=>'<article style="padding:13px;border:1px solid #315873;border-radius:11px;background:#102a42;"><div style="font-size:11px;color:#9fb8ca;">'+label+'</div><div style="font-size:23px;font-weight:800;color:#fff;margin:5px 0;">'+value+'</div><div style="font-size:11px;color:#8ba9bf;">'+sub+'</div></article>';
+  $('pam-finance-centre-kpis').innerHTML=[
+   kpi('Posted journals',journalCount,'Verified ledger records'),
+   kpi('Accounting periods',(data.periods||[]).length,'Open and closed periods'),
+   kpi('Chart of accounts',(data.accounts||[]).length,'Account codes configured'),
+   kpi('Payroll records',Number(data.payroll_record_count||0),'Private payroll register')
+  ].join('')+totals.map(x=>kpi('Posted journal totals · '+escape(x.currency),money(x.debit_minor,x.currency),Number(x.journal_count||0)+' journals · balanced debits / credits')).join('');
+  const periods=data.periods||[];
+  $('pam-finance-centre-periods').innerHTML=cards(periods.length?'<ul style="padding-left:18px;margin:0;">'+periods.map(p=>'<li style="margin:7px 0;">'+escape(p.period_code)+' · '+escape(p.starts_on)+' to '+escape(p.ends_on)+' · <strong>'+escape(p.status)+'</strong></li>').join('')+'</ul>':'');
+  const accounts=data.accounts||[];
+  $('pam-finance-centre-accounts').innerHTML=cards(accounts.length?'<div style="max-height:250px;overflow:auto;">'+accounts.map(a=>'<div style="padding:7px 0;border-bottom:1px solid #25445c;">'+escape(a.account_code)+' · '+escape(a.account_name)+' <small style="color:#91adc2;">('+escape(a.account_type)+' / '+(a.active?'active':'inactive')+')</small></div>').join('')+'</div>':'');
+  const journals=data.recent_journals||[];
+  $('pam-finance-centre-journals').innerHTML=cards(journals.length?'<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px;"><thead><tr style="text-align:left;color:#8edff2;"><th style="padding:8px;">Date / reference</th><th style="padding:8px;">Description</th><th style="padding:8px;">Currency</th><th style="padding:8px;">Debit</th><th style="padding:8px;">Status</th></tr></thead><tbody>'+journals.map(j=>'<tr style="border-top:1px solid #25445c;"><td style="padding:8px;">'+escape(j.journal_date)+'<br>'+escape(j.journal_number)+'</td><td style="padding:8px;">'+escape(j.description)+'</td><td style="padding:8px;">'+escape(j.currency)+'</td><td style="padding:8px;">'+money(j.debit_minor,j.currency)+'</td><td style="padding:8px;">'+escape(j.status)+'</td></tr>').join('')+'</tbody></table>':'');
+  const budgets=data.budgets||[];
+  $('pam-finance-centre-budgets').innerHTML=cards(budgets.length?budgets.map(b=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(b.budget_name)+'</strong><br>'+money(b.amount_minor,b.currency)+' · '+escape(b.status)+' · '+escape(b.period_type)+'</div>').join(''):'');
+  const expenses=data.expense_requests||[];
+  $('pam-finance-centre-expenses').innerHTML=cards(expenses.length?expenses.map(e=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(e.request_number)+' · '+escape(e.payee_name)+'</strong><br>'+money(e.amount_minor,e.currency)+' · '+escape(e.status)+'<br><small style="color:#9fb8ca;">'+escape(e.business_purpose)+'</small></div>').join(''):'');
+  $('pam-finance-centre-generated').textContent='Verified backend snapshot generated: '+new Date(data.generated_at).toLocaleString();
+ }
+ async function loadOverview(){
+  status.textContent='Loading verified finance records…';
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session||session.user.email?.toLowerCase()!=='terazump@gmail.com'||session.user.app_metadata?.pam_role!=='founder'){setAccess(null);return;}
+  const {data,error}=await supabase.functions.invoke('pam-finance-overview',{method:'POST'});
+  if(error||!data?.ok){status.textContent='Finance records unavailable. Protected workspace remains closed.';status.style.color='#ffb0a8';$('pam-finance-centre-generated').textContent='No unverified figures are displayed. Please refresh after checking your secure sign-in.';return;}
+  render(data.overview);
+  status.textContent='Secure founder overview loaded';
+  status.style.color='#7ce7a5';
+ }
+ $('pam-finance-centre-refresh').addEventListener('click',loadOverview);
+ supabase.auth.onAuthStateChange((_event,session)=>setAccess(session?.user||null));
+ supabase.auth.getSession().then(({data,error})=>{if(error){setAccess(null);status.textContent='Could not verify session. Sign in again.';return;}setAccess(data.session?.user||null);});
+})();
+</script>
+<!-- END PAM FINANCE MANAGEMENT CENTRE -->
+
 </body>
 </html>
