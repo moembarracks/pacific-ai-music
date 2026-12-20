@@ -309,3 +309,22 @@ A fresh hosted-database examination found that the five core ledger tables had R
 - Informational RLS-enabled/no-policy notices on private server-only tables are intentional and should not be fixed by granting broad browser access. Existing performance warnings on several public tables remain separate work.
 
 Detailed technical evidence: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md).
+
+
+## Founder-only finance posting service — 21 December 2026
+
+### Implementation
+- Hosted migration 20261220184327_pam_finance_founder_journal_posting_service adds the atomic journal-posting RPC.
+- RPC EXECUTE is granted only to service_role; PUBLIC, anon and authenticated are explicitly denied. The SECURITY DEFINER function uses a fixed search_path and independently checks the actor's founder email and app_metadata role before writing.
+- Deployed Edge Function pam-finance-journal version 1 with JWT verification enabled. It validates the signed-in founder, request structure, PGK/USD currency, account UUIDs, integer minor-unit amounts and balanced debit/credit totals, then calls the server-only RPC.
+- Database posting is atomic: journal header, lines, posted status, journal events and founder audit event commit together or roll back together.
+
+### Verification and limits
+- RPC transaction test successfully posted a balanced journal and exact reversal; an invalid reversal was rejected.
+- Test transaction rolled back with zero persisted test journals, lines or finance audit events.
+- Privilege checks confirm only service_role can execute the RPC; authenticated and anon cannot.
+- Edge Function is ACTIVE with verify_jwt=true. No live signed-in HTTP/browser invocation or frontend connection has yet been performed.
+- This is a founder-only backend capability, not an operational accounting screen. No real financial entries, customer reports, payments or payouts are active. The 85/15 split remains agreement-dependent; the 2% charge remains unresolved and inactive.
+- Hosted migration history now lists 16 migrations. The original five-table finance schema still lacks its canonical baseline migration, so migration reconciliation remains a production release blocker.
+
+Detailed evidence: [PAM_FINANCE_FOUNDATION_STATUS.md](PAM_FINANCE_FOUNDATION_STATUS.md).
