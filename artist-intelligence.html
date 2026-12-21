@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Pacific AI Music Artist Intelligence dashboard prototype.">
+  <title>Artist Intelligence | Pacific AI Music</title>
+  <link rel="stylesheet" href="./pam-artist-intelligence.css">
+  <script src="./pam-artist-intelligence.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Pacific AI Music home"><span class="brand-mark">PAM</span><span>Pacific AI Music</span></a>
+    <nav aria-label="Dashboard navigation"><a href="./index.html">Home</a><a href="#insights">Insights</a><a href="#recommendations">Alathreem</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">CREATOR WORKSPACE · ANALYTICS</p>
+        <h1>Artist Intelligence</h1>
+        <p class="intro-copy">Understand your audience, track your music and make better release decisions.</p>
+      </div>
+      <div class="sample-status"><span class="status-dot"></span><span><strong>Prototype preview</strong><small>Illustrative sample data · Not connected to creator accounts</small></span></div>
+    </section>
+    <section class="toolbar" aria-label="Dashboard filters">
+      <label for="period">Reporting period</label>
+      <select id="period">
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="365">Last 12 months</option>
+      </select>
+      <button id="export-summary" class="button secondary" type="button">Export summary</button>
+    </section>
+    <section class="metrics" aria-label="Performance overview">
+      <article class="metric"><span class="metric-label">Total plays</span><strong id="plays">12,480</strong><span class="metric-change positive" id="plays-change">↑ 18.4% vs previous period</span></article>
+      <article class="metric"><span class="metric-label">Unique listeners</span><strong id="listeners">4,260</strong><span class="metric-change positive" id="listeners-change">↑ 11.2% vs previous period</span></article>
+      <article class="metric"><span class="metric-label">Followers</span><strong id="followers">836</strong><span class="metric-change positive" id="followers-change">↑ 7.6% vs previous period</span></article>
+      <article class="metric"><span class="metric-label">Estimated creator earnings</span><strong id="earnings">K 426.80</strong><span class="metric-note">Illustrative only · Not payable balance</span></article>
+    </section>
+    <section class="panel chart-panel" id="insights">
+      <div class="panel-heading"><div><p class="eyebrow">AUDIENCE ACTIVITY</p><h2>Listening trend</h2></div><span class="legend"><i></i> Plays</span></div>
+      <div id="trend-chart" class="bar-chart" role="img" aria-label="Illustrative listening trend chart"></div>
+      <p class="chart-footnote">Sample trend for interface testing. Real analytics require verified event data.</p>
+    </section>
+    <div class="two-column">
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">TOP CONTENT</p><h2>Popular tracks</h2></div></div>
+        <div class="track-list" id="track-list">
+          <div class="track"><span class="track-rank">01</span><span class="track-name"><strong>Who Is Your God</strong><small>Single · Gospel / Pacific Pop</small></span><strong>5,420 plays</strong></div>
+          <div class="track"><span class="track-rank">02</span><span class="track-name"><strong>Pacific Sunrise</strong><small>Single · Island Pop</small></span><strong>3,180 plays</strong></div>
+          <div class="track"><span class="track-rank">03</span><span class="track-name"><strong>Home by the River</strong><small>Single · Acoustic</small></span><strong>1,960 plays</strong></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">LISTENER REACH</p><h2>Top locations</h2></div></div>
+        <div class="location-list">
+          <div class="location"><span>🇵🇬 Papua New Guinea</span><strong>42%</strong><div class="progress"><i style="width:42%"></i></div></div>
+          <div class="location"><span>🇦🇺 Australia</span><strong>24%</strong><div class="progress"><i style="width:24%"></i></div></div>
+          <div class="location"><span>🇮🇩 Indonesia</span><strong>18%</strong><div class="progress"><i style="width:18%"></i></div></div>
+          <div class="location"><span>🇳🇿 New Zealand</span><strong>9%</strong><div class="progress"><i style="width:9%"></i></div></div>
+          <div class="location"><span>Other locations</span><strong>7%</strong><div class="progress"><i style="width:7%"></i></div></div>
+        </div>
+        <p class="chart-footnote">Illustrative distribution only. No listener location is being tracked in this preview.</p>
+      </section>
+    </div>
+    <section class="panel recommendation-panel" id="recommendations">
+      <div class="panel-heading"><div><p class="eyebrow">ALATHREEM · CREATOR COACH</p><h2>Recommended next steps</h2></div><span class="ai-tag">AI guidance concept</span></div>
+      <div class="recommendations">
+        <article><span class="rec-number">01</span><div><h3>Build on your strongest track</h3><p>Use your most-played song as the starting point for a short acoustic or live-session version. Compare audience response after release.</p></div></article>
+        <article><span class="rec-number">02</span><div><h3>Strengthen Pacific audience reach</h3><p>Prepare a short Tok Pisin or bilingual introduction for your next release and share it with relevant Pacific music communities.</p></div></article>
+        <article><span class="rec-number">03</span><div><h3>Review rights before monetising</h3><p>Confirm ownership, contributor permissions and any AI-tool disclosures before enabling paid access or licensing.</p></div></article>
+      </div>
+      <p class="chart-footnote">These are sample recommendations, not generated from a connected artist profile.</p>
+    </section>
+    <footer><strong>Pacific AI Music</strong><span>Built in Papua New Guinea. Open to the Pacific. Connected to the world.</span><small>Artist Intelligence prototype · No real creator or payment data displayed</small></footer>
+  </main>
+</body>
+</html>
