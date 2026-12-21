@@ -21,15 +21,15 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./pam-app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./izzy-kentis-pam-aviator.jpg?v=11",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./pam-app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./izzy-kentis-pam-aviator.jpg?v=11",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "maskable"
     }
   ]
