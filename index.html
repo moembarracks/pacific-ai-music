@@ -3775,7 +3775,8 @@ function pamSendAI() {
  #pam-ai-studio .iks-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(180px,.85fr);gap:18px;align-items:center;padding:clamp(20px,4vw,36px);border:1px solid #3982a4;border-radius:18px;background:radial-gradient(circle at 78% 45%,#1a789577,transparent 35%),linear-gradient(135deg,#123a5b,#08182c 75%);min-height:230px}
  #pam-ai-studio .iks-hero h1{font-size:clamp(28px,4vw,44px);margin:8px 0;line-height:1.12}
  #pam-ai-studio .iks-hero p{color:#c5d9e9;margin:8px 0}
- #pam-ai-studio .iks-portrait{width:100%;max-height:220px;object-fit:cover;object-position:center 25%;border:2px solid #5adfff;border-radius:16px;box-shadow:0 0 32px #16b9e655}
+ #pam-ai-studio .iks-portrait-frame{position:relative;width:min(100%,260px);height:230px;margin:auto;overflow:hidden;border:2px solid #5adfff;border-radius:16px;box-shadow:0 0 32px #16b9e655;background:#071426}
+ #pam-ai-studio .iks-portrait{display:block;width:100%;max-width:none;height:auto;max-height:none;object-fit:unset;border:0;border-radius:0;box-shadow:none;transform:scale(3.5);transform-origin:top left}
  #pam-ai-studio .iks-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
  #pam-ai-studio .iks-module{padding:16px;border:1px solid #28516d;border-radius:14px;background:linear-gradient(145deg,#12324e,#0a1b30);min-width:0}
  #pam-ai-studio .iks-module button{margin-top:10px;padding:9px 12px;border:0;border-radius:8px;background:#079acb;color:white;font-weight:800;cursor:pointer}
@@ -3812,7 +3813,9 @@ function pamSendAI() {
    <main class="iks-main">
     <div class="iks-hero">
      <div><div class="iks-brand">YOUR PRIVATE MUSIC WORKSPACE</div><h1 id="iks-heading">Create your next sound.</h1><p id="iks-intro">Bring lyrics, melodies, vocals, beats and production planning together in one studio experience.</p><span class="iks-chip">BUILT IN PNG · OPEN TO THE WORLD</span></div>
-     <img class="iks-portrait" src="https://raw.githubusercontent.com/moembarracks/pacific-ai-music/main/file_000000003af881faa45f735a46186ff2.png" alt="Izzy Kentis studio artist portrait" loading="lazy">
+     <div class="iks-portrait-frame" role="img" aria-label="Izzy Kentis in his futuristic silver robotic suit with glowing cyan eyes">
+      <img class="iks-portrait" src="https://raw.githubusercontent.com/moembarracks/pacific-ai-music/main/file_000000003af881faa45f735a46186ff2.png" alt="Futuristic robotic Izzy Kentis portrait" loading="lazy">
+     </div>
     </div>
     <div class="iks-modules">
      <article class="iks-module"><div style="font-size:25px;">✍️</div><strong>Songwriting</strong><p class="iks-muted">Build verses, hooks, bridges and original song concepts.</p><button type="button" data-iks-open="songwriting">Open tool</button></article>
