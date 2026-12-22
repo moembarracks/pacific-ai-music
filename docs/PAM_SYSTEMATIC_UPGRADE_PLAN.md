@@ -17,9 +17,15 @@ Live production files are not changed by this plan.
 - The repository contains a large single-page `index.html` (approximately 672 KB / 9,722 lines) and `app.js` (approximately 97 KB / 1,142 lines).
 - The homepage includes a large amount of inline CSS and embedded page/module markup. This increases regression risk and makes focused testing important.
 - The homepage references several external scripts and stylesheets; their presence, load order, and runtime behaviour must be verified before refactoring.
-- Navigation includes a Pacific charts link targeting `#pam28`. A click handler in `app.js` sets that section's `hidden` property to false. This is a concrete candidate for investigating the previously reported chart pop-up / visibility behaviour.
+- Navigation includes a Pacific charts link targeting `#pam28`. The chart section is marked `hidden` in the HTML. The original handler only opened it on a chart-link click and did not close it when visitors navigated elsewhere or when browser history restored the page. The handler has now been hardened on this branch: it closes the chart on initial load/pageshow and on other in-page navigation, and opens it only for a trusted visitor click on the dedicated chart link. This is a targeted containment fix, not yet a confirmed reproduction/fix on the live deployment.
 - Some community, charts, and Creative Lab content explicitly describes itself as preview/demo functionality and stores some data locally in the browser. These must not be presented as live multi-user services.
 - The repository currently has no `package.json` or `vercel.json` at its root (404 when checked); do not assume a build/test pipeline exists.
+
+## Branch changes and static checks — 22 December 2026
+- Updated `app.js` on this branch to make Pacific Music Charts visibility explicit and fail-closed on startup and navigation away. Commit: `fe82805edea020f995923d1b1a213b793102a4dd`.
+- Static HTML scan of the branch `index.html`: 723 ID attributes, no duplicate IDs, 93 internal hash links, and no missing internal targets.
+- The branch `index.html` contains 53 script tags. This is a static inventory only; browser execution, third-party script availability, console errors, and mobile behaviour have not yet been tested.
+- The branch `app.js` now contains 1,181 lines. No production branch or deployment was changed.
 
 ## Work sequence
 
