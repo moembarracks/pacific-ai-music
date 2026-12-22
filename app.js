@@ -1132,10 +1132,49 @@ document.addEventListener("DOMContentLoaded",()=>{
 /* END PAM CREATIVE LAB PROJECT TOOLS */
 
 
-/* PAM CHARTS — OPEN ONLY WHEN A VISITOR SELECTS THE CHARTS LINK */
-document.addEventListener("click", function (event) {
-  const link = event.target && event.target.closest ? event.target.closest('a[href="#pam28"]') : null;
-  if (!link) return;
-  const chart = document.getElementById("pam28");
-  if (chart) chart.hidden = false;
-});
+/* PAM CHARTS — EXPLICIT NAVIGATION ONLY
+   Keep the chart section closed on initial load and when visitors navigate elsewhere.
+   The section opens only after a real visitor activates its dedicated chart link. */
+(function () {
+  function getChart() {
+    return document.getElementById("pam28");
+  }
+
+  function closeChart() {
+    const chart = getChart();
+    if (chart) chart.hidden = true;
+  }
+
+  function openChart() {
+    const chart = getChart();
+    if (!chart) return;
+    chart.hidden = false;
+  }
+
+  // Do not let a stale URL fragment or restored browser state expose the chart at startup.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", closeChart, { once: true });
+  } else {
+    closeChart();
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target && event.target.closest
+      ? event.target.closest('a[href^="#"]')
+      : null;
+    if (!link) return;
+
+    if (link.getAttribute("href") === "#pam28") {
+      // Ignore synthetic clicks; only an actual visitor action may open the section.
+      if (event.isTrusted) openChart();
+      return;
+    }
+
+    closeChart();
+  });
+
+  window.addEventListener("pageshow", closeChart);
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash !== "#pam28") closeChart();
+  });
+})();
