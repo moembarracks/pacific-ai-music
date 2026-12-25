@@ -148,3 +148,19 @@ This deployment changes browser-origin handling only. It does not grant founder 
 - Address the founder-members Auth pagination limit before membership exceeds the current first-page fetch.
 
 The source/deployment verification above is not a substitute for those runtime tests. Keep PR #6 in draft and do not merge the website branch until the remaining release gates pass and the founder approves.
+
+
+## Founder-members pagination correction — 25 December 2026
+
+The deployed `pam-founder-members` Edge Function was updated from version 3 to version 4.
+
+- Email searches now walk Auth Admin `listUsers({ page, perPage: 1000 })` pages until a short final page is returned, instead of searching only the first 1,000 accounts.
+- For the current 25-profile page, account details are retrieved by profile user ID with Auth Admin `getUserById`. This avoids loading the entire Auth directory into memory for ordinary member-list and display-name searches.
+- If any required Auth account lookup fails, the endpoint returns an error rather than presenting incomplete account status as if it were reliable.
+- Existing founder email plus trusted `app_metadata.pam_role === 'founder'` checks, JWT verification, two-origin CORS allow-list, read-only response, and fail-closed audit logging remain in place.
+- The deployed function was re-fetched and source-checked: version 4, `ACTIVE`, `verify_jwt=true`; pagination loop, short-page termination, per-profile account lookup, founder role check, audit fail-closed path, and both approved origins were confirmed.
+- Supabase JavaScript Auth Admin documentation confirms `listUsers` accepts numeric `page` and `perPage` parameters. This implementation follows that documented interface.
+
+### Verification still required
+
+This was deployment/source verification only. No runtime test with more than 1,000 Auth users was possible in this pass, and no authenticated browser request was executed. Also test email search across page boundaries, display-name search, empty results, and account lookup failure handling before release. PR #6 remains draft and unmerged.
