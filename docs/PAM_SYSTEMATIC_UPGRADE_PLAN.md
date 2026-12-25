@@ -66,3 +66,26 @@ No production release is approved by this plan. Changes must be tested on this b
 - A print workflow uses window.open and document.write to prepare a local print view. Verify that all inserted user-authored text is safely escaped and that popup-blocked behaviour is clear on mobile.
 - No browser automation, mobile device test, live deployment verification, Supabase permission test, or end-to-end creator/payment test has been performed in this pass.
 - PR #9 was closed as a duplicate/superseded implementation. Continue chart stabilisation review through this branch and PR #6 to avoid competing implementations.
+
+
+## Follow-up security and data-flow review — 25 December 2026
+
+Scope: static review of the staged `app.js`, `index.html`, the three SQL migrations present in this branch, and `supabase/functions/pam-founder-dashboard/index.ts`. This is source inspection only; it is not a live penetration test, database-policy test, browser test, or deployment verification.
+
+### Findings that look sound in the reviewed scope
+
+- The browser bundle uses the Supabase publishable key. No service-role key was found in the reviewed frontend source. The founder dashboard Edge Function reads the service-role key from server-side environment variables and checks the authenticated user's trusted `app_metadata.pam_role` before using it.
+- The membership migration enables RLS on profiles, plans, subscriptions, marketplace sales and creator payouts. Member/creator read policies scope records to `auth.uid()`; the browser is not granted direct write policies for subscription, sale or payout records.
+- The consent/request migration enables RLS, scopes reads and inserts to the authenticated creator, requires an unrevoked matching consent for a production request, and deliberately provides no browser update/delete policy for review and completion fields.
+- The dynamic HTML insertion points sampled in `app.js` and the finance centre escape stored/user-controlled text before interpolation. The creative-brief print view also escapes the brief before writing it into the print document. Other inspected outputs use `textContent` or DOM node creation.
+
+### Items requiring resolution before production approval
+
+1. **Founder dashboard CORS origin mismatch risk:** `pam-founder-dashboard/index.ts` currently allows only `https://moembarracks.github.io`. The project also has a Vercel production URL. If the dashboard is served from Vercel, browser requests from that origin will fail the CORS check. Confirm the actual intended production origin and add only explicitly approved origins; do not use a wildcard for this privileged endpoint.
+2. **Founder identity is checked by both role and a fixed email:** the Edge Function and finance UI require `terazump@gmail.com` as well as `app_metadata.pam_role === 'founder'`. Keep the trusted role check as the authorization control, and confirm that the fixed email is the correct intended founder identity before release. A client-side email/role display check is not a substitute for server-side authorization and database RLS.
+3. **Consent is a recorded declaration, not proof of rights:** the current consent table permits a signed-in creator to record a consent grant for their own account. This records a declaration but does not independently verify third-party authority, evidence, or ownership. Any actual AI production, publication or rights approval must remain blocked until the evidence/review workflow exists and is enforced server-side.
+4. **Runtime and backend verification remain outstanding:** verify the deployed Edge Function's JWT setting and environment secrets; test RLS with two ordinary users and a founder; test unauthorized direct REST/RPC access; verify the finance Edge Function's own authorization and audit behavior; and exercise the dashboard from each approved production origin.
+
+### Release status
+
+No production code was changed by this review. No merge or deployment is authorized by these static findings. Keep PR #6 in draft until the CORS/host decision, backend authorization tests, mobile/desktop browser tests, and founder approval are complete.
