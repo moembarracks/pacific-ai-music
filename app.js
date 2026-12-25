@@ -1132,10 +1132,50 @@ document.addEventListener("DOMContentLoaded",()=>{
 /* END PAM CREATIVE LAB PROJECT TOOLS */
 
 
-/* PAM CHARTS — OPEN ONLY WHEN A VISITOR SELECTS THE CHARTS LINK */
-document.addEventListener("click", function (event) {
-  const link = event.target && event.target.closest ? event.target.closest('a[href="#pam28"]') : null;
-  if (!link) return;
+/* PAM CHARTS — EXPLICIT OPEN/CLOSE; NEVER AUTO-OPEN ON PAGE LOAD */
+document.addEventListener("DOMContentLoaded", function () {
   const chart = document.getElementById("pam28");
-  if (chart) chart.hidden = false;
+  if (!chart || chart.dataset.pamExplicitControls === "1") return;
+  chart.dataset.pamExplicitControls = "1";
+
+  // Keep the chart closed on every fresh page load.
+  chart.hidden = true;
+
+  const panel = chart.firstElementChild || chart;
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.id = "pam28Close";
+  closeButton.textContent = "Close Pacific Music Charts";
+  closeButton.setAttribute("aria-label", "Close Pacific Music Charts");
+  closeButton.style.cssText = "display:block;margin:0 0 18px auto;padding:10px 15px;border:1px solid #52e0f2;border-radius:9px;background:#102d46;color:#fff;font-weight:700;cursor:pointer;min-height:42px";
+  panel.insertBefore(closeButton, panel.firstChild);
+});
+
+document.addEventListener("click", function (event) {
+  const closeButton = event.target && event.target.closest
+    ? event.target.closest("#pam28Close")
+    : null;
+
+  if (closeButton) {
+    const chart = document.getElementById("pam28");
+    if (chart) chart.hidden = true;
+    document.querySelectorAll('a[href="#pam28"]').forEach(function (link) {
+      link.setAttribute("aria-expanded", "false");
+    });
+    if (window.location.hash === "#pam28") {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    return;
+  }
+
+  const link = event.target && event.target.closest
+    ? event.target.closest('a[href="#pam28"]')
+    : null;
+  if (!link) return;
+
+  const chart = document.getElementById("pam28");
+  if (chart) {
+    chart.hidden = false;
+    link.setAttribute("aria-expanded", "true");
+  }
 });
