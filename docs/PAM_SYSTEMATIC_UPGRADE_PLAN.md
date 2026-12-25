@@ -164,3 +164,16 @@ The deployed `pam-founder-members` Edge Function was updated from version 3 to v
 ### Verification still required
 
 This was deployment/source verification only. No runtime test with more than 1,000 Auth users was possible in this pass, and no authenticated browser request was executed. Also test email search across page boundaries, display-name search, empty results, and account lookup failure handling before release. PR #6 remains draft and unmerged.
+
+
+## Runtime-test access and Free-plan security limitation — 25 December 2026
+
+A fresh Supabase organization/project check confirms the PAM organization is on the `free` plan and the project remains `ACTIVE_HEALTHY`. The current Security Issues check reports:
+- One warning: leaked-password protection disabled.
+- Twenty-two informational RLS-enabled/no-policy findings. The previously completed catalogue and privilege inspection found these tables inaccessible to `anon` and `authenticated` through direct table grants in the inspected snapshot; do not add public policies to silence the notices.
+
+Supabase's current password-security documentation states that leaked-password protection is available on the Pro plan and above. Therefore this warning cannot be cleared on PAM's current Free plan by toggling a setting. Do not upgrade or incur recurring charges without the founder's explicit cost approval. As a no-cost interim measure, review the Email provider's available password settings and choose a strong minimum length and character requirements; this does not replace HaveIBeenPwned leaked-password screening.
+
+The available connected Supabase operations in this engineering session can inspect and deploy Edge Function source and inspect database/project configuration, but do not provide a safe authenticated HTTP invocation/browser session for exercising the deployed functions. No user credentials or access tokens were requested or exposed. Accordingly, live CORS preflight, authenticated founder/ordinary-user, expired-session, direct REST/RPC, and >1,000-user pagination runtime tests remain unexecuted and must not be described as passed. Arrange these tests through an authorized browser/test harness using separate test accounts and never paste passwords, access tokens, service-role keys, or recovery codes into chat.
+
+The source/configuration checks completed so far are not a substitute for runtime testing. Keep PR #6 draft and unmerged.
