@@ -57,3 +57,12 @@ Live production files are not changed by this plan.
 
 ## Current release gate
 No production release is approved by this plan. Changes must be tested on this branch and reviewed before merging to `main` or deploying to the public PAM site.
+
+## Follow-up static QA — 25 December 2026
+- Re-fetched the staged index.html and app.js from pam/systematic-stabilisation; JavaScript syntax parsing passed.
+- Re-scanned the staged homepage: 723 ID attributes, zero duplicate IDs, 51 distinct internal hash targets, zero missing internal targets, and 53 script tags.
+- A limited source-pattern scan found no private-key PEM marker or common Supabase service-role-key marker in these two files. This is not a complete secret scan and does not establish that the repository, deployment settings, history, or connected services contain no secrets.
+- The source contains dynamic innerHTML rendering and inline event-handler attributes. Some dynamic values appear to pass through escaping helpers, but every data path must be reviewed for untrusted input before release; static pattern counts alone do not establish XSS safety.
+- A print workflow uses window.open and document.write to prepare a local print view. Verify that all inserted user-authored text is safely escaped and that popup-blocked behaviour is clear on mobile.
+- No browser automation, mobile device test, live deployment verification, Supabase permission test, or end-to-end creator/payment test has been performed in this pass.
+- PR #9 was closed as a duplicate/superseded implementation. Continue chart stabilisation review through this branch and PR #6 to avoid competing implementations.
