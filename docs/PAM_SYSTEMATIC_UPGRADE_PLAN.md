@@ -89,3 +89,31 @@ Scope: static review of the staged `app.js`, `index.html`, the three SQL migrati
 ### Release status
 
 No production code was changed by this review. No merge or deployment is authorized by these static findings. Keep PR #6 in draft until the CORS/host decision, backend authorization tests, mobile/desktop browser tests, and founder approval are complete.
+
+
+## Live Supabase security inspection — 25 December 2026
+
+Read-only inspection was performed against the active Supabase project `Pacific AI Music` (`sycgvjajtpbolhtvuinl`). No database, Auth, Edge Function, secret, or deployment settings were changed.
+
+### Platform status and function configuration
+
+- Project status: `ACTIVE_HEALTHY`; PostgreSQL 17.12.
+- Six deployed Edge Functions were listed; all six were `ACTIVE` and configured with `verify_jwt=true`.
+- The reviewed privileged founder/finance functions independently call Auth `getUser(token)` and check the trusted `app_metadata.pam_role === 'founder'`; sensitive finance RPC functions also verify the founder email and role from `auth.users.raw_app_meta_data`.
+- The finance RPC functions are `SECURITY DEFINER`, but the live privilege check returned no EXECUTE privilege for `anon` or `authenticated`. Their fixed search path is `pg_catalog, private`, and the function bodies validate the founder identity before reading or posting finance data. Keep these grants and checks under regression control.
+- The new-user profile trigger is a `SECURITY DEFINER` function in the non-exposed `private` schema with an empty search path and a schema-qualified insert into `public.pam_profiles`.
+
+### RLS advisory findings: verified fail-closed for direct client roles
+
+Supabase's security issue scan reported 22 tables with RLS enabled but no policies. A direct catalogue/privilege inspection confirmed that the 12 affected `private` tables have no schema USAGE or table privileges for `anon` or `authenticated`; the 10 affected `public` tables have no SELECT, INSERT, UPDATE or DELETE privileges for either client role. These tables are therefore not directly accessible to ordinary browser roles in the current grants snapshot. The warning is informational for this current configuration, not evidence that these rows are publicly readable. Do not add permissive policies just to silence the warning. Recheck grants and API exposure whenever migrations change.
+
+### Outstanding security items
+
+1. **Leaked-password protection is disabled** in Supabase Auth. This is an active warning. Enable Supabase Auth's leaked-password protection in the Auth password/security settings after reviewing the current product guidance; do not weaken password rules to work around it. No setting was changed during this inspection.
+2. **Origin allow-list needs a founder decision.** The six deployed functions currently emit CORS headers for `https://moembarracks.github.io`. The finance overview and journal functions explicitly reject a different supplied Origin; other functions rely on browser CORS enforcement while retaining JWT/user authorization. If Vercel is the intended live host, browser preflight/calls from that host may fail. Confirm the canonical public host (GitHub Pages, Vercel, or both) before changing the allow-list. CORS is not an authorization control and must not replace JWT or role checks.
+3. **Founder-members pagination:** the function currently loads at most the first 1,000 Auth users when mapping profile records. If the PAM membership grows beyond that, email-to-profile matching may be incomplete. Implement paginated Auth user retrieval before scale-up; do not increase the single-page fetch without checking the current API contract.
+4. **Runtime authorization tests remain outstanding:** test with a normal user, an unconfirmed user, an expired session, and the founder; test direct REST/RPC attempts against no-policy tables; and verify function behavior from every approved origin. Static privilege inspection is not a penetration test.
+
+### Release status
+
+This was read-only inspection. No production setting or function was changed. PR remains draft. Do not merge or deploy until the canonical host is confirmed, leaked-password protection is addressed, authorization tests pass, and the founder approves the release.
