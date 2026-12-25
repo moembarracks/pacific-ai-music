@@ -117,3 +117,34 @@ Supabase's security issue scan reported 22 tables with RLS enabled but no polici
 ### Release status
 
 This was read-only inspection. No production setting or function was changed. PR remains draft. Do not merge or deploy until the canonical host is confirmed, leaked-password protection is addressed, authorization tests pass, and the founder approves the release.
+
+
+## Approved public-origin update — 25 December 2026
+
+Founder decision: use the Vercel deployment URL as PAM's official public website, while retaining the GitHub Pages URL as a secondary testing environment. The approved browser origins are therefore:
+
+- `https://pacific-ai-music.vercel.app` — official public website.
+- `https://moembarracks.github.io` — secondary testing environment.
+
+The six active Supabase Edge Functions were updated and redeployed with an explicit two-origin allow-list:
+- `pam-founder-activation` — version 3.
+- `pam-founder-dashboard` — version 4.
+- `pam-founder-members` — version 3.
+- `pam-finance-journal` — version 2.
+- `pam-finance-overview` — version 2.
+- `pam-content-rights` — version 11.
+
+Each function now rejects a supplied Origin outside the allow-list and only returns `Access-Control-Allow-Origin` for one of the two approved origins. No wildcard origin was introduced. All six were re-fetched after deployment and confirmed `ACTIVE` with `verify_jwt=true`; source checks confirmed both approved origins and the unapproved-origin guard are present.
+
+This deployment changes browser-origin handling only. It does not grant founder privileges, change database grants/RLS, alter finance logic, or replace JWT and trusted app-metadata role checks. No database schema, Auth setting, secret, or production website code was changed.
+
+### Verification still required
+
+- Execute real browser preflight and authenticated requests from both approved origins.
+- Confirm an unapproved browser origin is rejected.
+- Test normal-user, unconfirmed-user, expired-session, and founder access paths.
+- Verify dashboard, finance, and creator-rights flows end to end.
+- Enable and verify Supabase Auth leaked-password protection.
+- Address the founder-members Auth pagination limit before membership exceeds the current first-page fetch.
+
+The source/deployment verification above is not a substitute for those runtime tests. Keep PR #6 in draft and do not merge the website branch until the remaining release gates pass and the founder approves.
