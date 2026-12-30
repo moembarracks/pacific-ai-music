@@ -8905,25 +8905,34 @@ Prototype notice: This form creates a local registration preview only. It does n
   const q=id=>workbench.querySelector('#'+id);
   const assetInput=q('pam-production-assets'),assetPreview=q('pam-production-assets-preview'),assetStatus=q('pam-production-assets-status');
   const output=q('pam-production-output'),status=q('pam-production-status');
-  let assetUrls=[];
-  assetInput.addEventListener('change',function(){
-   assetUrls.forEach(URL.revokeObjectURL);assetUrls=[];assetPreview.textContent='';
+  let previewTasks=[];
+  assetInput.addEventListener('change',async function(){
+   previewTasks.forEach(task=>task.cancelled=true);previewTasks=[];assetPreview.textContent='';
    const files=Array.from(this.files||[]);
    if(files.length>12){this.value='';assetStatus.textContent='Please select up to 12 reference files.';return;}
-   const bad=files.find(f=>!(/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime))$/.test(f.type))||f.size>100*1024*1024);
-   if(bad){this.value='';assetStatus.textContent='Use image files or MP4, WebM and MOV clips. Each file must be under 100 MB.';return;}
+   const allowedTypes=new Set(['image/png','image/jpeg','image/webp','image/gif','video/mp4','video/webm','video/quicktime']);
+   const bad=files.find(file=>!allowedTypes.has(file.type)||file.size>100*1024*1024);
+   if(bad){this.value='';assetStatus.textContent='Use PNG, JPEG, WebP, GIF, MP4, WebM and MOV files. Each file must be under 100 MB.';return;}
    files.forEach(file=>{
-    const url=URL.createObjectURL(file);assetUrls.push(url);
+    const task={cancelled:false};previewTasks.push(task);
     const tile=document.createElement('div');tile.style.cssText='padding:7px;background:#071426;border:1px solid #39708f;border-radius:8px;min-width:0;';
-    let media;
-    if(file.type.startsWith('video/')){media=document.createElement('video');media.controls=true;media.muted=true;}
-    else{media=document.createElement('img');media.alt=file.name;}
-    media.src=url;media.style.cssText='width:100%;height:100px;object-fit:cover;border-radius:5px;';
     const name=document.createElement('div');name.textContent=file.name;name.style.cssText='font-size:10px;color:#c5d9e8;overflow-wrap:anywhere;margin-top:5px;';
-    tile.append(media,name);assetPreview.append(tile);
+    if(file.type.startsWith('image/')){
+     const media=document.createElement('canvas');media.width=240;media.height=100;media.style.cssText='width:100%;height:100px;object-fit:contain;border-radius:5px;';
+     tile.append(media,name);assetPreview.append(tile);
+     createImageBitmap(file).then(bitmap=>{
+      if(task.cancelled){bitmap.close();return;}
+      const context=media.getContext('2d');
+      if(context){const scale=Math.min(media.width/bitmap.width,media.height/bitmap.height);const width=bitmap.width*scale,height=bitmap.height*scale;context.drawImage(bitmap,(media.width-width)/2,(media.height-height)/2,width,height);}
+      bitmap.close();
+     }).catch(()=>{if(!task.cancelled)name.textContent=file.name+' (preview unavailable)';});
+    }else{
+     const mediaLabel=document.createElement('div');mediaLabel.textContent='Video reference selected';mediaLabel.style.cssText='height:100px;display:flex;align-items:center;justify-content:center;color:#9fc7df;font-size:12px;';
+     tile.append(mediaLabel,name);assetPreview.append(tile);
+    }
    });
-   assetStatus.textContent=files.length+' reference file(s) selected. They are previewed locally only and are not uploaded.';
-  });
+   assetStatus.textContent=files.length+' reference file(s) selected. Image previews are rendered locally; video references are listed without loading executable media URLs.';
+  });  });
   q('pam-production-build').addEventListener('click',function(){
    const title=q('pam-production-title').value.trim()||'Untitled PAM Production';
    const prompt=q('pam-production-prompt').value.trim();
