@@ -50,9 +50,16 @@ if (root) {
     list.innerHTML = works.map((work) => {
       const assets = (work.assets || []).map((asset) =>
         '<div class="pam-rights-asset"><span>' + escapeHtml(asset.original_filename) + ' · ' +
-        escapeHtml(asset.upload_status) + '</span></div>'
+        escapeHtml(asset.upload_status) + ' · v' + escapeHtml(asset.version_number) + '</span>' +
+        (asset.upload_status === "ready"
+          ? '<button type="button" data-preview-asset="' + escapeHtml(asset.id) +
+            '" data-preview-work="' + escapeHtml(work.id) +
+            '" data-preview-mime="' + escapeHtml(asset.mime_type) + '">Secure preview</button>'
+          : '') + '</div>'
       ).join("");
-      const ready = (work.assets || []).some((asset) => asset.upload_status === "ready");
+      const ready = (work.assets || []).some((asset) =>
+        asset.upload_status === "ready" && Number(asset.version_number) === Number(work.current_version)
+      );
       let actions = "";
       if (work.status === "draft") {
         actions += '<label class="pam-rights-file-label">Upload original file<input type="file" data-upload-for="' + work.id + '" accept="audio/*,video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp,application/pdf"></label>';
@@ -68,7 +75,7 @@ if (root) {
         '</p><p class="pam-rights-permissions">Stream: ' + (work.allow_stream ? "Yes" : "No") +
         ' · Download: ' + (work.allow_download ? "Yes" : "No") +
         ' · External sharing: ' + (work.allow_external_share ? "Yes" : "No") + '</p>' +
-        assets + actions + '</article>';
+        assets + '<div class="pam-rights-player" aria-live="polite"></div>' + actions + '</article>';
     }).join("");
 
     list.querySelectorAll("[data-upload-for]").forEach((input) => input.addEventListener("change", async (event) => {
@@ -89,6 +96,75 @@ if (root) {
         await loadWorks();
       } catch (error) {
         setStatus(error.message || "Upload failed. The file remains unreleased.", true);
+      }
+    }));
+
+    list.querySelectorAll("[data-preview-asset]").forEach((button) => button.addEventListener("click", async () => {
+      const card = button.closest(".pam-rights-work");
+      const player = card?.querySelector(".pam-rights-player");
+      if (!player) return;
+      button.disabled = true;
+      player.textContent = "Requesting a short-lived protected preview link…";
+      try {
+        const getLink = () => call("get_asset_url", {
+          work_id: button.dataset.previewWork,
+          asset_id: button.dataset.previewAsset,
+          access_action: "stream"
+        });
+        const result = await getLink();
+        const mime = button.dataset.previewMime || "";
+        let media;
+        if (mime.startsWith("audio/")) {
+          media = document.createElement("audio");
+          media.controls = true;
+          media.preload = "metadata";
+        } else if (mime.startsWith("video/")) {
+          media = document.createElement("video");
+          media.controls = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+          media.style.maxWidth = "100%";
+        } else if (mime.startsWith("image/")) {
+          media = document.createElement("img");
+          media.alt = "Protected creator asset preview";
+          media.style.maxWidth = "100%";
+          media.style.height = "auto";
+        } else if (mime === "application/pdf") {
+          media = document.createElement("iframe");
+          media.title = "Protected PDF preview";
+          media.style.width = "100%";
+          media.style.minHeight = "420px";
+          media.setAttribute("sandbox", "allow-same-origin");
+        } else {
+          throw new Error("This file type cannot be previewed here.");
+        }
+        media.src = result.signed_url;
+        player.replaceChildren(media);
+        if (media instanceof HTMLMediaElement) {
+          let refreshed = false;
+          media.addEventListener("error", async () => {
+            if (refreshed) return;
+            refreshed = true;
+            const resumeAt = Number.isFinite(media.currentTime) ? media.currentTime : 0;
+            try {
+              const renewed = await getLink();
+              media.src = renewed.signed_url;
+              media.addEventListener("loadedmetadata", () => {
+                if (resumeAt > 0 && Number.isFinite(media.duration)) {
+                  try { media.currentTime = Math.min(resumeAt, media.duration); } catch (_) {}
+                }
+              }, { once: true });
+            } catch (_) {
+              player.textContent = "The protected preview expired or could not be renewed. Select Secure preview to request a new link.";
+            }
+          });
+        }
+        setStatus("Protected preview opened. Its access link is temporary and is not a public media URL.");
+      } catch (error) {
+        player.textContent = error.message || "Protected preview could not be opened.";
+        setStatus(error.message || "Protected preview failed.", true);
+      } finally {
+        button.disabled = false;
       }
     }));
 

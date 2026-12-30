@@ -1,0 +1,24 @@
+name: PAM protected media UI syntax check
+
+on:
+  pull_request:
+    paths:
+      - "pam-content-rights.js"
+      - ".github/workflows/pam-protected-media-ui-check.yml"
+  push:
+    branches:
+      - "fix/protected-media-release-security-20261230"
+    paths:
+      - "pam-content-rights.js"
+      - ".github/workflows/pam-protected-media-ui-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check browser module syntax
+        run: node --input-type=module --check < pam-content-rights.js
