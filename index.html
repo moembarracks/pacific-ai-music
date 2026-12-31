@@ -9104,10 +9104,21 @@ Prototype notice: This form creates a local registration preview only. It does n
  panel.dataset.global40='1';
  const tools=document.createElement('div');
  tools.className='alathreem-global-tools';
- tools.innerHTML=
-  '<div><label for="alathreem-language">YOUR RESPONSE LANGUAGE</label><select id="alathreem-language"><option value="en">English</option><option value="tpi">Tok Pisin</option><option value="ho">Hiri Motu</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option></select></div>'+
-  '<div class="alathreem-global-row"><button type="button" id="alathreem-quick-search">Find a PAM service</button><button type="button" id="alathreem-quick-help">Creator help</button></div>'+
-  '<div><label for="alathreem-translate-source">GLOBAL TRANSLATOR</label><textarea id="alathreem-translate-source" maxlength="5000" placeholder="Paste text to translate..."></textarea><div class="alathreem-global-row"><button type="button" id="alathreem-translate">Translate text</button><button type="button" id="alathreem-copy-translation">Copy translation</button></div><p class="alathreem-global-status" id="alathreem-global-status" role="status">Choose a language. Live AI answers and translation require PAM&#39;s secure AI service connection; no translation is fabricated offline.</p><textarea id="alathreem-translate-result" maxlength="6000" readonly aria-label="Translation result" placeholder="Verified service output will appear here."></textarea></div>';
+ const group=document.createElement('div');
+ const languageLabel=document.createElement('label');languageLabel.htmlFor='alathreem-language';languageLabel.textContent='YOUR RESPONSE LANGUAGE';
+ const languageSelect=document.createElement('select');languageSelect.id='alathreem-language';
+ [['en','English'],['tpi','Tok Pisin'],['ho','Hiri Motu'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['fr','Français'],['es','Español'],['pt','Português'],['zh','中文'],['ja','日本語'],['ko','한국어'],['ar','العربية'],['hi','हिन्दी'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['th','ไทย'],['tl','Filipino'],['vi','Tiếng Việt'],['sw','Kiswahili']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;languageSelect.appendChild(option);});
+ group.append(languageLabel,languageSelect);tools.appendChild(group);
+ const quick=document.createElement('div');quick.className='alathreem-global-row';
+ [['alathreem-quick-search','Find a PAM service'],['alathreem-quick-help','Creator help']].forEach(([id,label])=>{const button=document.createElement('button');button.type='button';button.id=id;button.textContent=label;quick.appendChild(button);});tools.appendChild(quick);
+ const translator=document.createElement('div');
+ const translatorLabel=document.createElement('label');translatorLabel.htmlFor='alathreem-translate-source';translatorLabel.textContent='GLOBAL TRANSLATOR';
+ const sourceArea=document.createElement('textarea');sourceArea.id='alathreem-translate-source';sourceArea.maxLength=5000;sourceArea.placeholder='Paste text to translate...';
+ const actions=document.createElement('div');actions.className='alathreem-global-row';
+ [['alathreem-translate','Translate text'],['alathreem-copy-translation','Copy translation']].forEach(([id,label])=>{const button=document.createElement('button');button.type='button';button.id=id;button.textContent=label;actions.appendChild(button);});
+ const note=document.createElement('p');note.className='alathreem-global-status';note.id='alathreem-global-status';note.setAttribute('role','status');note.textContent="Choose a language. Live AI answers and translation require PAM's secure AI service connection; no translation is fabricated offline.";
+ const resultArea=document.createElement('textarea');resultArea.id='alathreem-translate-result';resultArea.maxLength=6000;resultArea.readOnly=true;resultArea.setAttribute('aria-label','Translation result');resultArea.placeholder='Verified service output will appear here.';
+ translator.append(translatorLabel,sourceArea,actions,note,resultArea);tools.appendChild(translator);
  const controls=document.getElementById('alathreem-controls');
  if(controls)panel.insertBefore(tools,controls);
  const language=document.getElementById('alathreem-language');
