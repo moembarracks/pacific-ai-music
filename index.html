@@ -6909,6 +6909,7 @@ Prototype notice: This form creates a local registration preview only. It does n
     }
 
     const preview = document.getElementById("pam22-status");
+    preview.style.whiteSpace = "pre-line";
     preview.textContent =
       "Registration preview prepared!\n" +
       "Creator: " + name + "\n" +
@@ -8273,6 +8274,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   html+='<strong>Missing internal link targets:</strong> '+(missing.length?missing.map(esc).join(', '):'None found')+'<br>';
   html+='<strong>Inline script syntax:</strong> '+(syntax.length?syntax.map(esc).join('<br>'):'No syntax errors detected')+'<br><br>';
   html+='<strong>Result:</strong> '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.');
+  output.style.whiteSpace='pre-line';
   output.textContent=html.replace(/<br\s*\\/?\s*>/gi,'\n').replace(/<\\/?strong>/gi,'');
  });
 })();
