@@ -8265,7 +8265,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   </div>
   <div class="pam-audit-panel">
    <h3>Run PAM's First Browser Quality Check</h3>
-   <p class="pam-ready-intro">This test checks the page currently loaded in your browser for duplicate element IDs, internal links pointing to missing IDs and JavaScript syntax errors that the browser reports.</p>
+   <p class="pam-ready-intro">This check reviews duplicate element IDs and internal links on the page currently loaded in your browser. It does not parse or execute JavaScript; script syntax must be verified by automated CI checks.</p>
    <button class="pam-audit-btn" id="pam-run-browser-audit" type="button">RUN BROWSER QUALITY CHECK</button>
    <div class="pam-audit-result" id="pam-browser-audit-result" role="status" aria-live="polite">Ready. Press the button to run the checks on this page.</div>
    <p class="pam-audit-note">Important: this is a first-pass browser check, not a complete security, accessibility, payment, backend or legal audit. It checks the page loaded on your device and does not change or save website data.</p>
@@ -8287,18 +8287,18 @@ Prototype notice: This form creates a local registration preview only. It does n
   const missing=[...new Set(links.map(a=>decodeURIComponent(a.getAttribute('href').slice(1))).filter(id=>id&&!document.getElementById(id)))];
   const scripts=[...document.scripts].filter(s=>!s.src&&s.textContent.trim());
   const syntax=[];
-  scripts.forEach((s,i)=>{try{new Function(s.textContent);}catch(e){syntax.push('Inline script '+(i+1)+': '+e.message);}});
+  const syntaxCheck='Not run in the browser; use automated CI syntax checks.';
   const lines=[
    'Browser check completed.',
    'Elements with IDs checked: '+ids.length,
    'Internal links checked: '+links.length,
-   'Inline scripts syntax-checked: '+scripts.length,
+   'Inline scripts found: '+scripts.length,
    '',
    'Duplicate IDs: '+(duplicates.length?duplicates.map(([id,n])=>String(id)+' ('+n+' times)').join(', '):'None found'),
    'Missing internal link targets: '+(missing.length?missing.map(String).join(', '):'None found'),
-   'Inline script syntax: '+(syntax.length?syntax.map(String).join('\n'):'No syntax errors detected'),
+   'Inline script syntax: '+syntaxCheck,
    '',
-   'Result: '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.')
+   'Result: '+(duplicates.length||missing.length?'Review the findings above.':'No issues detected by these limited checks.')
   ];
   output.style.whiteSpace='pre-line';
   output.textContent=lines.join('\n');
