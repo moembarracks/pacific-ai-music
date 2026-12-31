@@ -8286,14 +8286,20 @@ Prototype notice: This form creates a local registration preview only. It does n
   const scripts=[...document.scripts].filter(s=>!s.src&&s.textContent.trim());
   const syntax=[];
   scripts.forEach((s,i)=>{try{new Function(s.textContent);}catch(e){syntax.push('Inline script '+(i+1)+': '+e.message);}});
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let html='<strong>Browser check completed.</strong><br>Elements with IDs checked: '+ids.length+'<br>Internal links checked: '+links.length+'<br>Inline scripts syntax-checked: '+scripts.length+'<br><br>';
-  html+='<strong>Duplicate IDs:</strong> '+(duplicates.length?duplicates.map(([id,n])=>esc(id)+' ('+n+' times)').join(', '):'None found')+'<br>';
-  html+='<strong>Missing internal link targets:</strong> '+(missing.length?missing.map(esc).join(', '):'None found')+'<br>';
-  html+='<strong>Inline script syntax:</strong> '+(syntax.length?syntax.map(esc).join('<br>'):'No syntax errors detected')+'<br><br>';
-  html+='<strong>Result:</strong> '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.');
+  const lines=[
+   'Browser check completed.',
+   'Elements with IDs checked: '+ids.length,
+   'Internal links checked: '+links.length,
+   'Inline scripts syntax-checked: '+scripts.length,
+   '',
+   'Duplicate IDs: '+(duplicates.length?duplicates.map(([id,n])=>String(id)+' ('+n+' times)').join(', '):'None found'),
+   'Missing internal link targets: '+(missing.length?missing.map(String).join(', '):'None found'),
+   'Inline script syntax: '+(syntax.length?syntax.map(String).join('\n'):'No syntax errors detected'),
+   '',
+   'Result: '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.')
+  ];
   output.style.whiteSpace='pre-line';
-  output.textContent=html.replace(/<br\s*\\/?\s*>/gi,'\n').replace(/<\\/?strong>/gi,'');
+  output.textContent=lines.join('\n');
  });
 })();
 </script>
