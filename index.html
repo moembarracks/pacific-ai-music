@@ -9704,33 +9704,33 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   gate.hidden=allowed;workspace.hidden=!allowed;
   status.textContent=allowed?'Founder access verified':'Founder sign-in required';
   status.style.color=allowed?'#7ce7a5':'#f4c85a';
-  if(!allowed){$('pam-finance-centre-kpis').innerHTML='';return;}
+  if(!allowed){$('pam-finance-centre-kpis').replaceChildren();return;}
   loadOverview();
  }
- function cards(items){
-  if(!items.length)return '<p style="color:#a9c2d3;">No records yet. Nothing has been fabricated.</p>';
-  return items;
- }
+ function addLine(target,text,tag='p'){const node=document.createElement(tag);node.textContent=String(text??'');target.appendChild(node);return node;}
  function render(data){
   const totals=Array.isArray(data.journal_totals)?data.journal_totals:[];
   const journalCount=totals.reduce((n,x)=>n+Number(x.journal_count||0),0);
-  const kpi=(label,value,sub='')=>'<article style="padding:13px;border:1px solid #315873;border-radius:11px;background:#102a42;"><div style="font-size:11px;color:#9fb8ca;">'+label+'</div><div style="font-size:23px;font-weight:800;color:#fff;margin:5px 0;">'+value+'</div><div style="font-size:11px;color:#8ba9bf;">'+sub+'</div></article>';
-  $('pam-finance-centre-kpis').innerHTML=[
-   kpi('Posted journals',journalCount,'Verified ledger records'),
-   kpi('Accounting periods',(data.periods||[]).length,'Open and closed periods'),
-   kpi('Chart of accounts',(data.accounts||[]).length,'Account codes configured'),
-   kpi('Payroll records',Number(data.payroll_record_count||0),'Private payroll register')
-  ].join('')+totals.map(x=>kpi('Posted journal totals · '+escape(x.currency),money(x.debit_minor,x.currency),Number(x.journal_count||0)+' journals · balanced debits / credits')).join('');
-  const periods=data.periods||[];
-  $('pam-finance-centre-periods').innerHTML=cards(periods.length?'<ul style="padding-left:18px;margin:0;">'+periods.map(p=>'<li style="margin:7px 0;">'+escape(p.period_code)+' · '+escape(p.starts_on)+' to '+escape(p.ends_on)+' · <strong>'+escape(p.status)+'</strong></li>').join('')+'</ul>':'');
-  const accounts=data.accounts||[];
-  $('pam-finance-centre-accounts').innerHTML=cards(accounts.length?'<div style="max-height:250px;overflow:auto;">'+accounts.map(a=>'<div style="padding:7px 0;border-bottom:1px solid #25445c;">'+escape(a.account_code)+' · '+escape(a.account_name)+' <small style="color:#91adc2;">('+escape(a.account_type)+' / '+(a.active?'active':'inactive')+')</small></div>').join('')+'</div>':'');
-  const journals=data.recent_journals||[];
-  $('pam-finance-centre-journals').innerHTML=cards(journals.length?'<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px;"><thead><tr style="text-align:left;color:#8edff2;"><th style="padding:8px;">Date / reference</th><th style="padding:8px;">Description</th><th style="padding:8px;">Currency</th><th style="padding:8px;">Debit</th><th style="padding:8px;">Status</th></tr></thead><tbody>'+journals.map(j=>'<tr style="border-top:1px solid #25445c;"><td style="padding:8px;">'+escape(j.journal_date)+'<br>'+escape(j.journal_number)+'</td><td style="padding:8px;">'+escape(j.description)+'</td><td style="padding:8px;">'+escape(j.currency)+'</td><td style="padding:8px;">'+money(j.debit_minor,j.currency)+'</td><td style="padding:8px;">'+escape(j.status)+'</td></tr>').join('')+'</tbody></table>':'');
-  const budgets=data.budgets||[];
-  $('pam-finance-centre-budgets').innerHTML=cards(budgets.length?budgets.map(b=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(b.budget_name)+'</strong><br>'+money(b.amount_minor,b.currency)+' · '+escape(b.status)+' · '+escape(b.period_type)+'</div>').join(''):'');
-  const expenses=data.expense_requests||[];
-  $('pam-finance-centre-expenses').innerHTML=cards(expenses.length?expenses.map(e=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(e.request_number)+' · '+escape(e.payee_name)+'</strong><br>'+money(e.amount_minor,e.currency)+' · '+escape(e.status)+'<br><small style="color:#9fb8ca;">'+escape(e.business_purpose)+'</small></div>').join(''):'');
+  const kpis=$('pam-finance-centre-kpis');kpis.replaceChildren();
+  [['Posted journals',journalCount,'Verified ledger records'],['Accounting periods',(data.periods||[]).length,'Open and closed periods'],['Chart of accounts',(data.accounts||[]).length,'Account codes configured'],['Payroll records',Number(data.payroll_record_count||0),'Private payroll register']].forEach(([label,value,note])=>{
+   const card=document.createElement('article');card.style.cssText='padding:13px;border:1px solid #315873;border-radius:11px;background:#102a42;';
+   const title=addLine(card,label,'div');title.style.cssText='font-size:11px;color:#9fb8ca;';
+   const amount=addLine(card,value,'div');amount.style.cssText='font-size:23px;font-weight:800;color:#fff;margin:5px 0;';
+   const detail=addLine(card,note,'div');detail.style.cssText='font-size:11px;color:#8ba9bf;';kpis.appendChild(card);
+  });
+  totals.forEach(x=>addLine(kpis,'Posted journal totals · '+String(x.currency??'')+' · '+money(x.debit_minor,x.currency)+' · '+Number(x.journal_count||0)+' journals · balanced debits / credits'));
+  const periods=$('pam-finance-centre-periods');periods.replaceChildren();
+  (data.periods||[]).forEach(p=>addLine(periods,String(p.period_code??'')+' · '+String(p.starts_on??'')+' to '+String(p.ends_on??'')+' · '+String(p.status??'')));
+  if(!(data.periods||[]).length)addLine(periods,'No records yet. Nothing has been fabricated.');
+  const accounts=$('pam-finance-centre-accounts');accounts.replaceChildren();
+  (data.accounts||[]).forEach(a=>addLine(accounts,String(a.account_code??'')+' · '+String(a.account_name??'')+' ('+String(a.account_type??'')+' / '+(a.active?'active':'inactive')+')'));
+  if(!(data.accounts||[]).length)addLine(accounts,'No records yet. Nothing has been fabricated.');
+  const journals=$('pam-finance-centre-journals');journals.replaceChildren();
+  (data.recent_journals||[]).forEach(j=>addLine(journals,String(j.journal_date??'')+' · '+String(j.journal_number??'')+' · '+String(j.description??'')+' · '+String(j.currency??'')+' · '+money(j.debit_minor,j.currency)+' · '+String(j.status??'')));
+  const budgets=$('pam-finance-centre-budgets');budgets.replaceChildren();
+  (data.budgets||[]).forEach(b=>addLine(budgets,String(b.budget_name??'')+' · '+money(b.amount_minor,b.currency)+' · '+String(b.status??'')+' · '+String(b.period_type??'')));
+  const expenses=$('pam-finance-centre-expenses');expenses.replaceChildren();
+  (data.expense_requests||[]).forEach(e=>addLine(expenses,String(e.request_number??'')+' · '+String(e.payee_name??'')+' · '+money(e.amount_minor,e.currency)+' · '+String(e.status??'')+' · '+String(e.business_purpose??'')));
   $('pam-finance-centre-generated').textContent='Verified backend snapshot generated: '+new Date(data.generated_at).toLocaleString();
  }
  async function loadOverview(){
