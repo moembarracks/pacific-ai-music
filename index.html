@@ -7239,13 +7239,18 @@ Prototype notice: This form creates a local registration preview only. It does n
  const key='pam25CreatorRightsDrafts';
  const $=id=>root.querySelector('#'+id);
  const clean=value=>String(value||'').trim();
- const safe=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let drafts=[];
  try{const parsed=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(parsed))drafts=parsed;}catch(e){drafts=[];}
  function render(){
-  const box=$('pam25-records');
-  if(!drafts.length){box.innerHTML='<p>No local drafts saved on this device.</p>';return;}
-  box.innerHTML=drafts.map((d,i)=>'<div class="p25-record"><strong>'+safe(d.work)+'</strong><p>'+safe(d.creator)+' · '+safe(d.role)+'</p><small>Saved '+safe(d.savedAt)+'</small></div>').join('');
+  const box=$('pam25-records');box.replaceChildren();
+  if(!drafts.length){const empty=document.createElement('p');empty.textContent='No local drafts saved on this device.';box.appendChild(empty);return;}
+  drafts.forEach(d=>{
+   const card=document.createElement('div');card.className='p25-record';
+   const work=document.createElement('strong');work.textContent=String(d?.work??'');
+   const creator=document.createElement('p');creator.textContent=String(d?.creator??'')+' · '+String(d?.role??'');
+   const saved=document.createElement('small');saved.textContent='Saved '+String(d?.savedAt??'');
+   card.append(work,creator,saved);box.appendChild(card);
+  });
  }
  $('pam25-rights-form').addEventListener('submit',function(e){
   e.preventDefault();
@@ -8295,7 +8300,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   let cityTimer = null;
   let requestNumber = 0;
   const setOptions = (select, items, placeholder, valueKey, labelKey) => {
-    select.innerHTML = "";
+    select.replaceChildren();
     const first = document.createElement("option");
     first.value = "";
     first.textContent = placeholder;
@@ -8323,7 +8328,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   country.addEventListener("change", async function () {
     const code = country.value;
     city.value = "";
-    suggestions.innerHTML = "";
+    suggestions.replaceChildren();
     region.disabled = true;
     setOptions(region, [], code ? "Loading administrative areas…" : "Select a country first", "id", "name");
     if (!code) return;
@@ -8349,7 +8354,7 @@ Prototype notice: This form creates a local registration preview only. It does n
     clearTimeout(cityTimer);
     const query = city.value.trim();
     const code = country.value;
-    suggestions.innerHTML = "";
+    suggestions.replaceChildren();
     if (!code || query.length < 2) return;
     const key = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
     const normalized = key(query);
