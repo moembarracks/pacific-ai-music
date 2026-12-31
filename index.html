@@ -7824,9 +7824,11 @@ Prototype notice: This form creates a local registration preview only. It does n
   doc.title='PAM print';
   const style=doc.createElement('style');
   style.textContent='@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}';
-  const image=doc.createElement('img');image.src=data;image.alt='PAM prepared image';
+  const image=doc.createElement('img');image.alt='PAM prepared image';
+  image.onload=()=>{win.focus();win.print();};
+  image.onerror=()=>{say('Unable to prepare the image for printing. Please try again.');win.close();};
   doc.head.appendChild(style);doc.body.appendChild(image);
-  win.addEventListener('load',()=>win.print(),{once:true});
+  image.src=data;
  });
 })();
 </script>
