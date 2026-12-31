@@ -6908,13 +6908,14 @@ Prototype notice: This form creates a local registration preview only. It does n
       return;
     }
 
-    document.getElementById("pam22-status").innerHTML =
-      "<strong style='color:#00d9ff;'>Registration preview prepared!</strong><br>" +
-      "Creator: " + escapeText(name) + "<br>" +
-      "Country: " + escapeText(country) + "<br>" +
-      "Genre: " + escapeText(genre) + "<br>" +
-      "Email: " + escapeText(email) +
-      "<br><br>This is a preview only. No account has been created.";
+    const preview = document.getElementById("pam22-status");
+    preview.textContent =
+      "Registration preview prepared!\\n" +
+      "Creator: " + name + "\\n" +
+      "Country: " + country + "\\n" +
+      "Genre: " + genre + "\\n" +
+      "Email: " + email +
+      "\\n\\nThis is a preview only. No account has been created.";
   });
 
   function escapeText(value) {
@@ -8272,7 +8273,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   html+='<strong>Missing internal link targets:</strong> '+(missing.length?missing.map(esc).join(', '):'None found')+'<br>';
   html+='<strong>Inline script syntax:</strong> '+(syntax.length?syntax.map(esc).join('<br>'):'No syntax errors detected')+'<br><br>';
   html+='<strong>Result:</strong> '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.');
-  output.innerHTML=html;
+  output.textContent=html.replace(/<br\\s*\\/?\\s*>/gi,'\\n').replace(/<\\/?strong>/gi,'');
  });
 })();
 </script>
