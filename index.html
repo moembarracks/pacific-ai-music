@@ -7815,8 +7815,21 @@ Prototype notice: This form creates a local registration preview only. It does n
  $('pam-rdp-reset').addEventListener('click',()=>{$('pam-rdp-mode').value='restore';$('pam-rdp-brightness').value='100';$('pam-rdp-contrast').value='115';$('pam-rdp-saturation').value='110';$('pam-rdp-warmth').value='0';$('pam-rdp-caption').value='';if(source)draw();else say('Adjustments reset. Choose an image to begin.');});
  ['pam-rdp-mode','pam-rdp-brightness','pam-rdp-contrast','pam-rdp-saturation','pam-rdp-warmth','pam-rdp-caption','pam-rdp-caption-colour'].forEach(id=>$(id).addEventListener('change',()=>{if(source)draw();}));
  download.addEventListener('click',()=>{if(!source||!resultReady)return;canvas.toBlob(blob=>{if(!blob){say('PNG export failed. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pam-restored-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);say('PNG downloaded at the source image pixel dimensions.');},'image/png');});
- print.addEventListener('click',()=>{if(!source||!resultReady)return;const data=canvas.toDataURL('image/png'),win=window.open('','_blank');if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}win.document.write('<!doctype html><html><head><title>PAM print</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="'+data+'" alt="PAM prepared image"><script>window.onload=function(){window.print();};<\\/script>
-
+ print.addEventListener('click',()=>{
+  if(!source||!resultReady)return;
+  const data=canvas.toDataURL('image/png');
+  const win=window.open('','_blank');
+  if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}
+  const doc=win.document;
+  doc.title='PAM print';
+  const style=doc.createElement('style');
+  style.textContent='@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}';
+  const image=doc.createElement('img');image.src=data;image.alt='PAM prepared image';
+  doc.head.appendChild(style);doc.body.appendChild(image);
+  win.addEventListener('load',()=>win.print(),{once:true});
+ });
+})();
+</script>
 <!-- PAM UPGRADE 31.0 START: MASTER FEATURE & POLICY INTEGRATION CENTRE -->
 <section id="pam31" aria-labelledby="pam31-title" style="background:linear-gradient(145deg,#071426,#0b2038);color:#f4f8ff;padding:48px 18px;font-family:Arial,sans-serif;border-top:1px solid #24516d">
  <div style="max-width:1120px;margin:auto">
