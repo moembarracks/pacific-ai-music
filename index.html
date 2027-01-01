@@ -3938,6 +3938,7 @@ function pamSendAI() {
    stopAudioPreview();audioBuffer=null;audioPlay.disabled=true;audioPreview.style.display='none';
    if(!selected)return;
    if(!selected.type||!selected.type.toLowerCase().startsWith('audio/')){audioStatus.textContent='Please choose a recognised audio file. The preview accepts audio media only.';audioPreview.style.display='block';return;}
+   if(selected.size>10*1024*1024){audioStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';audioPreview.style.display='block';return;}
    if(!AudioContextClass){audioStatus.textContent='Audio preview is not supported by this browser.';audioPreview.style.display='block';return;}
    audioStatus.textContent='Preparing a local audio preview…';audioPreview.style.display='block';
    try{
@@ -3990,6 +3991,7 @@ function pamSendAI() {
   }
   convertButton.addEventListener('click',async()=>{
    const file=convertFile.files&&convertFile.files[0];if(!file){convertStatus.textContent='Please choose an audio file first.';return;}
+   if(file.size>10*1024*1024){convertStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';return;}
    convertButton.disabled=true;convertDownload.style.display='none';convertStatus.textContent='Reading and converting your audio…';
    try{
     const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)throw new Error('This browser does not support audio conversion.');
