@@ -6940,9 +6940,13 @@ Prototype notice: This form creates a local registration preview only. It does n
   });
 
   function escapeText(value) {
-    const element = document.createElement("span");
-    element.textContent = value;
-    return element.innerHTML;
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
   }
 })();
 </script>
