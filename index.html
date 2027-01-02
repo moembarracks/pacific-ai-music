@@ -3931,41 +3931,68 @@ function pamSendAI() {
   root.querySelector('#iks-assist-plan').addEventListener('click',()=>{const device=root.querySelector('#iks-assist-device').value,space=root.querySelector('#iks-assist-space').value,gear=root.querySelector('#iks-assist-equipment').value,goal=root.querySelector('#iks-assist-goal').value;const tips=[];tips.push('YOUR RECORDING SETUP\nDevice: '+device+' | Location: '+space+' | Equipment: '+gear);tips.push('SET UP A QUIET RECORDING SPACE\nChoose the quietest small room available. Soft furnishings, curtains or blankets can reduce room echo. Turn off fans or noisy appliances where possible. Keep the microphone away from wind and handling noise.');if(gear==='Phone only'||gear==='Phone and earphones'||gear==='Phone and external microphone'){tips.push('PHONE RECORDING\nPlace the phone on a stable surface or stand. Record a short test first. Keep a consistent distance from the microphone and avoid covering it. Use earphones to listen to backing music so it does not leak into the vocal recording.');}else{tips.push('MICROPHONE RECORDING\nUse headphones to prevent backing-track bleed. Set input gain so loud singing does not distort. Record a test and listen back before the full take.');}if(goal==='Record clear vocals'||goal==='Complete the whole song from start to finish'){tips.push('VOCAL TAKES\nRecord the lead vocal in short sections. Do two or three takes, keep the best performance, then record harmonies separately. Do not imitate another artist’s voice without permission.');}if(goal==='Create a beat and backing music'||goal==='Arrange a complete song'||goal==='Complete the whole song from start to finish'){tips.push('ARRANGEMENT\nStart with a simple drum groove and bass. Add chords and one main melodic part. Build an intro, verse, chorus and bridge. Leave space for the singer; avoid adding every instrument at once.');}if(goal==='Build vocal harmonies'||goal==='Complete the whole song from start to finish'){tips.push('HARMONIES\nRecord each harmony part separately while listening to the lead vocal. Keep the lead strongest and place backing parts lower in the mix.');}if(goal==='Mix and master my song'||goal==='Complete the whole song from start to finish'){tips.push('MIX AND EXPORT\nBalance vocal and instruments first. Reduce muddy low-mid frequencies carefully, add only light effects, and check the song on earphones and a phone speaker. Keep an uncompressed WAV master and make an MP3 copy for sharing.');}tips.push('SAVE YOUR WORK\nKeep the original recordings and project files in at least two safe places when possible. Only upload material you own or have permission to use.');const out=root.querySelector('#iks-assist-result');out.textContent=tips.join('\n\n');out.style.display='block';});
   const file=root.querySelector('#iks-project-file'),audioPreview=root.querySelector('#iks-audio-preview'),audioPlay=root.querySelector('#iks-audio-play'),audioStop=root.querySelector('#iks-audio-stop'),audioStatus=root.querySelector('#iks-audio-status');
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  let audioContext=null,audioBuffer=null,audioSource=null,loadSequence=0;
-  function stopAudioPreview(){if(audioSource){try{audioSource.stop();}catch(e){}audioSource.disconnect();audioSource=null;}audioStop.disabled=true;audioPlay.disabled=!audioBuffer;audioPlay.textContent='▶ Play audio reference';}
+  const MAX_PREVIEW_BYTES=10*1024*1024,MAX_PREVIEW_SECONDS=120;
+  let audioContext=null,audioBuffer=null,audioSource=null,loadSequence=0,playSequence=0,audioPageActive=true;
+  function getAudioContext(){
+   if(!AudioContextClass)throw new Error('Audio preview is not supported by this browser.');
+   if(!audioContext||audioContext.state==='closed')audioContext=new AudioContextClass();
+   return audioContext;
+  }
+  function stopAudioPreview(){
+   playSequence++;
+   const source=audioSource;audioSource=null;
+   if(source){source.onended=null;try{source.stop();}catch(e){}try{source.disconnect();}catch(e){}}
+   audioStop.disabled=true;audioPlay.disabled=!audioBuffer||!audioPageActive;audioPlay.textContent='▶ Play audio reference';
+  }
   file.addEventListener('change',async()=>{
    const selected=file.files&&file.files[0],sequence=++loadSequence;
    stopAudioPreview();audioBuffer=null;audioPlay.disabled=true;audioPreview.style.display='none';
    if(!selected)return;
    if(!selected.type||!selected.type.toLowerCase().startsWith('audio/')){audioStatus.textContent='Please choose a recognised audio file. The preview accepts audio media only.';audioPreview.style.display='block';return;}
-   if(selected.size>10*1024*1024){audioStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';audioPreview.style.display='block';return;}
+   if(selected.size>MAX_PREVIEW_BYTES){audioStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';audioPreview.style.display='block';return;}
    if(!AudioContextClass){audioStatus.textContent='Audio preview is not supported by this browser.';audioPreview.style.display='block';return;}
    audioStatus.textContent='Preparing a local audio preview…';audioPreview.style.display='block';
    try{
-    if(!audioContext)audioContext=new AudioContextClass();
-    const bytes=await selected.arrayBuffer();
-    const decoded=await audioContext.decodeAudioData(bytes);
-    if(sequence!==loadSequence)return;
+    const context=getAudioContext(),bytes=await selected.arrayBuffer();
+    if(sequence!==loadSequence||!audioPageActive)return;
+    const decoded=await context.decodeAudioData(bytes);
+    if(sequence!==loadSequence||!audioPageActive||context!==audioContext)return;
+    if(!Number.isFinite(decoded.duration)||decoded.duration>MAX_PREVIEW_SECONDS){
+     audioBuffer=null;audioStatus.textContent='For reliable mobile playback, choose an audio reference no longer than 2 minutes.';return;
+    }
     audioBuffer=decoded;audioPlay.disabled=false;
     audioStatus.textContent='Audio ready. Playback stays in this browser and is not uploaded.';
    }catch(e){
-    if(sequence!==loadSequence)return;
-    audioBuffer=null;audioStatus.textContent='This audio file could not be decoded by your browser. Try another supported audio format.';
+    if(sequence!==loadSequence||!audioPageActive)return;
+    audioBuffer=null;audioPlay.disabled=true;
+    audioStatus.textContent='This audio file could not be prepared by your browser. Try another supported audio format.';
    }
   });
   audioPlay.addEventListener('click',async()=>{
-   if(!audioBuffer||!audioContext)return;
+   if(!audioBuffer||!audioPageActive)return;
+   const buffer=audioBuffer;
    stopAudioPreview();
+   const playRequest=++playSequence;
    try{
-    if(audioContext.state==='suspended')await audioContext.resume();
-    const source=audioContext.createBufferSource();source.buffer=audioBuffer;source.connect(audioContext.destination);
+    const context=getAudioContext();
+    if(context.state==='suspended')await context.resume();
+    if(playRequest!==playSequence||!audioPageActive||buffer!==audioBuffer||context!==audioContext||context.state==='closed')return;
+    const source=context.createBufferSource();source.buffer=buffer;source.connect(context.destination);
     audioSource=source;audioStop.disabled=false;audioPlay.disabled=true;audioPlay.textContent='Playing…';
-    source.onended=()=>{if(audioSource===source){source.disconnect();audioSource=null;audioStop.disabled=true;audioPlay.disabled=false;audioPlay.textContent='▶ Play audio reference';}};
+    source.onended=()=>{if(audioSource===source){audioSource=null;try{source.disconnect();}catch(e){}audioStop.disabled=true;audioPlay.disabled=!audioBuffer||!audioPageActive;audioPlay.textContent='▶ Play audio reference';}};
     source.start();
-   }catch(e){stopAudioPreview();audioStatus.textContent='Unable to play this audio preview. Please try again.';}
+   }catch(e){
+    if(playRequest===playSequence){stopAudioPreview();audioStatus.textContent='Unable to play this audio preview. Please try again.';}
+   }
   });
   audioStop.addEventListener('click',stopAudioPreview);
-  window.addEventListener('pagehide',()=>{stopAudioPreview();if(audioContext&&audioContext.state!=='closed')audioContext.close();},{once:true});
+  window.addEventListener('pagehide',()=>{
+   audioPageActive=false;loadSequence++;stopAudioPreview();audioBuffer=null;audioPlay.disabled=true;
+   if(audioContext&&audioContext.state!=='closed'){const context=audioContext;audioContext=null;context.close().catch(()=>{});}
+  });
+  window.addEventListener('pageshow',event=>{
+   if(event.persisted){audioPageActive=true;audioPlay.disabled=!audioBuffer;audioStatus.textContent=audioBuffer?'Audio ready. Playback stays in this browser and is not uploaded.':'Choose an audio file to prepare a local preview.';}
+  });
   function render(){const list=root.querySelector('#iks-project-list');let items=[];try{items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');}catch(e){}list.textContent='';if(!items.length){list.textContent='No saved drafts yet.';return;}items.forEach((p,i)=>{const card=document.createElement('div');card.className='iks-project';const h=document.createElement('strong');h.textContent=p.name;const d=document.createElement('p');d.className='iks-muted';d.textContent=p.notes;const del=document.createElement('button');del.type='button';del.className='iks-primary';del.textContent='Delete draft';del.addEventListener('click',()=>{items.splice(i,1);localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));render();});card.append(h,d,del);list.appendChild(card);});}
   root.querySelector('#iks-save').addEventListener('click',()=>{const name=root.querySelector('#iks-project-name').value.trim(),notes=root.querySelector('#iks-project-notes').value.trim(),status=root.querySelector('#iks-status');if(!name){status.textContent='Please enter a project name first.';return;}try{const items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');items.push({name,notes,tool:root.querySelector('#iks-tool-title').textContent,savedAt:new Date().toISOString()});localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));root.querySelector('#iks-project-name').value='';root.querySelector('#iks-project-notes').value='';status.textContent='Project draft saved in this browser on this device.';render();}catch(e){status.textContent='Could not save this draft. Browser storage may be full or disabled.';}});
   const convertButton=root.querySelector('#iks-convert-start'),convertFile=root.querySelector('#iks-convert-file'),convertFormat=root.querySelector('#iks-convert-format'),convertBitrate=root.querySelector('#iks-convert-bitrate'),convertStatus=root.querySelector('#iks-convert-status'),convertDownload=root.querySelector('#iks-convert-download');
