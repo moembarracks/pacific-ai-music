@@ -55,12 +55,12 @@ if (root) {
       const ready = (work.assets || []).some((asset) => asset.upload_status === "ready");
       let actions = "";
       if (work.status === "draft") {
-        actions += '<label class="pam-rights-file-label">Upload original file<input type="file" data-upload-for="' + work.id + '" accept="audio/*,video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp,application/pdf"></label>';
-        if (ready) actions += '<button type="button" data-submit="' + work.id + '">Submit for rights review</button>';
+        actions += '<label class="pam-rights-file-label">Upload original file<input type="file" data-upload-for="' + escapeHtml(work.id) + '" accept="audio/*,video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp,application/pdf"></label>';
+        if (ready) actions += '<button type="button" data-submit="' + escapeHtml(work.id) + '">Submit for rights review</button>';
       }
-      if (reviewer && work.status === "submitted") actions += '<button type="button" data-review-start="' + work.id + '">Start rights review</button>';
-      if (reviewer && work.status === "rights_review") actions += '<button type="button" data-review-pass="' + work.id + '">Pass review to owner approval</button>';
-      if (work.status === "awaiting_owner_approval") actions += '<button type="button" class="pam-rights-approve" data-approve="' + work.id + '">I approve this exact release</button>';
+      if (reviewer && work.status === "submitted") actions += '<button type="button" data-review-start="' + escapeHtml(work.id) + '">Start rights review</button>';
+      if (reviewer && work.status === "rights_review") actions += '<button type="button" data-review-pass="' + escapeHtml(work.id) + '">Pass review to owner approval</button>';
+      if (work.status === "awaiting_owner_approval") actions += '<button type="button" class="pam-rights-approve" data-approve="' + escapeHtml(work.id) + '">I approve this exact release</button>';
       return '<article class="pam-rights-work"><div class="pam-rights-work-head"><div><strong>' +
         escapeHtml(work.title) + '</strong><span>' + escapeHtml(work.work_type) + '</span></div><span class="pam-rights-state">' +
         escapeHtml(labelStatus(work.status)) + '</span></div><p>Access: ' + escapeHtml(work.access_mode) +

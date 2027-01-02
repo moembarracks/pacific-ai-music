@@ -3851,7 +3851,7 @@ function pamSendAI() {
      <label for="iks-project-name">Project / song name</label><input id="iks-project-name" maxlength="100" placeholder="e.g. Island of Hope">
      <label for="iks-project-notes">Creative work, lyrics or production notes</label><textarea id="iks-project-notes" rows="6" placeholder="Write your original lyrics, melody ideas, chord notes, harmonies or production plan..."></textarea>
      <label for="iks-project-file">Add an audio reference for local preview (optional)</label><input id="iks-project-file" type="file" accept="audio/*">
-     <audio id="iks-audio-preview" controls style="display:none;width:100%;margin:6px 0 14px;"></audio>
+     <div id="iks-audio-preview" style="display:none;margin:6px 0 14px;"><button class="iks-primary" id="iks-audio-play" type="button" disabled>▶ Play audio reference</button> <button class="iks-primary" id="iks-audio-stop" type="button" disabled>■ Stop preview</button><p id="iks-audio-status" class="iks-muted" role="status">Choose an audio file to prepare a local preview.</p></div>
      <button class="iks-primary" id="iks-save" type="button">Save project draft</button>
      <p id="iks-status" class="iks-muted" role="status">Drafts are stored in this browser only. This is not cloud backup.</p>
      <div style="margin-top:22px;padding:18px;border:1px solid #3982a4;border-radius:14px;background:linear-gradient(135deg,#102f49,#08182b);">
@@ -3927,10 +3927,73 @@ function pamSendAI() {
   function openTool(key){const item=titles[key]||titles.home;root.querySelector('#iks-heading').textContent=item[0];root.querySelector('#iks-intro').textContent=item[1];root.querySelector('#iks-tool-title').textContent=item[0];root.querySelector('#iks-tool-help').textContent=item[1]+' Your notes are draft material and are not sent to an AI generation service.';root.querySelectorAll('[data-iks]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iks===key)));root.querySelector(key==='export'?'#iks-converter':key==='ai-creator'?'#iks-ai-creator':'#iks-workspace').scrollIntoView({behavior:'smooth',block:'start'});}
   root.querySelectorAll('[data-iks]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.iks)));
   root.querySelectorAll('[data-iks-open]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.iksOpen)));
-  root.querySelector('#iks-ai-save-brief').addEventListener('click',()=>{const title=root.querySelector('#iks-ai-title').value.trim(),lyrics=root.querySelector('#iks-ai-lyrics').value.trim(),description=root.querySelector('#iks-ai-description').value.trim(),status=root.querySelector('#iks-ai-status');if(!title||(!lyrics&&!description)){status.textContent='Add a song title and either original lyrics or a music description first.';return;}try{const items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');const details=['Lyrics: '+lyrics,'Music description: '+description,'Genre: '+root.querySelector('#iks-ai-genre').value,'Vocal direction: '+root.querySelector('#iks-ai-vocal').value,'Mood: '+root.querySelector('#iks-ai-mood').value,'Tempo: '+root.querySelector('#iks-ai-tempo').value,'Instruments: '+root.querySelector('#iks-ai-instruments').value].join('\\n\\n');items.push({name:title,notes:details,tool:'AI Song Creator brief',savedAt:new Date().toISOString()});localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));status.textContent='Song brief saved to your Project Library on this device. Audio generation is not connected yet.';render();}catch(e){status.textContent='Could not save the brief. Browser storage may be full or disabled.';}});
-  root.querySelector('#iks-assist-plan').addEventListener('click',()=>{const device=root.querySelector('#iks-assist-device').value,space=root.querySelector('#iks-assist-space').value,gear=root.querySelector('#iks-assist-equipment').value,goal=root.querySelector('#iks-assist-goal').value;const tips=[];tips.push('YOUR RECORDING SETUP\\nDevice: '+device+' | Location: '+space+' | Equipment: '+gear);tips.push('SET UP A QUIET RECORDING SPACE\\nChoose the quietest small room available. Soft furnishings, curtains or blankets can reduce room echo. Turn off fans or noisy appliances where possible. Keep the microphone away from wind and handling noise.');if(gear==='Phone only'||gear==='Phone and earphones'||gear==='Phone and external microphone'){tips.push('PHONE RECORDING\\nPlace the phone on a stable surface or stand. Record a short test first. Keep a consistent distance from the microphone and avoid covering it. Use earphones to listen to backing music so it does not leak into the vocal recording.');}else{tips.push('MICROPHONE RECORDING\\nUse headphones to prevent backing-track bleed. Set input gain so loud singing does not distort. Record a test and listen back before the full take.');}if(goal==='Record clear vocals'||goal==='Complete the whole song from start to finish'){tips.push('VOCAL TAKES\\nRecord the lead vocal in short sections. Do two or three takes, keep the best performance, then record harmonies separately. Do not imitate another artist’s voice without permission.');}if(goal==='Create a beat and backing music'||goal==='Arrange a complete song'||goal==='Complete the whole song from start to finish'){tips.push('ARRANGEMENT\\nStart with a simple drum groove and bass. Add chords and one main melodic part. Build an intro, verse, chorus and bridge. Leave space for the singer; avoid adding every instrument at once.');}if(goal==='Build vocal harmonies'||goal==='Complete the whole song from start to finish'){tips.push('HARMONIES\\nRecord each harmony part separately while listening to the lead vocal. Keep the lead strongest and place backing parts lower in the mix.');}if(goal==='Mix and master my song'||goal==='Complete the whole song from start to finish'){tips.push('MIX AND EXPORT\\nBalance vocal and instruments first. Reduce muddy low-mid frequencies carefully, add only light effects, and check the song on earphones and a phone speaker. Keep an uncompressed WAV master and make an MP3 copy for sharing.');}tips.push('SAVE YOUR WORK\\nKeep the original recordings and project files in at least two safe places when possible. Only upload material you own or have permission to use.');const out=root.querySelector('#iks-assist-result');out.textContent=tips.join('\\n\\n');out.style.display='block';});
-  const file=root.querySelector('#iks-project-file'),audio=root.querySelector('#iks-audio-preview');let audioUrl=null;
-  file.addEventListener('change',()=>{if(audioUrl)URL.revokeObjectURL(audioUrl);const f=file.files&&file.files[0];if(!f){audio.style.display='none';return;}audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.style.display='block';});
+  root.querySelector('#iks-ai-save-brief').addEventListener('click',()=>{const title=root.querySelector('#iks-ai-title').value.trim(),lyrics=root.querySelector('#iks-ai-lyrics').value.trim(),description=root.querySelector('#iks-ai-description').value.trim(),status=root.querySelector('#iks-ai-status');if(!title||(!lyrics&&!description)){status.textContent='Add a song title and either original lyrics or a music description first.';return;}try{const items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');const details=['Lyrics: '+lyrics,'Music description: '+description,'Genre: '+root.querySelector('#iks-ai-genre').value,'Vocal direction: '+root.querySelector('#iks-ai-vocal').value,'Mood: '+root.querySelector('#iks-ai-mood').value,'Tempo: '+root.querySelector('#iks-ai-tempo').value,'Instruments: '+root.querySelector('#iks-ai-instruments').value].join('\n\n');items.push({name:title,notes:details,tool:'AI Song Creator brief',savedAt:new Date().toISOString()});localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));status.textContent='Song brief saved to your Project Library on this device. Audio generation is not connected yet.';render();}catch(e){status.textContent='Could not save the brief. Browser storage may be full or disabled.';}});
+  root.querySelector('#iks-assist-plan').addEventListener('click',()=>{const device=root.querySelector('#iks-assist-device').value,space=root.querySelector('#iks-assist-space').value,gear=root.querySelector('#iks-assist-equipment').value,goal=root.querySelector('#iks-assist-goal').value;const tips=[];tips.push('YOUR RECORDING SETUP\nDevice: '+device+' | Location: '+space+' | Equipment: '+gear);tips.push('SET UP A QUIET RECORDING SPACE\nChoose the quietest small room available. Soft furnishings, curtains or blankets can reduce room echo. Turn off fans or noisy appliances where possible. Keep the microphone away from wind and handling noise.');if(gear==='Phone only'||gear==='Phone and earphones'||gear==='Phone and external microphone'){tips.push('PHONE RECORDING\nPlace the phone on a stable surface or stand. Record a short test first. Keep a consistent distance from the microphone and avoid covering it. Use earphones to listen to backing music so it does not leak into the vocal recording.');}else{tips.push('MICROPHONE RECORDING\nUse headphones to prevent backing-track bleed. Set input gain so loud singing does not distort. Record a test and listen back before the full take.');}if(goal==='Record clear vocals'||goal==='Complete the whole song from start to finish'){tips.push('VOCAL TAKES\nRecord the lead vocal in short sections. Do two or three takes, keep the best performance, then record harmonies separately. Do not imitate another artist’s voice without permission.');}if(goal==='Create a beat and backing music'||goal==='Arrange a complete song'||goal==='Complete the whole song from start to finish'){tips.push('ARRANGEMENT\nStart with a simple drum groove and bass. Add chords and one main melodic part. Build an intro, verse, chorus and bridge. Leave space for the singer; avoid adding every instrument at once.');}if(goal==='Build vocal harmonies'||goal==='Complete the whole song from start to finish'){tips.push('HARMONIES\nRecord each harmony part separately while listening to the lead vocal. Keep the lead strongest and place backing parts lower in the mix.');}if(goal==='Mix and master my song'||goal==='Complete the whole song from start to finish'){tips.push('MIX AND EXPORT\nBalance vocal and instruments first. Reduce muddy low-mid frequencies carefully, add only light effects, and check the song on earphones and a phone speaker. Keep an uncompressed WAV master and make an MP3 copy for sharing.');}tips.push('SAVE YOUR WORK\nKeep the original recordings and project files in at least two safe places when possible. Only upload material you own or have permission to use.');const out=root.querySelector('#iks-assist-result');out.textContent=tips.join('\n\n');out.style.display='block';});
+  const file=root.querySelector('#iks-project-file'),audioPreview=root.querySelector('#iks-audio-preview'),audioPlay=root.querySelector('#iks-audio-play'),audioStop=root.querySelector('#iks-audio-stop'),audioStatus=root.querySelector('#iks-audio-status');
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  const MAX_PREVIEW_BYTES=10*1024*1024,MAX_PREVIEW_SECONDS=120,MAX_PREVIEW_PCM_BYTES=32*1024*1024;
+  let audioContext=null,audioBuffer=null,audioSource=null,loadSequence=0,playSequence=0,audioPageActive=true;
+  function getAudioContext(){
+   if(!AudioContextClass)throw new Error('Audio preview is not supported by this browser.');
+   if(!audioContext||audioContext.state==='closed')audioContext=new AudioContextClass();
+   return audioContext;
+  }
+  function stopAudioPreview(){
+   playSequence++;
+   const source=audioSource;audioSource=null;
+   if(source){source.onended=null;try{source.stop();}catch(e){}try{source.disconnect();}catch(e){}}
+   audioStop.disabled=true;audioPlay.disabled=!audioBuffer||!audioPageActive;audioPlay.textContent='▶ Play audio reference';
+  }
+  file.addEventListener('change',async()=>{
+   const selected=file.files&&file.files[0],sequence=++loadSequence;
+   stopAudioPreview();audioBuffer=null;audioPlay.disabled=true;audioPreview.style.display='none';
+   if(!selected)return;
+   if(!selected.type||!selected.type.toLowerCase().startsWith('audio/')){audioStatus.textContent='Please choose a recognised audio file. The preview accepts audio media only.';audioPreview.style.display='block';return;}
+   if(selected.size>MAX_PREVIEW_BYTES){audioStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';audioPreview.style.display='block';return;}
+   if(!AudioContextClass){audioStatus.textContent='Audio preview is not supported by this browser.';audioPreview.style.display='block';return;}
+   audioStatus.textContent='Preparing a local audio preview…';audioPreview.style.display='block';
+   try{
+    const context=getAudioContext(),bytes=await selected.arrayBuffer();
+    if(sequence!==loadSequence||!audioPageActive)return;
+    const decoded=await context.decodeAudioData(bytes);
+    if(sequence!==loadSequence||!audioPageActive||context!==audioContext)return;
+    if(!Number.isFinite(decoded.duration)||decoded.duration>MAX_PREVIEW_SECONDS||decoded.length*decoded.numberOfChannels*4>MAX_PREVIEW_PCM_BYTES){
+     audioBuffer=null;audioStatus.textContent='For reliable mobile playback, choose audio under 2 minutes with no more than 32 MB of decoded audio data.';return;
+    }
+    audioBuffer=decoded;audioPlay.disabled=false;
+    audioStatus.textContent='Audio ready. Playback stays in this browser and is not uploaded.';
+   }catch(e){
+    if(sequence!==loadSequence||!audioPageActive)return;
+    audioBuffer=null;audioPlay.disabled=true;
+    audioStatus.textContent='This audio file could not be prepared by your browser. Try another supported audio format.';
+   }
+  });
+  audioPlay.addEventListener('click',async()=>{
+   if(!audioBuffer||!audioPageActive)return;
+   const buffer=audioBuffer;
+   stopAudioPreview();
+   const playRequest=++playSequence;
+   audioStop.disabled=false;audioPlay.disabled=true;audioPlay.textContent='Starting…';
+   try{
+    const context=getAudioContext();
+    if(context.state==='suspended')await context.resume();
+    if(playRequest!==playSequence||!audioPageActive||buffer!==audioBuffer||context!==audioContext||context.state==='closed')return;
+    const source=context.createBufferSource();source.buffer=buffer;source.connect(context.destination);
+    audioSource=source;audioStop.disabled=false;audioPlay.disabled=true;audioPlay.textContent='Playing…';
+    source.onended=()=>{if(audioSource===source){audioSource=null;try{source.disconnect();}catch(e){}audioStop.disabled=true;audioPlay.disabled=!audioBuffer||!audioPageActive;audioPlay.textContent='▶ Play audio reference';}};
+    source.start();
+   }catch(e){
+    if(playRequest===playSequence){stopAudioPreview();audioStatus.textContent='Unable to play this audio preview. Please try again.';}
+   }
+  });
+  audioStop.addEventListener('click',stopAudioPreview);
+  window.addEventListener('pagehide',()=>{
+   audioPageActive=false;loadSequence++;stopAudioPreview();audioBuffer=null;audioPlay.disabled=true;
+   if(audioContext&&audioContext.state!=='closed'){const context=audioContext;audioContext=null;context.close().catch(()=>{});}
+  });
+  window.addEventListener('pageshow',event=>{
+   if(event.persisted){audioPageActive=true;audioPlay.disabled=!audioBuffer;audioStatus.textContent=audioBuffer?'Audio ready. Playback stays in this browser and is not uploaded.':'Choose an audio file to prepare a local preview.';}
+  });
   function render(){const list=root.querySelector('#iks-project-list');let items=[];try{items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');}catch(e){}list.textContent='';if(!items.length){list.textContent='No saved drafts yet.';return;}items.forEach((p,i)=>{const card=document.createElement('div');card.className='iks-project';const h=document.createElement('strong');h.textContent=p.name;const d=document.createElement('p');d.className='iks-muted';d.textContent=p.notes;const del=document.createElement('button');del.type='button';del.className='iks-primary';del.textContent='Delete draft';del.addEventListener('click',()=>{items.splice(i,1);localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));render();});card.append(h,d,del);list.appendChild(card);});}
   root.querySelector('#iks-save').addEventListener('click',()=>{const name=root.querySelector('#iks-project-name').value.trim(),notes=root.querySelector('#iks-project-notes').value.trim(),status=root.querySelector('#iks-status');if(!name){status.textContent='Please enter a project name first.';return;}try{const items=JSON.parse(localStorage.getItem('pam_izzy_kentis_projects')||'[]');items.push({name,notes,tool:root.querySelector('#iks-tool-title').textContent,savedAt:new Date().toISOString()});localStorage.setItem('pam_izzy_kentis_projects',JSON.stringify(items));root.querySelector('#iks-project-name').value='';root.querySelector('#iks-project-notes').value='';status.textContent='Project draft saved in this browser on this device.';render();}catch(e){status.textContent='Could not save this draft. Browser storage may be full or disabled.';}});
   const convertButton=root.querySelector('#iks-convert-start'),convertFile=root.querySelector('#iks-convert-file'),convertFormat=root.querySelector('#iks-convert-format'),convertBitrate=root.querySelector('#iks-convert-bitrate'),convertStatus=root.querySelector('#iks-convert-status'),convertDownload=root.querySelector('#iks-convert-download');
@@ -3956,6 +4019,7 @@ function pamSendAI() {
   }
   convertButton.addEventListener('click',async()=>{
    const file=convertFile.files&&convertFile.files[0];if(!file){convertStatus.textContent='Please choose an audio file first.';return;}
+   if(file.size>10*1024*1024){convertStatus.textContent='Please choose an audio file no larger than 10 MB. This limit helps protect memory on mobile devices.';return;}
    convertButton.disabled=true;convertDownload.style.display='none';convertStatus.textContent='Reading and converting your audio…';
    try{
     const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)throw new Error('This browser does not support audio conversion.');
@@ -6908,20 +6972,17 @@ Prototype notice: This form creates a local registration preview only. It does n
       return;
     }
 
-    document.getElementById("pam22-status").innerHTML =
-      "<strong style='color:#00d9ff;'>Registration preview prepared!</strong><br>" +
-      "Creator: " + escapeText(name) + "<br>" +
-      "Country: " + escapeText(country) + "<br>" +
-      "Genre: " + escapeText(genre) + "<br>" +
-      "Email: " + escapeText(email) +
-      "<br><br>This is a preview only. No account has been created.";
+    const preview = document.getElementById("pam22-status");
+    preview.style.whiteSpace = "pre-line";
+    preview.textContent =
+      "Registration preview prepared!\n" +
+      "Creator: " + name + "\n" +
+      "Country: " + country + "\n" +
+      "Genre: " + genre + "\n" +
+      "Email: " + email +
+      "\n\nThis is a preview only. No account has been created.";
   });
 
-  function escapeText(value) {
-    const element = document.createElement("span");
-    element.textContent = value;
-    return element.innerHTML;
-  }
 })();
 </script>
 
@@ -7231,13 +7292,18 @@ Prototype notice: This form creates a local registration preview only. It does n
  const key='pam25CreatorRightsDrafts';
  const $=id=>root.querySelector('#'+id);
  const clean=value=>String(value||'').trim();
- const safe=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let drafts=[];
  try{const parsed=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(parsed))drafts=parsed;}catch(e){drafts=[];}
  function render(){
-  const box=$('pam25-records');
-  if(!drafts.length){box.innerHTML='<p>No local drafts saved on this device.</p>';return;}
-  box.innerHTML=drafts.map((d,i)=>'<div class="p25-record"><strong>'+safe(d.work)+'</strong><p>'+safe(d.creator)+' · '+safe(d.role)+'</p><small>Saved '+safe(d.savedAt)+'</small></div>').join('');
+  const box=$('pam25-records');box.replaceChildren();
+  if(!drafts.length){const empty=document.createElement('p');empty.textContent='No local drafts saved on this device.';box.appendChild(empty);return;}
+  drafts.forEach(d=>{
+   const card=document.createElement('div');card.className='p25-record';
+   const work=document.createElement('strong');work.textContent=String(d?.work??'');
+   const creator=document.createElement('p');creator.textContent=String(d?.creator??'')+' · '+String(d?.role??'');
+   const saved=document.createElement('small');saved.textContent='Saved '+String(d?.savedAt??'');
+   card.append(work,creator,saved);box.appendChild(card);
+  });
  }
  $('pam25-rights-form').addEventListener('submit',function(e){
   e.preventDefault();
@@ -7802,8 +7868,23 @@ Prototype notice: This form creates a local registration preview only. It does n
  $('pam-rdp-reset').addEventListener('click',()=>{$('pam-rdp-mode').value='restore';$('pam-rdp-brightness').value='100';$('pam-rdp-contrast').value='115';$('pam-rdp-saturation').value='110';$('pam-rdp-warmth').value='0';$('pam-rdp-caption').value='';if(source)draw();else say('Adjustments reset. Choose an image to begin.');});
  ['pam-rdp-mode','pam-rdp-brightness','pam-rdp-contrast','pam-rdp-saturation','pam-rdp-warmth','pam-rdp-caption','pam-rdp-caption-colour'].forEach(id=>$(id).addEventListener('change',()=>{if(source)draw();}));
  download.addEventListener('click',()=>{if(!source||!resultReady)return;canvas.toBlob(blob=>{if(!blob){say('PNG export failed. Please try again.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pam-restored-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);say('PNG downloaded at the source image pixel dimensions.');},'image/png');});
- print.addEventListener('click',()=>{if(!source||!resultReady)return;const data=canvas.toDataURL('image/png'),win=window.open('','_blank');if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}win.document.write('<!doctype html><html><head><title>PAM print</title><style>@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}</style></head><body><img src="'+data+'" alt="PAM prepared image"><script>window.onload=function(){window.print();};<\\/script>
-
+ print.addEventListener('click',()=>{
+  if(!source||!resultReady)return;
+  const data=canvas.toDataURL('image/png');
+  const win=window.open('','_blank');
+  if(!win){say('Your browser blocked the print window. Allow pop-ups for PAM and try again.');return;}
+  const doc=win.document;
+  doc.title='PAM print';
+  const style=doc.createElement('style');
+  style.textContent='@page{margin:10mm}body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;max-height:96vh;object-fit:contain}';
+  const image=doc.createElement('img');image.alt='PAM prepared image';
+  image.onload=()=>{win.focus();win.print();};
+  image.onerror=()=>{say('Unable to prepare the image for printing. Please try again.');win.close();};
+  doc.head.appendChild(style);doc.body.appendChild(image);
+  image.src=data;
+ });
+})();
+</script>
 <!-- PAM UPGRADE 31.0 START: MASTER FEATURE & POLICY INTEGRATION CENTRE -->
 <section id="pam31" aria-labelledby="pam31-title" style="background:linear-gradient(145deg,#071426,#0b2038);color:#f4f8ff;padding:48px 18px;font-family:Arial,sans-serif;border-top:1px solid #24516d">
  <div style="max-width:1120px;margin:auto">
@@ -8012,6 +8093,14 @@ Prototype notice: This form creates a local registration preview only. It does n
    $('pam-karaoke-load').addEventListener('click',()=>{lines=parseLrc($('pam-karaoke-lyrics').value);if(!player.src){$('pam-karaoke-status').textContent='Please choose an audio file first.';return;}if(!lines.length){$('pam-karaoke-status').textContent='No timestamped LRC lines found. Example: [00:12.00] First lyric line';return;}$('pam-karaoke-status').textContent=lines.length+' timestamped lyric lines loaded. Press Play to begin karaoke.';});
    player.addEventListener('timeupdate',()=>{if(!lines.length)return;let i=-1;for(let n=0;n<lines.length;n++){if(lines[n].time<=player.currentTime)i=n;else break;}$('pam-karaoke-current').textContent=i>=0?lines[i].text:'Get ready…';$('pam-karaoke-next').textContent=i>=0&&lines[i+1]?lines[i+1].text:'♪';});
    $('pam-karaoke-fullscreen').addEventListener('click',()=>{if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});else $('pam-karaoke-status').textContent='Full-screen mode is not supported by this browser.';});
+   window.addEventListener('pagehide',event=>{
+    if(event.persisted)return;
+    try{player.pause();vid.pause();}catch(e){}
+    player.removeAttribute('src');player.load();vid.removeAttribute('src');vid.load();img.removeAttribute('src');
+    if(thumbImg){thumbImg.onload=null;thumbImg.src='';thumbImg=null;}
+    [thumbUrl,audioUrl,bgUrl].forEach(url=>{if(url)URL.revokeObjectURL(url);});
+    thumbUrl=null;audioUrl=null;bgUrl=null;
+   });
   })();
   </script>
   <!-- END PAM THUMBNAIL & KARAOKE CREATION SUITE 1.0 -->
@@ -8237,7 +8326,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   </div>
   <div class="pam-audit-panel">
    <h3>Run PAM's First Browser Quality Check</h3>
-   <p class="pam-ready-intro">This test checks the page currently loaded in your browser for duplicate element IDs, internal links pointing to missing IDs and JavaScript syntax errors that the browser reports.</p>
+   <p class="pam-ready-intro">This check reviews duplicate element IDs and internal links on the page currently loaded in your browser. It does not parse or execute JavaScript; script syntax must be verified by automated CI checks.</p>
    <button class="pam-audit-btn" id="pam-run-browser-audit" type="button">RUN BROWSER QUALITY CHECK</button>
    <div class="pam-audit-result" id="pam-browser-audit-result" role="status" aria-live="polite">Ready. Press the button to run the checks on this page.</div>
    <p class="pam-audit-note">Important: this is a first-pass browser check, not a complete security, accessibility, payment, backend or legal audit. It checks the page loaded on your device and does not change or save website data.</p>
@@ -8258,15 +8347,21 @@ Prototype notice: This form creates a local registration preview only. It does n
   const links=[...document.querySelectorAll('a[href^="#"]')];
   const missing=[...new Set(links.map(a=>decodeURIComponent(a.getAttribute('href').slice(1))).filter(id=>id&&!document.getElementById(id)))];
   const scripts=[...document.scripts].filter(s=>!s.src&&s.textContent.trim());
-  const syntax=[];
-  scripts.forEach((s,i)=>{try{new Function(s.textContent);}catch(e){syntax.push('Inline script '+(i+1)+': '+e.message);}});
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let html='<strong>Browser check completed.</strong><br>Elements with IDs checked: '+ids.length+'<br>Internal links checked: '+links.length+'<br>Inline scripts syntax-checked: '+scripts.length+'<br><br>';
-  html+='<strong>Duplicate IDs:</strong> '+(duplicates.length?duplicates.map(([id,n])=>esc(id)+' ('+n+' times)').join(', '):'None found')+'<br>';
-  html+='<strong>Missing internal link targets:</strong> '+(missing.length?missing.map(esc).join(', '):'None found')+'<br>';
-  html+='<strong>Inline script syntax:</strong> '+(syntax.length?syntax.map(esc).join('<br>'):'No syntax errors detected')+'<br><br>';
-  html+='<strong>Result:</strong> '+(duplicates.length||missing.length||syntax.length?'Review the findings above.':'No issues detected by these limited checks.');
-  output.innerHTML=html;
+  const syntaxCheck='Not run in the browser; use automated CI syntax checks.';
+  const lines=[
+   'Browser check completed.',
+   'Elements with IDs checked: '+ids.length,
+   'Internal links checked: '+links.length,
+   'Inline scripts found: '+scripts.length,
+   '',
+   'Duplicate IDs: '+(duplicates.length?duplicates.map(([id,n])=>String(id)+' ('+n+' times)').join(', '):'None found'),
+   'Missing internal link targets: '+(missing.length?missing.map(String).join(', '):'None found'),
+   'Inline script syntax: '+syntaxCheck,
+   '',
+   'Result: '+(duplicates.length||missing.length?'Review the findings above.':'No issues detected by these limited checks.')
+  ];
+  output.style.whiteSpace='pre-line';
+  output.textContent=lines.join('\n');
  });
 })();
 </script>
@@ -8286,7 +8381,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   let cityTimer = null;
   let requestNumber = 0;
   const setOptions = (select, items, placeholder, valueKey, labelKey) => {
-    select.innerHTML = "";
+    select.replaceChildren();
     const first = document.createElement("option");
     first.value = "";
     first.textContent = placeholder;
@@ -8314,7 +8409,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   country.addEventListener("change", async function () {
     const code = country.value;
     city.value = "";
-    suggestions.innerHTML = "";
+    suggestions.replaceChildren();
     region.disabled = true;
     setOptions(region, [], code ? "Loading administrative areas…" : "Select a country first", "id", "name");
     if (!code) return;
@@ -8340,7 +8435,7 @@ Prototype notice: This form creates a local registration preview only. It does n
     clearTimeout(cityTimer);
     const query = city.value.trim();
     const code = country.value;
-    suggestions.innerHTML = "";
+    suggestions.replaceChildren();
     if (!code || query.length < 2) return;
     const key = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
     const normalized = key(query);
@@ -8824,7 +8919,7 @@ Prototype notice: This form creates a local registration preview only. It does n
   const style=byId('pam-avatar-movie-style').value;
   const status=byId('pam-avatar-movie-plan-status');
   if(!lyrics){status.textContent='Paste your original lyrics first.';return;}
-  const chunks=lyrics.split(/\n\\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const chunks=lyrics.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const sections=chunks.length?chunks:[lyrics];
   const sceneNames=['OPENING — INTRODUCE THE WORLD','VERSE — SHOW THE STORY','CHORUS — MAIN PERFORMANCE','SECOND VERSE — BUILD THE JOURNEY','BRIDGE — EMOTIONAL TURN','FINAL CHORUS — BIG FINISH','ENDING — ARTIST AND TITLE'];
   const scenes=sceneNames.map((name,i)=>{
@@ -8899,24 +8994,33 @@ Prototype notice: This form creates a local registration preview only. It does n
   const q=id=>workbench.querySelector('#'+id);
   const assetInput=q('pam-production-assets'),assetPreview=q('pam-production-assets-preview'),assetStatus=q('pam-production-assets-status');
   const output=q('pam-production-output'),status=q('pam-production-status');
-  let assetUrls=[];
-  assetInput.addEventListener('change',function(){
-   assetUrls.forEach(URL.revokeObjectURL);assetUrls=[];assetPreview.textContent='';
+  let previewTasks=[];
+  assetInput.addEventListener('change',async function(){
+   previewTasks.forEach(task=>task.cancelled=true);previewTasks=[];assetPreview.textContent='';
    const files=Array.from(this.files||[]);
    if(files.length>12){this.value='';assetStatus.textContent='Please select up to 12 reference files.';return;}
-   const bad=files.find(f=>!(/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime))$/.test(f.type))||f.size>100*1024*1024);
-   if(bad){this.value='';assetStatus.textContent='Use image files or MP4, WebM and MOV clips. Each file must be under 100 MB.';return;}
+   const allowedTypes=new Set(['image/png','image/jpeg','image/webp','image/gif','video/mp4','video/webm','video/quicktime']);
+   const bad=files.find(file=>!allowedTypes.has(file.type)||file.size>100*1024*1024);
+   if(bad){this.value='';assetStatus.textContent='Use PNG, JPEG, WebP, GIF, MP4, WebM and MOV files. Each file must be under 100 MB.';return;}
    files.forEach(file=>{
-    const url=URL.createObjectURL(file);assetUrls.push(url);
+    const task={cancelled:false};previewTasks.push(task);
     const tile=document.createElement('div');tile.style.cssText='padding:7px;background:#071426;border:1px solid #39708f;border-radius:8px;min-width:0;';
-    let media;
-    if(file.type.startsWith('video/')){media=document.createElement('video');media.controls=true;media.muted=true;}
-    else{media=document.createElement('img');media.alt=file.name;}
-    media.src=url;media.style.cssText='width:100%;height:100px;object-fit:cover;border-radius:5px;';
     const name=document.createElement('div');name.textContent=file.name;name.style.cssText='font-size:10px;color:#c5d9e8;overflow-wrap:anywhere;margin-top:5px;';
-    tile.append(media,name);assetPreview.append(tile);
+    if(file.type.startsWith('image/')){
+     const media=document.createElement('canvas');media.width=240;media.height=100;media.style.cssText='width:100%;height:100px;object-fit:contain;border-radius:5px;';
+     tile.append(media,name);assetPreview.append(tile);
+     createImageBitmap(file).then(bitmap=>{
+      if(task.cancelled){bitmap.close();return;}
+      const context=media.getContext('2d');
+      if(context){const scale=Math.min(media.width/bitmap.width,media.height/bitmap.height);const width=bitmap.width*scale,height=bitmap.height*scale;context.drawImage(bitmap,(media.width-width)/2,(media.height-height)/2,width,height);}
+      bitmap.close();
+     }).catch(()=>{if(!task.cancelled)name.textContent=file.name+' (preview unavailable)';});
+    }else{
+     const mediaLabel=document.createElement('div');mediaLabel.textContent='Video reference selected';mediaLabel.style.cssText='height:100px;display:flex;align-items:center;justify-content:center;color:#9fc7df;font-size:12px;';
+     tile.append(mediaLabel,name);assetPreview.append(tile);
+    }
    });
-   assetStatus.textContent=files.length+' reference file(s) selected. They are previewed locally only and are not uploaded.';
+   assetStatus.textContent=files.length+' reference file(s) selected. Image previews are rendered locally; video references are listed without loading executable media URLs.';
   });
   q('pam-production-build').addEventListener('click',function(){
    const title=q('pam-production-title').value.trim()||'Untitled PAM Production';
@@ -9086,10 +9190,21 @@ Prototype notice: This form creates a local registration preview only. It does n
  panel.dataset.global40='1';
  const tools=document.createElement('div');
  tools.className='alathreem-global-tools';
- tools.innerHTML=
-  '<div><label for="alathreem-language">YOUR RESPONSE LANGUAGE</label><select id="alathreem-language"><option value="en">English</option><option value="tpi">Tok Pisin</option><option value="ho">Hiri Motu</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="tl">Filipino</option><option value="vi">Tiếng Việt</option><option value="sw">Kiswahili</option></select></div>'+
-  '<div class="alathreem-global-row"><button type="button" id="alathreem-quick-search">Find a PAM service</button><button type="button" id="alathreem-quick-help">Creator help</button></div>'+
-  '<div><label for="alathreem-translate-source">GLOBAL TRANSLATOR</label><textarea id="alathreem-translate-source" maxlength="5000" placeholder="Paste text to translate..."></textarea><div class="alathreem-global-row"><button type="button" id="alathreem-translate">Translate text</button><button type="button" id="alathreem-copy-translation">Copy translation</button></div><p class="alathreem-global-status" id="alathreem-global-status" role="status">Choose a language. Live AI answers and translation require PAM&#39;s secure AI service connection; no translation is fabricated offline.</p><textarea id="alathreem-translate-result" maxlength="6000" readonly aria-label="Translation result" placeholder="Verified service output will appear here."></textarea></div>';
+ const group=document.createElement('div');
+ const languageLabel=document.createElement('label');languageLabel.htmlFor='alathreem-language';languageLabel.textContent='YOUR RESPONSE LANGUAGE';
+ const languageSelect=document.createElement('select');languageSelect.id='alathreem-language';
+ [['en','English'],['tpi','Tok Pisin'],['ho','Hiri Motu'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['fr','Français'],['es','Español'],['pt','Português'],['zh','中文'],['ja','日本語'],['ko','한국어'],['ar','العربية'],['hi','हिन्दी'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['ru','Русский'],['th','ไทย'],['tl','Filipino'],['vi','Tiếng Việt'],['sw','Kiswahili']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;languageSelect.appendChild(option);});
+ group.append(languageLabel,languageSelect);tools.appendChild(group);
+ const quick=document.createElement('div');quick.className='alathreem-global-row';
+ [['alathreem-quick-search','Find a PAM service'],['alathreem-quick-help','Creator help']].forEach(([id,label])=>{const button=document.createElement('button');button.type='button';button.id=id;button.textContent=label;quick.appendChild(button);});tools.appendChild(quick);
+ const translator=document.createElement('div');
+ const translatorLabel=document.createElement('label');translatorLabel.htmlFor='alathreem-translate-source';translatorLabel.textContent='GLOBAL TRANSLATOR';
+ const sourceArea=document.createElement('textarea');sourceArea.id='alathreem-translate-source';sourceArea.maxLength=5000;sourceArea.placeholder='Paste text to translate...';
+ const actions=document.createElement('div');actions.className='alathreem-global-row';
+ [['alathreem-translate','Translate text'],['alathreem-copy-translation','Copy translation']].forEach(([id,label])=>{const button=document.createElement('button');button.type='button';button.id=id;button.textContent=label;actions.appendChild(button);});
+ const note=document.createElement('p');note.className='alathreem-global-status';note.id='alathreem-global-status';note.setAttribute('role','status');note.textContent="Choose a language. Live AI answers and translation require PAM's secure AI service connection; no translation is fabricated offline.";
+ const resultArea=document.createElement('textarea');resultArea.id='alathreem-translate-result';resultArea.maxLength=6000;resultArea.readOnly=true;resultArea.setAttribute('aria-label','Translation result');resultArea.placeholder='Verified service output will appear here.';
+ translator.append(translatorLabel,sourceArea,actions,note,resultArea);tools.appendChild(translator);
  const controls=document.getElementById('alathreem-controls');
  if(controls)panel.insertBefore(tools,controls);
  const language=document.getElementById('alathreem-language');
@@ -9592,7 +9707,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   orb.dataset.ready='1';let voiceEnabled=false,lastSpoken='';
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){state.textContent='Voice playback is not supported in this browser. Text assistance remains available.';toggle.disabled=true;return;}
   const preview=document.getElementById('pam-avatar-photo-preview');
-  function syncPortrait(){if(preview&&preview.src&&preview.style.display!=='none'&&preview.src.startsWith('data:image/')){orb.innerHTML='';const img=document.createElement('img');img.src=preview.src;img.alt='Izzy Kentis avatar portrait';orb.appendChild(img);}}
+  function syncPortrait(){if(preview&&preview.src&&preview.style.display!=='none'&&preview.src.startsWith('data:image/')){orb.replaceChildren();const img=document.createElement('img');img.src=preview.src;img.alt='Izzy Kentis avatar portrait';orb.appendChild(img);}}
   syncPortrait();if(preview)new MutationObserver(syncPortrait).observe(preview,{attributes:true,attributeFilter:['src','style']});
   function speak(text){if(!voiceEnabled||!text)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-PG';u.rate=.96;u.pitch=.92;u.onstart=()=>{orb.classList.add('is-speaking');state.textContent='Alathreem is speaking. Tap Stop at any time.';};u.onend=()=>{orb.classList.remove('is-speaking');state.textContent='Alathreem is ready for your next question.';};u.onerror=()=>{orb.classList.remove('is-speaking');state.textContent='Voice playback stopped. You can still read the reply.';};window.speechSynthesis.speak(u);}
   toggle.addEventListener('click',()=>{voiceEnabled=!voiceEnabled;toggle.textContent=voiceEnabled?'Voice On':'Speak';if(voiceEnabled){state.textContent='Voice enabled. New Alathreem replies will be spoken.';const first=messages.querySelector('.alathreem-msg:not(.alathreem-user)');if(first)speak(first.innerText||first.textContent);}else{window.speechSynthesis.cancel();orb.classList.remove('is-speaking');state.textContent='Voice is off. Replies will remain in text.';}});
@@ -9663,40 +9778,39 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
  const $=id=>document.getElementById(id);
  const status=$('pam-finance-centre-status'),gate=$('pam-finance-centre-gate'),workspace=$('pam-finance-centre-workspace');
  const supabase=createClient('https://sycgvjajtpbolhtvuinl.supabase.co','sb_publishable_fvXXQhKfY9RF5fj9FpM8DQ_RRGh1cSh',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=(minor,currency)=>new Intl.NumberFormat('en-PG',{style:'currency',currency:currency==='USD'?'USD':'PGK'}).format(Number(minor||0)/100);
  function setAccess(user){
   const allowed=!!(user&&user.email?.toLowerCase()==='terazump@gmail.com'&&user.app_metadata?.pam_role==='founder');
   gate.hidden=allowed;workspace.hidden=!allowed;
   status.textContent=allowed?'Founder access verified':'Founder sign-in required';
   status.style.color=allowed?'#7ce7a5':'#f4c85a';
-  if(!allowed){$('pam-finance-centre-kpis').innerHTML='';return;}
+  if(!allowed){$('pam-finance-centre-kpis').replaceChildren();return;}
   loadOverview();
  }
- function cards(items){
-  if(!items.length)return '<p style="color:#a9c2d3;">No records yet. Nothing has been fabricated.</p>';
-  return items;
- }
+ function addLine(target,text,tag='p'){const node=document.createElement(tag);node.textContent=String(text??'');target.appendChild(node);return node;}
  function render(data){
   const totals=Array.isArray(data.journal_totals)?data.journal_totals:[];
   const journalCount=totals.reduce((n,x)=>n+Number(x.journal_count||0),0);
-  const kpi=(label,value,sub='')=>'<article style="padding:13px;border:1px solid #315873;border-radius:11px;background:#102a42;"><div style="font-size:11px;color:#9fb8ca;">'+label+'</div><div style="font-size:23px;font-weight:800;color:#fff;margin:5px 0;">'+value+'</div><div style="font-size:11px;color:#8ba9bf;">'+sub+'</div></article>';
-  $('pam-finance-centre-kpis').innerHTML=[
-   kpi('Posted journals',journalCount,'Verified ledger records'),
-   kpi('Accounting periods',(data.periods||[]).length,'Open and closed periods'),
-   kpi('Chart of accounts',(data.accounts||[]).length,'Account codes configured'),
-   kpi('Payroll records',Number(data.payroll_record_count||0),'Private payroll register')
-  ].join('')+totals.map(x=>kpi('Posted journal totals · '+escape(x.currency),money(x.debit_minor,x.currency),Number(x.journal_count||0)+' journals · balanced debits / credits')).join('');
-  const periods=data.periods||[];
-  $('pam-finance-centre-periods').innerHTML=cards(periods.length?'<ul style="padding-left:18px;margin:0;">'+periods.map(p=>'<li style="margin:7px 0;">'+escape(p.period_code)+' · '+escape(p.starts_on)+' to '+escape(p.ends_on)+' · <strong>'+escape(p.status)+'</strong></li>').join('')+'</ul>':'');
-  const accounts=data.accounts||[];
-  $('pam-finance-centre-accounts').innerHTML=cards(accounts.length?'<div style="max-height:250px;overflow:auto;">'+accounts.map(a=>'<div style="padding:7px 0;border-bottom:1px solid #25445c;">'+escape(a.account_code)+' · '+escape(a.account_name)+' <small style="color:#91adc2;">('+escape(a.account_type)+' / '+(a.active?'active':'inactive')+')</small></div>').join('')+'</div>':'');
-  const journals=data.recent_journals||[];
-  $('pam-finance-centre-journals').innerHTML=cards(journals.length?'<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px;"><thead><tr style="text-align:left;color:#8edff2;"><th style="padding:8px;">Date / reference</th><th style="padding:8px;">Description</th><th style="padding:8px;">Currency</th><th style="padding:8px;">Debit</th><th style="padding:8px;">Status</th></tr></thead><tbody>'+journals.map(j=>'<tr style="border-top:1px solid #25445c;"><td style="padding:8px;">'+escape(j.journal_date)+'<br>'+escape(j.journal_number)+'</td><td style="padding:8px;">'+escape(j.description)+'</td><td style="padding:8px;">'+escape(j.currency)+'</td><td style="padding:8px;">'+money(j.debit_minor,j.currency)+'</td><td style="padding:8px;">'+escape(j.status)+'</td></tr>').join('')+'</tbody></table>':'');
-  const budgets=data.budgets||[];
-  $('pam-finance-centre-budgets').innerHTML=cards(budgets.length?budgets.map(b=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(b.budget_name)+'</strong><br>'+money(b.amount_minor,b.currency)+' · '+escape(b.status)+' · '+escape(b.period_type)+'</div>').join(''):'');
-  const expenses=data.expense_requests||[];
-  $('pam-finance-centre-expenses').innerHTML=cards(expenses.length?expenses.map(e=>'<div style="padding:8px 0;border-bottom:1px solid #25445c;"><strong>'+escape(e.request_number)+' · '+escape(e.payee_name)+'</strong><br>'+money(e.amount_minor,e.currency)+' · '+escape(e.status)+'<br><small style="color:#9fb8ca;">'+escape(e.business_purpose)+'</small></div>').join(''):'');
+  const kpis=$('pam-finance-centre-kpis');kpis.replaceChildren();
+  [['Posted journals',journalCount,'Verified ledger records'],['Accounting periods',(data.periods||[]).length,'Open and closed periods'],['Chart of accounts',(data.accounts||[]).length,'Account codes configured'],['Payroll records',Number(data.payroll_record_count||0),'Private payroll register']].forEach(([label,value,note])=>{
+   const card=document.createElement('article');card.style.cssText='padding:13px;border:1px solid #315873;border-radius:11px;background:#102a42;';
+   const title=addLine(card,label,'div');title.style.cssText='font-size:11px;color:#9fb8ca;';
+   const amount=addLine(card,value,'div');amount.style.cssText='font-size:23px;font-weight:800;color:#fff;margin:5px 0;';
+   const detail=addLine(card,note,'div');detail.style.cssText='font-size:11px;color:#8ba9bf;';kpis.appendChild(card);
+  });
+  totals.forEach(x=>addLine(kpis,'Posted journal totals · '+String(x.currency??'')+' · '+money(x.debit_minor,x.currency)+' · '+Number(x.journal_count||0)+' journals · balanced debits / credits'));
+  const periods=$('pam-finance-centre-periods');periods.replaceChildren();
+  (data.periods||[]).forEach(p=>addLine(periods,String(p.period_code??'')+' · '+String(p.starts_on??'')+' to '+String(p.ends_on??'')+' · '+String(p.status??'')));
+  if(!(data.periods||[]).length)addLine(periods,'No records yet. Nothing has been fabricated.');
+  const accounts=$('pam-finance-centre-accounts');accounts.replaceChildren();
+  (data.accounts||[]).forEach(a=>addLine(accounts,String(a.account_code??'')+' · '+String(a.account_name??'')+' ('+String(a.account_type??'')+' / '+(a.active?'active':'inactive')+')'));
+  if(!(data.accounts||[]).length)addLine(accounts,'No records yet. Nothing has been fabricated.');
+  const journals=$('pam-finance-centre-journals');journals.replaceChildren();
+  (data.recent_journals||[]).forEach(j=>addLine(journals,String(j.journal_date??'')+' · '+String(j.journal_number??'')+' · '+String(j.description??'')+' · '+String(j.currency??'')+' · '+money(j.debit_minor,j.currency)+' · '+String(j.status??'')));
+  const budgets=$('pam-finance-centre-budgets');budgets.replaceChildren();
+  (data.budgets||[]).forEach(b=>addLine(budgets,String(b.budget_name??'')+' · '+money(b.amount_minor,b.currency)+' · '+String(b.status??'')+' · '+String(b.period_type??'')));
+  const expenses=$('pam-finance-centre-expenses');expenses.replaceChildren();
+  (data.expense_requests||[]).forEach(e=>addLine(expenses,String(e.request_number??'')+' · '+String(e.payee_name??'')+' · '+money(e.amount_minor,e.currency)+' · '+String(e.status??'')+' · '+String(e.business_purpose??'')));
   $('pam-finance-centre-generated').textContent='Verified backend snapshot generated: '+new Date(data.generated_at).toLocaleString();
  }
  async function loadOverview(){
