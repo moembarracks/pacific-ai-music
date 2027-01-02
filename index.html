@@ -3973,6 +3973,7 @@ function pamSendAI() {
    const buffer=audioBuffer;
    stopAudioPreview();
    const playRequest=++playSequence;
+   audioStop.disabled=false;audioPlay.disabled=true;audioPlay.textContent='Starting…';
    try{
     const context=getAudioContext();
     if(context.state==='suspended')await context.resume();
